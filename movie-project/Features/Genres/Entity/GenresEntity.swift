@@ -1,8 +1,8 @@
 //
-//  Genre.swift
+//  GenresEntity.swift
 //  movie-project
 //
-//  Created by Hamzhya on 15/12/2026.
+//  Created by hamzhya on 15/12/26.
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 

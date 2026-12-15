@@ -24,10 +24,10 @@ struct GenresView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppMetrics.xxl) {
                 ScreenHeader(
-                    eyebrow: "TMDB Protocol",
+                    eyebrow: "API protocol",
                     title: "Explore Genres",
                     badge: presenter.categoryLabel,
-                    subtitle: "Every official movie genre, straight from TMDB. Pick one to start browsing."
+                    subtitle: "Every official movie genre. Pick one to start browsing."
                 )
 
                 if let banner = presenter.banner {
@@ -57,7 +57,7 @@ struct GenresView: View {
         case .error(let message):
             StateCard(
                 kind: .error,
-                title: "Genres unavailable",
+                title: "Genre gagal keload",
                 message: message
             ) {
                 Task { await presenter.retry() }
@@ -65,8 +65,8 @@ struct GenresView: View {
         case .empty:
             StateCard(
                 kind: .empty,
-                title: "No genres yet",
-                message: "TMDB returned an empty genre list. That is unusual — try again in a moment."
+                title: "Data Kosong",
+                message: "try again in a moment."
             ) {
                 Task { await presenter.retry() }
             }

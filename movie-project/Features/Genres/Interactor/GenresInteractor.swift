@@ -1,5 +1,5 @@
 //
-//  GenreInteractor.swift
+//  GenresInteractor.swift
 //  movie-project
 //
 //  Created by hamzhya on 15/12/26.
