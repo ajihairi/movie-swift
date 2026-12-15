@@ -8,35 +8,13 @@
 
 import SwiftUI
 
-struct EyebrowLabel: View {
-    let text: String
-    var accent: Color = .app.primary
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Circle()
-                .fill(accent)
-                .frame(width: 6, height: 6)
-            Text(text)
-                .font(.app.eyebrow)
-                .tracking(2)
-                .textCase(.uppercase)
-                .foregroundStyle(Color.app.textSecondary)
-        }
-    }
-}
-
 struct ScreenHeader: View {
-    let eyebrow: String
     let title: String
     var badge: String?
     var subtitle: String?
-    var accent: Color = .app.primary
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppMetrics.sm) {
-            EyebrowLabel(text: eyebrow, accent: accent)
-
             HStack(alignment: .firstTextBaseline, spacing: AppMetrics.sm) {
                 Text(title)
                     .font(.app.display)

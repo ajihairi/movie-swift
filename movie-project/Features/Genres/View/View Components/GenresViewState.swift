@@ -14,3 +14,24 @@ nonisolated enum GenresViewState: Equatable {
     case empty
     case error(String)
 }
+
+nonisolated enum GenreViewMode: String, CaseIterable, Identifiable, Hashable, Sendable {
+    case grid
+    case list
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .grid: "Grid"
+        case .list: "List"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .grid: "square.grid.2x2"
+        case .list: "list.bullet"
+        }
+    }
+}

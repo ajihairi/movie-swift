@@ -9,7 +9,7 @@
 import Foundation
 
 enum APIEndpoint {
-    case genres
+    case genres(sort: GenreSortOption)
 
     var path: String {
         switch self {
@@ -19,7 +19,13 @@ enum APIEndpoint {
     }
 
     var queryItems: [URLQueryItem] {
-        [URLQueryItem(name: "language", value: "en-US")]
+        switch self {
+        case .genres(let sort):
+            [
+                URLQueryItem(name: "language", value: "en-US"),
+                URLQueryItem(name: "sort_by", value: sort.queryValue)
+            ]
+        }
     }
 
     func url(apiKey: String) -> URL? {

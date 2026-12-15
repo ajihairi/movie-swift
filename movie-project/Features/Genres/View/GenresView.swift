@@ -10,6 +10,10 @@ import SwiftUI
 
 struct GenresView: View {
     @StateObject private var presenter: GenresPresenter
+    @State private var showViewModeSheet = false
+    @State private var showSortSheet = false
+    @State private var draftViewMode: GenreViewMode = .grid
+    @State private var draftSortOption: GenreSortOption = .ascending
 
     private let columns = [
         GridItem(.flexible(), spacing: AppMetrics.gridSpacing),
@@ -24,11 +28,12 @@ struct GenresView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppMetrics.xxl) {
                 ScreenHeader(
-                    eyebrow: "",
                     title: "Explore Genres",
                     badge: presenter.categoryLabel,
                     subtitle: "Every official movie genre. Pick one to start browsing."
                 )
+
+                chipsSection
 
                 if let banner = presenter.banner {
                     InfoBanner(message: banner, accent: .app.secondary) {
@@ -47,6 +52,78 @@ struct GenresView: View {
         .refreshable { await presenter.refresh() }
         .task { await presenter.onAppear() }
         .toolbar(.hidden, for: .navigationBar)
+        .sheet(isPresented: $showViewModeSheet) {
+            BottomSheet(
+                title: "Select View Mode",
+                onApply: {
+                    presenter.applyViewMode(draftViewMode)
+                    showViewModeSheet = false
+                },
+                onDismiss: {
+                    showViewModeSheet = false
+                }
+            ) {
+                ForEach(GenreViewMode.allCases) { mode in
+                    FilterOptionView(title: mode.title, isSelected: draftViewMode == mode) {
+                        draftViewMode = mode
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showSortSheet) {
+            BottomSheet(
+                title: "Select Sort",
+                onApply: {
+                    presenter.applySort(draftSortOption)
+                    showSortSheet = false
+                },
+                onDismiss: {
+                    showSortSheet = false
+                }
+            ) {
+                ForEach(GenreSortOption.allCases) { option in
+                    FilterOptionView(title: option.title, isSelected: draftSortOption == option) {
+                        draftSortOption = option
+                    }
+                }
+            }
+        }
+    }
+
+    private var chipsSection: some View {
+        HStack(alignment: .center, spacing: AppMetrics.sm) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: AppMetrics.sm) {
+                    FilterChip(
+                        title: presenter.viewMode.title,
+                        systemImage: presenter.viewMode.symbol,
+                        isSelected: true
+                    ) {
+                        draftViewMode = presenter.viewMode
+                        showViewModeSheet = true
+                    }
+
+                    FilterChip(
+                        title: presenter.sortOption.title,
+                        systemImage: "arrow.up.arrow.down",
+                        isSelected: true
+                    ) {
+                        draftSortOption = presenter.sortOption
+                        showSortSheet = true
+                    }
+                }
+            }
+
+            Button("Reset") {
+                presenter.resetFilters()
+            }
+            .font(.app.label)
+            .fontWeight(.semibold)
+            .foregroundStyle(Color.app.alert)
+            .padding(.vertical, 8)
+            .buttonStyle(PressableButtonStyle())
+            .accessibilityLabel("Reset filters")
+        }
     }
 
     @ViewBuilder
@@ -71,9 +148,23 @@ struct GenresView: View {
                 Task { await presenter.retry() }
             }
         case .loaded(let cells):
+            loadedContent(cells)
+        }
+    }
+
+    @ViewBuilder
+    private func loadedContent(_ cells: [GenreCell]) -> some View {
+        switch presenter.viewMode {
+        case .grid:
             LazyVGrid(columns: columns, spacing: AppMetrics.gridSpacing) {
                 ForEach(Array(cells.enumerated()), id: \.element.id) { index, cell in
                     GenreTile(cell: cell, accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary)
+                }
+            }
+        case .list:
+            LazyVStack(spacing: AppMetrics.sm) {
+                ForEach(Array(cells.enumerated()), id: \.element.id) { index, cell in
+                    GenreRowView(cell: cell, accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary)
                 }
             }
         }

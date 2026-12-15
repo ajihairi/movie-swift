@@ -13,6 +13,8 @@ import SwiftUI
 final class GenresPresenter: ObservableObject {
     @Published private(set) var state: GenresViewState = .loading
     @Published private(set) var banner: String?
+    @Published private(set) var viewMode: GenreViewMode = .grid
+    @Published private(set) var sortOption: GenreSortOption = .ascending
 
     private let interactor: GenresInteractor
     private var didLoad = false
@@ -44,6 +46,34 @@ final class GenresPresenter: ObservableObject {
         banner = nil
     }
 
+    func applyViewMode(_ mode: GenreViewMode) {
+        viewMode = mode
+    }
+
+    func applySort(_ option: GenreSortOption) {
+        sortOption = option
+        if case .loaded(let cells) = state {
+            state = .loaded(sorted(cells))
+        }
+    }
+
+    func resetFilters() {
+        viewMode = .grid
+        sortOption = .ascending
+        if case .loaded(let cells) = state {
+            state = .loaded(sorted(cells))
+        }
+    }
+
+    private func sorted(_ cells: [GenreCell]) -> [GenreCell] {
+        switch sortOption {
+        case .ascending:
+            cells.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        case .descending:
+            cells.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedDescending }
+        }
+    }
+
     private func load(showLoading: Bool) async {
         let hadContent: Bool
         if case .loaded = state {
@@ -58,8 +88,9 @@ final class GenresPresenter: ObservableObject {
         }
 
         do {
-            let fetched = try await interactor.loadGenres()
-            state = fetched.isEmpty ? .empty : .loaded(fetched.map { GenreCell(id: $0.id, name: $0.name) })
+            let fetched = try await interactor.loadGenres(sort: sortOption)
+            let cells = fetched.map { GenreCell(id: $0.id, name: $0.name) }
+            state = cells.isEmpty ? .empty : .loaded(sorted(cells))
             banner = nil
         } catch {
             let message = (error as? APIError)?.userMessage ?? "gagal loading genre"

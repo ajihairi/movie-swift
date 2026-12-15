@@ -16,7 +16,7 @@ final class GenresInteractor {
         self.service = service
     }
 
-    func loadGenres() async throws -> [Genre] {
-        try await service.genres()
+    func loadGenres(sort: GenreSortOption) async throws -> [Genre] {
+        try await service.genres(sort: sort)
     }
 }

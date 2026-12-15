@@ -93,12 +93,12 @@ extension Font {
             )
         }
 
-        static var eyebrow: Font {
+        static var button: Font {
             custom(
-                "Inter-Medium",
-                size: 10,
-                relativeTo: .caption2,
-                fallbackWeight: .medium
+                "Inter-SemiBold",
+                size: 15,
+                relativeTo: .body,
+                fallbackWeight: .semibold
             )
         }
 

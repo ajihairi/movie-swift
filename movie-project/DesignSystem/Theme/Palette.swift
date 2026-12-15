@@ -28,5 +28,6 @@ extension Color {
         static let inactiveSurface = Color(hex: 0xDCDCDC)
         static let border = Color(hex: 0xDCDCDC)
         static let disabledBackground = Color(hex: 0x646464)
+        static let alert = Color(hex: 0xD32F2F)
     }
 }

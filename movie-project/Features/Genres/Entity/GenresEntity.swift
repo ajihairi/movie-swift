@@ -16,3 +16,24 @@ nonisolated struct Genre: Decodable, Identifiable, Hashable, Sendable {
 nonisolated struct GenreResponse: Decodable, Sendable {
     let genres: [Genre]
 }
+
+nonisolated enum GenreSortOption: String, CaseIterable, Identifiable, Hashable, Sendable {
+    case ascending
+    case descending
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .ascending: "A-Z"
+        case .descending: "Z-A"
+        }
+    }
+
+    var queryValue: String {
+        switch self {
+        case .ascending: "name.asc"
+        case .descending: "name.desc"
+        }
+    }
+}

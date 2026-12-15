@@ -9,7 +9,7 @@
 import Foundation
 
 protocol MovieServiceProtocol: Sendable {
-    func genres() async throws -> [Genre]
+    func genres(sort: GenreSortOption) async throws -> [Genre]
 }
 
 struct MovieService: MovieServiceProtocol {
@@ -19,8 +19,8 @@ struct MovieService: MovieServiceProtocol {
         self.client = client
     }
 
-    func genres() async throws -> [Genre] {
-        let response: GenreResponse = try await client.get(.genres)
+    func genres(sort: GenreSortOption) async throws -> [Genre] {
+        let response: GenreResponse = try await client.get(.genres(sort: sort))
         return response.genres
     }
 }
