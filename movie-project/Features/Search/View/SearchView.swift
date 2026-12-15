@@ -11,6 +11,11 @@ import SwiftUI
 struct SearchView: View {
     @StateObject private var presenter: SearchPresenter
 
+    private let columns = Array(
+        repeating: GridItem(.flexible(), spacing: AppMetrics.sm),
+        count: 4
+    )
+
     init(presenter: SearchPresenter) {
         _presenter = StateObject(wrappedValue: presenter)
     }
@@ -23,20 +28,105 @@ struct SearchView: View {
             header: {
                 ScreenHeader(
                     title: "Search",
-                    subtitle: "Find movies and explore the grid."
+                    subtitle: "Find movies and explore the grid.",
+                    searchField: SearchField(
+                        text: queryBinding,
+                        placeholder: "Search movies",
+                        onSubmit: {
+                            Task { await presenter.submitSearch() }
+                        }
+                    )
                 )
                 .padding(.horizontal, AppMetrics.xl)
                 .padding(.top, AppMetrics.md)
                 .padding(.bottom, AppMetrics.md)
             },
             content: {
-                StateCard(
-                    kind: .empty,
-                    title: "Explore",
-                    message: "Search and explore grid coming soon."
-                )
+                VStack(alignment: .leading, spacing: AppMetrics.lg) {
+                    if let banner = presenter.banner {
+                        InfoBanner(message: banner, accent: .app.secondary) {
+                            presenter.dismissBanner()
+                        }
+                    }
+
+                    content
+                    footer
+                }
             }
         )
+        .task { await presenter.onAppear() }
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    private var queryBinding: Binding<String> {
+        Binding(
+            get: { presenter.query },
+            set: { newValue in
+                let wasEmpty = presenter.query.isEmpty
+                presenter.updateQuery(newValue)
+                if newValue.isEmpty, !wasEmpty {
+                    Task { await presenter.submitSearch() }
+                }
+            }
+        )
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch presenter.state {
+        case .loading:
+            LazyVGrid(columns: columns, spacing: 0) {
+                ForEach(0..<8, id: \.self) { _ in
+                    SkeletonBlock(height: 250)
+                }
+            }
+        case .error(let message):
+            StateCard(
+                kind: .error,
+                title: "Error Loading Movies",
+                message: message
+            ) {
+                Task { await presenter.retry() }
+            }
+        case .empty:
+            StateCard(
+                kind: .empty,
+                title: "Not found",
+                message: "Try another keyword."
+            ) {
+                Task { await presenter.retry() }
+            }
+        case .loaded:
+            LazyVGrid(columns: columns, spacing: 0) {
+                ForEach(Array(presenter.movies.enumerated()), id: \.element.id) { index, movie in
+                    SearchPosterTile(movie: movie)
+                        .onAppear {
+                            if index >= presenter.movies.count - 4 {
+                                Task { await presenter.onAppear(of: movie) }
+                            }
+                        }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var footer: some View {
+        switch presenter.footer {
+        case .none:
+            EmptyView()
+        case .loading:
+            FooterLoading(label: "Loading...")
+        case .error(let message):
+            InlineRetryFooter(message: message, accent: .app.secondary) {
+                Task { await presenter.retryFooter() }
+            }
+        case .end:
+            VStack(spacing: 6) {
+                Rectangle()
+                    .fill(Color.app.border)
+                    .frame(height: 1)
+            }
+        }
     }
 }

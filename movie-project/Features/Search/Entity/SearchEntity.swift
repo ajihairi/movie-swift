@@ -7,3 +7,8 @@
 //
 
 import Foundation
+
+nonisolated enum SearchMode: Equatable, Sendable {
+    case explore
+    case keyword(String)
+}

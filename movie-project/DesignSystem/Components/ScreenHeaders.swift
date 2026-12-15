@@ -12,17 +12,20 @@ struct ScreenHeader: View {
     let title: String
     var badge: String?
     var subtitle: String?
+    var searchField: SearchField?
     var chipSection: ChipSection?
 
     init(
         title: String,
         badge: String? = nil,
         subtitle: String? = nil,
+        searchField: SearchField? = nil,
         chipSection: ChipSection? = nil
     ) {
         self.title = title
         self.badge = badge
         self.subtitle = subtitle
+        self.searchField = searchField
         self.chipSection = chipSection
     }
 
@@ -54,6 +57,10 @@ struct ScreenHeader: View {
                         .foregroundStyle(Color.app.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+            }
+
+            if let searchField {
+                searchField
             }
 
             if let chipSection {

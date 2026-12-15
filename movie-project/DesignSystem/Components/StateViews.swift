@@ -106,6 +106,57 @@ struct InfoBanner: View {
     }
 }
 
+struct InlineRetryFooter: View {
+    let message: String
+    var accent: Color = .app.secondary
+    let onRetry: () -> Void
+
+    var body: some View {
+        HStack(alignment: .center, spacing: AppMetrics.md) {
+            Image(systemName: "arrow.clockwise")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(accent)
+
+            Text(message)
+                .font(.app.meta)
+                .foregroundStyle(Color.app.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: AppMetrics.sm)
+
+            Button("Retry", action: onRetry)
+                .font(.app.label)
+                .fontWeight(.semibold)
+                .foregroundStyle(accent)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .appPill(Color.app.surface, border: accent)
+                .buttonStyle(PressableButtonStyle())
+        }
+        .padding(AppMetrics.md)
+        .appSurface(Color.app.surface, border: Color.app.border)
+    }
+}
+
+struct FooterLoading: View {
+    var label = "Loading..."
+
+    var body: some View {
+        HStack(spacing: AppMetrics.sm) {
+            ProgressView()
+                .tint(Color.app.textSecondary)
+
+            Text(label)
+                .font(.app.label)
+                .textCase(.uppercase)
+                .tracking(1.2)
+                .foregroundStyle(Color.app.textSecondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, AppMetrics.lg)
+    }
+}
+
 // buat shimmer 
 struct SkeletonBlock: View {
     var height: CGFloat = 180

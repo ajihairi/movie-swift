@@ -10,11 +10,17 @@ import Foundation
 
 enum APIEndpoint {
     case genres(sort: GenreSortOption)
+    case exploreMovies(page: Int)
+    case searchMovies(query: String, page: Int)
 
     var path: String {
         switch self {
         case .genres:
             "/genre/movie/list"
+        case .exploreMovies:
+            "/discover/movie"
+        case .searchMovies:
+            "/search/movie"
         }
     }
 
@@ -24,6 +30,20 @@ enum APIEndpoint {
             [
                 URLQueryItem(name: "language", value: "en-US"),
                 URLQueryItem(name: "sort_by", value: sort.queryValue)
+            ]
+        case .exploreMovies(let page):
+            [
+                URLQueryItem(name: "language", value: "en-US"),
+                URLQueryItem(name: "sort_by", value: "popularity.desc"),
+                URLQueryItem(name: "include_adult", value: "false"),
+                URLQueryItem(name: "page", value: "\(page)")
+            ]
+        case .searchMovies(let query, let page):
+            [
+                URLQueryItem(name: "language", value: "en-US"),
+                URLQueryItem(name: "query", value: query),
+                URLQueryItem(name: "include_adult", value: "false"),
+                URLQueryItem(name: "page", value: "\(page)")
             ]
         }
     }
