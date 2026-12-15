@@ -41,10 +41,6 @@ struct GenreTile: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity, alignment: .leading)
-
-                Text("Lihat Details")
-                    .font(.app.meta)
-                    .foregroundStyle(Color.app.textSecondary)
             }
         }
         .padding(AppMetrics.md + 2)
