@@ -11,8 +11,24 @@ import SwiftUI
 struct RootView: View {
     @ObservedObject var router: AppRouter
     let container: AppContainer
+    @State private var selectedTab: AppTab = .genres
 
     var body: some View {
-        GenresBuilder.build(container: container)
+        tabContent
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                BottomTabBar(selection: $selectedTab)
+            }
+    }
+
+    @ViewBuilder
+    private var tabContent: some View {
+        switch selectedTab {
+        case .genres:
+            NavigationStack(path: $router.path) {
+                GenresBuilder.build(container: container)
+            }
+        case .search:
+            SearchBuilder.build(container: container)
+        }
     }
 }
