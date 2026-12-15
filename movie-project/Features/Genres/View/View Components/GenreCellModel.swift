@@ -25,7 +25,7 @@ nonisolated struct GenreCell: Identifiable, Hashable, Sendable {
         case "family": "figure.2.and.child.holdinghands"
         case "fantasy": "wand.and.stars"
         case "history": "building.columns.fill"
-        case "horror": "ghost.fill"
+        case "horror": "moon.stars.fill"
         case "music": "music.note"
         case "mystery": "magnifyingglass"
         case "romance": "heart.fill"

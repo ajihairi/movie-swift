@@ -42,7 +42,7 @@ struct GenreTile: View {
                     .minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                Text("Cari Movies")
+                Text("Lihat Details")
                     .font(.app.meta)
                     .foregroundStyle(Color.app.textSecondary)
             }

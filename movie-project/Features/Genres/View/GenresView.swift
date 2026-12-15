@@ -24,7 +24,7 @@ struct GenresView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppMetrics.xxl) {
                 ScreenHeader(
-                    eyebrow: "API protocol",
+                    eyebrow: "",
                     title: "Explore Genres",
                     badge: presenter.categoryLabel,
                     subtitle: "Every official movie genre. Pick one to start browsing."
