@@ -26,16 +26,42 @@ struct GenresView: View {
 
     var body: some View {
         ZStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: AppMetrics.xxl) {
+            RefreshableScreen(
+                onRefresh: {
+                    await presenter.refresh()
+                },
+                header: {
                     ScreenHeader(
                         title: "Explore Genres",
                         badge: presenter.categoryLabel,
-                        subtitle: "Every official movie genre. Pick one to start browsing."
+                        subtitle: "Every official movie genre. Pick one to start browsing.",
+                        chipSection: ChipSection(
+                            chips: [
+                                FilterChip(
+                                    title: presenter.viewMode.title,
+                                    systemImage: presenter.viewMode.symbol,
+                                    isSelected: true
+                                ) {
+                                    draftViewMode = presenter.viewMode
+                                    showViewModeSheet = true
+                                },
+                                FilterChip(
+                                    title: presenter.sortOption.title,
+                                    systemImage: "arrow.up.arrow.down",
+                                    isSelected: true
+                                ) {
+                                    draftSortOption = presenter.sortOption
+                                    showSortSheet = true
+                                }
+                            ],
+                            resetAction: resetAction
+                        )
                     )
-
-                    chipsSection
-
+                    .padding(.horizontal, AppMetrics.xl)
+                    .padding(.top, AppMetrics.md)
+                    .padding(.bottom, AppMetrics.md)
+                },
+                content: {
                     if let banner = presenter.banner {
                         InfoBanner(message: banner, accent: .app.secondary) {
                             presenter.dismissBanner()
@@ -44,13 +70,7 @@ struct GenresView: View {
 
                     content
                 }
-                .padding(.horizontal, AppMetrics.xl)
-                .padding(.top, AppMetrics.md)
-                .padding(.bottom, 40)
-            }
-            .scrollIndicators(.hidden)
-            .appBackground()
-            .refreshable { await presenter.refresh() }
+            )
             .task { await presenter.onAppear() }
             .toolbar(.hidden, for: .navigationBar)
 
@@ -98,41 +118,12 @@ struct GenresView: View {
         }
     }
 
-    private var chipsSection: some View {
-        HStack(alignment: .center, spacing: AppMetrics.sm) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: AppMetrics.sm) {
-                    FilterChip(
-                        title: presenter.viewMode.title,
-                        systemImage: presenter.viewMode.symbol,
-                        isSelected: true
-                    ) {
-                        draftViewMode = presenter.viewMode
-                        showViewModeSheet = true
-                    }
-
-                    FilterChip(
-                        title: presenter.sortOption.title,
-                        systemImage: "arrow.up.arrow.down",
-                        isSelected: true
-                    ) {
-                        draftSortOption = presenter.sortOption
-                        showSortSheet = true
-                    }
-                }
-            }
-
-            if presenter.viewMode != .grid || presenter.sortOption != .ascending {
-                Button("Reset") {
-                    presenter.resetFilters()
-                }
-                .font(.app.label)
-                .fontWeight(.semibold)
-                .foregroundStyle(Color.app.alert)
-                .padding(.vertical, 8)
-                .buttonStyle(PressableButtonStyle())
-                .accessibilityLabel("Reset filters")
-            }
+    private var resetAction: (() -> Void)? {
+        guard presenter.viewMode != .grid || presenter.sortOption != .ascending else {
+            return nil
+        }
+        return {
+            presenter.resetFilters()
         }
     }
 

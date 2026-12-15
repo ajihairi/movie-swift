@@ -26,12 +26,12 @@ struct GenreTile: View {
 
                 Spacer(minLength: 0)
 
-                Text(cell.technicalLabel)
+                /*Text(cell.technicalLabel)
                     .font(.app.badge)
                     .foregroundStyle(Color.app.textSecondary)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
-                    .appPill(Color.app.inactiveSurface, border: Color.app.border)
+                    .appPill(Color.app.inactiveSurface, border: Color.app.border)*/
             }
 
             VStack(alignment: .leading, spacing: 2) {

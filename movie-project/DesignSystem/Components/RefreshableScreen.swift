@@ -1,0 +1,91 @@
+//
+//  RefreshableScreen.swift
+//  movie-project
+//
+//  Created by Hamzhya on 15/12/2026.
+//  Copyright © 2026 Hamzhya. All rights reserved.
+//
+
+import SwiftUI
+
+private nonisolated struct ScrollOffsetPreferenceKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
+
+struct RefreshableScreen<Header: View, Content: View>: View {
+    let onRefresh: () async -> Void
+    let header: Header
+    let content: Content
+
+    @State private var isHeaderElevated = false
+
+    init(
+        onRefresh: @escaping () async -> Void,
+        @ViewBuilder header: () -> Header,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.onRefresh = onRefresh
+        self.header = header()
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.app.background)
+                .shadow(
+                    color: Color.black.opacity(isHeaderElevated ? 0.14 : 0),
+                    radius: 4,
+                    x: 0,
+                    y: 2
+                )
+                .overlay(alignment: .bottom) {
+                    Rectangle()
+                        .fill(Color.black.opacity(isHeaderElevated ? 0.06 : 0))
+                        .frame(height: 1)
+                        .shadow(
+                            color: Color.black.opacity(isHeaderElevated ? 0.12 : 0),
+                            radius: 4,
+                            x: 0,
+                            y: 2
+                        )
+                        .offset(y: 1)
+                }
+                .animation(.easeOut(duration: 0.18), value: isHeaderElevated)
+                .zIndex(1)
+
+            ScrollView {
+                GeometryReader { proxy in
+                    Color.clear.preference(
+                        key: ScrollOffsetPreferenceKey.self,
+                        value: proxy.frame(in: .named("refreshableScreenScroll")).minY
+                    )
+                }
+                .frame(height: 0)
+
+                VStack(alignment: .leading, spacing: AppMetrics.xxl) {
+                    content
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, AppMetrics.xl)
+                .padding(.top, AppMetrics.md)
+                .padding(.bottom, 40)
+            }
+            .scrollIndicators(.hidden)
+            .coordinateSpace(name: "refreshableScreenScroll")
+            .onPreferenceChange(ScrollOffsetPreferenceKey.self) { offset in
+                let isScrolled = offset < -1
+                if isScrolled != isHeaderElevated {
+                    isHeaderElevated = isScrolled
+                }
+            }
+            .refreshable { await onRefresh() }
+        }
+        .appBackground()
+    }
+}

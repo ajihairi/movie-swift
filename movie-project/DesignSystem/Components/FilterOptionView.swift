@@ -26,8 +26,8 @@ struct FilterOptionView: View {
                     .font(.app.body)
                     .foregroundStyle(isSelected ? Color.app.primary : Color.app.textSecondary)
             }
-            .padding(.horizontal, 4)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 12)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(isSelected ? Color.app.primary.opacity(0.16) : Color.clear)

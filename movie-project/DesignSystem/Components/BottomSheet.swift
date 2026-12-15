@@ -32,10 +32,9 @@ struct BottomSheet<Content: View>: View {
     var body: some View {
         GeometryReader { proxy in
             ZStack(alignment: .bottom) {
-                Rectangle()
-                    .fill(.ultraThinMaterial)
+                Color.black.opacity(0.18)
                     .ignoresSafeArea()
-                    .onTapGesture(perform: onDismiss)
+                    .allowsHitTesting(false)
 
                 VStack(spacing: 0) {
                     header
@@ -60,8 +59,10 @@ struct BottomSheet<Content: View>: View {
                         style: .continuous
                     )
                 )
+                .contentShape(Rectangle())
+                .zIndex(1)
             }
-            .ignoresSafeArea()
+            .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .ignoresSafeArea()
     }

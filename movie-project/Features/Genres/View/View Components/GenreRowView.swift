@@ -30,9 +30,9 @@ struct GenreRowView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
 
-                Text(cell.technicalLabel)
+                /*Text(cell.technicalLabel)
                     .font(.app.meta)
-                    .foregroundStyle(Color.app.textSecondary)
+                    .foregroundStyle(Color.app.textSecondary)*/
             }
 
             Spacer(minLength: 0)
