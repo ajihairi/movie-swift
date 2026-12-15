@@ -1,17 +1,20 @@
+//
+//  ContentView.swift
+//  movie-project
+//
+//  Created by Hamzhya on 15/12/2026.
+//  Copyright © 2026 Hamzhya. All rights reserved.
+//
+
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
+        Text("movie-project")
             .padding()
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
 }
