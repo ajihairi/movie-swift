@@ -70,3 +70,21 @@ struct ScreenHeader: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+struct BackButton: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        Button {
+            dismiss()
+        } label: {
+            Image(systemName: "chevron.left")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Color.app.textPrimary)
+                .frame(width: 36, height: 36)
+                .appSurface(Color.app.surface, radius: 18)
+        }
+        .buttonStyle(PressableButtonStyle())
+        .accessibilityLabel("Back")
+    }
+}

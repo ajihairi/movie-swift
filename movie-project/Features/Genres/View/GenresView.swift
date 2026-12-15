@@ -25,96 +25,90 @@ struct GenresView: View {
     }
 
     var body: some View {
-        ZStack {
-            RefreshableScreen(
-                onRefresh: {
-                    await presenter.refresh()
-                },
-                header: {
-                    ScreenHeader(
-                        title: "Explore Genres",
-                        badge: presenter.categoryLabel,
-                        subtitle: "Every official movie genre. Pick one to start browsing.",
-                        chipSection: ChipSection(
-                            chips: [
-                                FilterChip(
-                                    title: presenter.viewMode.title,
-                                    systemImage: presenter.viewMode.symbol,
-                                    isSelected: presenter.viewMode != .grid
-                                ) {
-                                    draftViewMode = presenter.viewMode
-                                    showViewModeSheet = true
-                                },
-                                FilterChip(
-                                    title: presenter.sortOption.title,
-                                    systemImage: "arrow.up.arrow.down",
-                                    isSelected: presenter.sortOption != .ascending
-                                ) {
-                                    draftSortOption = presenter.sortOption
-                                    showSortSheet = true
-                                }
-                            ],
-                            resetAction: resetAction
-                        )
+        RefreshableScreen(
+            onRefresh: {
+                await presenter.refresh()
+            },
+            header: {
+                ScreenHeader(
+                    title: "Explore Genres",
+                    badge: presenter.categoryLabel,
+                    subtitle: "Every official movie genre. Pick one to start browsing.",
+                    chipSection: ChipSection(
+                        chips: [
+                            FilterChip(
+                                title: presenter.viewMode.title,
+                                systemImage: presenter.viewMode.symbol,
+                                isSelected: presenter.viewMode != .grid
+                            ) {
+                                draftViewMode = presenter.viewMode
+                                showViewModeSheet = true
+                            },
+                            FilterChip(
+                                title: presenter.sortOption.title,
+                                systemImage: "arrow.up.arrow.down",
+                                isSelected: presenter.sortOption != .ascending
+                            ) {
+                                draftSortOption = presenter.sortOption
+                                showSortSheet = true
+                            }
+                        ],
+                        resetAction: resetAction
                     )
-                    .padding(.horizontal, AppMetrics.xl)
-                    .padding(.top, AppMetrics.md)
-                    .padding(.bottom, AppMetrics.md)
+                )
+                .padding(.horizontal, AppMetrics.xl)
+                .padding(.top, AppMetrics.md)
+                .padding(.bottom, AppMetrics.md)
+            },
+            content: {
+                if let banner = presenter.banner {
+                    InfoBanner(message: banner, accent: .app.secondary) {
+                        presenter.dismissBanner()
+                    }
+                }
+
+                content
+            }
+        )
+        .task { await presenter.onAppear() }
+        .toolbar(.hidden, for: .navigationBar)
+        .fullScreenCover(isPresented: $showViewModeSheet) {
+            BottomSheet(
+                title: "Select View Mode",
+                onApply: {
+                    presenter.applyViewMode(draftViewMode)
+                    showViewModeSheet = false
                 },
-                content: {
-                    if let banner = presenter.banner {
-                        InfoBanner(message: banner, accent: .app.secondary) {
-                            presenter.dismissBanner()
-                        }
-                    }
-
-                    content
+                onDismiss: {
+                    showViewModeSheet = false
                 }
-            )
-            .task { await presenter.onAppear() }
-            .toolbar(.hidden, for: .navigationBar)
-
-            if showViewModeSheet {
-                BottomSheet(
-                    title: "Select View Mode",
-                    onApply: {
-                        presenter.applyViewMode(draftViewMode)
-                        showViewModeSheet = false
-                    },
-                    onDismiss: {
-                        showViewModeSheet = false
-                    }
-                ) {
-                    ForEach(GenreViewMode.allCases) { mode in
-                        FilterOptionView(title: mode.title, isSelected: draftViewMode == mode) {
-                            draftViewMode = mode
-                        }
+            ) {
+                ForEach(GenreViewMode.allCases) { mode in
+                    FilterOptionView(title: mode.title, isSelected: draftViewMode == mode) {
+                        draftViewMode = mode
                     }
                 }
-                .transition(.move(edge: .bottom))
-                .zIndex(1)
             }
-
-            if showSortSheet {
-                BottomSheet(
-                    title: "Select Sort",
-                    onApply: {
-                        presenter.applySort(draftSortOption)
-                        showSortSheet = false
-                    },
-                    onDismiss: {
-                        showSortSheet = false
-                    }
-                ) {
-                    ForEach(GenreSortOption.allCases) { option in
-                        FilterOptionView(title: option.title, isSelected: draftSortOption == option) {
-                            draftSortOption = option
-                        }
+            .presentationBackground(.clear)
+        }
+        .fullScreenCover(isPresented: $showSortSheet) {
+            BottomSheet(
+                title: "Select Sort",
+                onApply: {
+                    presenter.applySort(draftSortOption)
+                    showSortSheet = false
+                },
+                onDismiss: {
+                    showSortSheet = false
+                }
+            ) {
+                ForEach(GenreSortOption.allCases) { option in
+                    FilterOptionView(title: option.title, isSelected: draftSortOption == option) {
+                        draftSortOption = option
                     }
                 }
-                .transition(.move(edge: .bottom))
-                .zIndex(1)
             }
+            .presentationBackground(.clear)
         }
     }
 
@@ -164,6 +158,9 @@ struct GenresView: View {
                         accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary,
                         onAppear: {
                             Task { await presenter.onAppear(of: cell) }
+                        },
+                        onTap: {
+                            presenter.open(cell)
                         }
                     )
                 }
@@ -176,6 +173,9 @@ struct GenresView: View {
                         accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary,
                         onAppear: {
                             Task { await presenter.onAppear(of: cell) }
+                        },
+                        onTap: {
+                            presenter.open(cell)
                         }
                     )
                 }

@@ -12,56 +12,60 @@ struct GenreRowView: View {
     let cell: GenreCell
     let accent: Color
     var onAppear: (() -> Void)?
+    let onTap: () -> Void
 
     var body: some View {
-        HStack(spacing: AppMetrics.md) {
-            RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
-                .fill(Color.app.primary.opacity(0.10))
-                .frame(width: 40, height: 40)
-                .overlay(
-                    Image(systemName: cell.symbol)
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(accent)
-                )
+        Button(action: onTap) {
+            HStack(spacing: AppMetrics.md) {
+                RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
+                    .fill(Color.app.primary.opacity(0.10))
+                    .frame(width: 40, height: 40)
+                    .overlay(
+                        Image(systemName: cell.symbol)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(accent)
+                    )
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(cell.name)
-                    .font(.app.section)
-                    .foregroundStyle(Color.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(cell.name)
+                        .font(.app.section)
+                        .foregroundStyle(Color.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
 
-                /*Text(cell.technicalLabel)
-                    .font(.app.meta)
-                    .foregroundStyle(Color.app.textSecondary)*/
-            }
-
-            Spacer(minLength: 0)
-        }
-        .padding(AppMetrics.md + 2)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            ZStack {
-                Color.app.textPrimary
-
-                if let url = cell.featuredImageURL {
-                    GeometryReader { proxy in
-                        CachedAsyncImage(url: url)
-                            .frame(width: proxy.size.width, height: proxy.size.height)
-                            .clipped()
-                    }
+                    /*Text(cell.technicalLabel)
+                        .font(.app.meta)
+                        .foregroundStyle(Color.app.textSecondary)*/
                 }
 
-                Color.black.opacity(0.10)
+                Spacer(minLength: 0)
             }
+            .padding(AppMetrics.md + 2)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                ZStack {
+                    Color.app.textPrimary
+
+                    if let url = cell.featuredImageURL {
+                        GeometryReader { proxy in
+                            CachedAsyncImage(url: url)
+                                .frame(width: proxy.size.width, height: proxy.size.height)
+                                .clipped()
+                        }
+                    }
+
+                    Color.black.opacity(0.10)
+                }
+            }
+            .clipShape(
+                RoundedRectangle(cornerRadius: AppMetrics.radiusCard, style: .continuous)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: AppMetrics.radiusCard, style: .continuous)
+                    .strokeBorder(Color.app.border, lineWidth: AppMetrics.border)
+            )
         }
-        .clipShape(
-            RoundedRectangle(cornerRadius: AppMetrics.radiusCard, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: AppMetrics.radiusCard, style: .continuous)
-                .strokeBorder(Color.app.border, lineWidth: AppMetrics.border)
-        )
+        .buttonStyle(PressableButtonStyle())
         .onAppear { onAppear?() }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(cell.name) genre")

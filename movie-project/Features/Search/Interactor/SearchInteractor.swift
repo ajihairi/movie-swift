@@ -8,6 +8,7 @@
 
 import Foundation
 
+// biar ga kebawa ke @MainActor, aman di service/bg
 nonisolated struct SearchBatch: Equatable, Sendable {
     let movies: [MovieSummary]
     let page: Int

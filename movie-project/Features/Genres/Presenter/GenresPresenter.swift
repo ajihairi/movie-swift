@@ -17,11 +17,13 @@ final class GenresPresenter: ObservableObject {
     @Published private(set) var sortOption: GenreSortOption = .ascending
 
     private let interactor: GenresInteractor
+    private let router: GenresRouting
     private var didLoad = false
     private var featuredRequested = Set<Int>()
 
-    init(interactor: GenresInteractor) {
+    init(interactor: GenresInteractor, router: GenresRouting) {
         self.interactor = interactor
+        self.router = router
     }
 
     var categoryLabel: String? {
@@ -66,6 +68,13 @@ final class GenresPresenter: ObservableObject {
 
     func dismissBanner() {
         banner = nil
+    }
+
+    func open(_ cell: GenreCell) {
+        guard case .loaded(let cells) = state else { return }
+        let allGenres = cells.map { Genre(id: $0.id, name: $0.name) }
+        let genre = allGenres.first(where: { $0.id == cell.id }) ?? Genre(id: cell.id, name: cell.name)
+        router.showMovies(genre: genre, allGenres: allGenres)
     }
 
     func applyViewMode(_ mode: GenreViewMode) {
@@ -133,7 +142,7 @@ enum GenresBuilder {
     @MainActor
     static func build(container: AppContainer) -> some View {
         let interactor = GenresInteractor(service: container.service)
-        let presenter = GenresPresenter(interactor: interactor)
+        let presenter = GenresPresenter(interactor: interactor, router: container.router)
         return GenresView(presenter: presenter)
     }
 }

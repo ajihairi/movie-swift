@@ -8,11 +8,17 @@
 
 import Combine
 
-enum AppRoute: Hashable {}
+enum AppRoute: Hashable {
+    case movies(genre: Genre, allGenres: [Genre])
+}
 
 @MainActor
 final class AppRouter: ObservableObject {
     @Published var path: [AppRoute] = []
+
+    func push(_ route: AppRoute) {
+        path.append(route)
+    }
 
     func pop() {
         guard !path.isEmpty else { return }

@@ -26,6 +26,16 @@ struct RootView: View {
         case .genres:
             NavigationStack(path: $router.path) {
                 GenresBuilder.build(container: container)
+                    .navigationDestination(for: AppRoute.self) { route in
+                        switch route {
+                        case .movies(let genre, let allGenres):
+                            MoviesBuilder.build(
+                                container: container,
+                                genre: genre,
+                                allGenres: allGenres
+                            )
+                        }
+                    }
             }
         case .search:
             SearchBuilder.build(container: container)
