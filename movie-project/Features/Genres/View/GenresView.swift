@@ -25,67 +25,75 @@ struct GenresView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: AppMetrics.xxl) {
-                ScreenHeader(
-                    title: "Explore Genres",
-                    badge: presenter.categoryLabel,
-                    subtitle: "Every official movie genre. Pick one to start browsing."
-                )
+        ZStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: AppMetrics.xxl) {
+                    ScreenHeader(
+                        title: "Explore Genres",
+                        badge: presenter.categoryLabel,
+                        subtitle: "Every official movie genre. Pick one to start browsing."
+                    )
 
-                chipsSection
+                    chipsSection
 
-                if let banner = presenter.banner {
-                    InfoBanner(message: banner, accent: .app.secondary) {
-                        presenter.dismissBanner()
+                    if let banner = presenter.banner {
+                        InfoBanner(message: banner, accent: .app.secondary) {
+                            presenter.dismissBanner()
+                        }
                     }
-                }
 
-                content
+                    content
+                }
+                .padding(.horizontal, AppMetrics.xl)
+                .padding(.top, AppMetrics.md)
+                .padding(.bottom, 40)
             }
-            .padding(.horizontal, AppMetrics.xl)
-            .padding(.top, AppMetrics.md)
-            .padding(.bottom, 40)
-        }
-        .scrollIndicators(.hidden)
-        .appBackground()
-        .refreshable { await presenter.refresh() }
-        .task { await presenter.onAppear() }
-        .toolbar(.hidden, for: .navigationBar)
-        .sheet(isPresented: $showViewModeSheet) {
-            BottomSheet(
-                title: "Select View Mode",
-                onApply: {
-                    presenter.applyViewMode(draftViewMode)
-                    showViewModeSheet = false
-                },
-                onDismiss: {
-                    showViewModeSheet = false
-                }
-            ) {
-                ForEach(GenreViewMode.allCases) { mode in
-                    FilterOptionView(title: mode.title, isSelected: draftViewMode == mode) {
-                        draftViewMode = mode
+            .scrollIndicators(.hidden)
+            .appBackground()
+            .refreshable { await presenter.refresh() }
+            .task { await presenter.onAppear() }
+            .toolbar(.hidden, for: .navigationBar)
+
+            if showViewModeSheet {
+                BottomSheet(
+                    title: "Select View Mode",
+                    onApply: {
+                        presenter.applyViewMode(draftViewMode)
+                        showViewModeSheet = false
+                    },
+                    onDismiss: {
+                        showViewModeSheet = false
+                    }
+                ) {
+                    ForEach(GenreViewMode.allCases) { mode in
+                        FilterOptionView(title: mode.title, isSelected: draftViewMode == mode) {
+                            draftViewMode = mode
+                        }
                     }
                 }
+                .transition(.move(edge: .bottom))
+                .zIndex(1)
             }
-        }
-        .sheet(isPresented: $showSortSheet) {
-            BottomSheet(
-                title: "Select Sort",
-                onApply: {
-                    presenter.applySort(draftSortOption)
-                    showSortSheet = false
-                },
-                onDismiss: {
-                    showSortSheet = false
-                }
-            ) {
-                ForEach(GenreSortOption.allCases) { option in
-                    FilterOptionView(title: option.title, isSelected: draftSortOption == option) {
-                        draftSortOption = option
+
+            if showSortSheet {
+                BottomSheet(
+                    title: "Select Sort",
+                    onApply: {
+                        presenter.applySort(draftSortOption)
+                        showSortSheet = false
+                    },
+                    onDismiss: {
+                        showSortSheet = false
+                    }
+                ) {
+                    ForEach(GenreSortOption.allCases) { option in
+                        FilterOptionView(title: option.title, isSelected: draftSortOption == option) {
+                            draftSortOption = option
+                        }
                     }
                 }
+                .transition(.move(edge: .bottom))
+                .zIndex(1)
             }
         }
     }
@@ -114,15 +122,17 @@ struct GenresView: View {
                 }
             }
 
-            Button("Reset") {
-                presenter.resetFilters()
+            if presenter.viewMode != .grid || presenter.sortOption != .ascending {
+                Button("Reset") {
+                    presenter.resetFilters()
+                }
+                .font(.app.label)
+                .fontWeight(.semibold)
+                .foregroundStyle(Color.app.alert)
+                .padding(.vertical, 8)
+                .buttonStyle(PressableButtonStyle())
+                .accessibilityLabel("Reset filters")
             }
-            .font(.app.label)
-            .fontWeight(.semibold)
-            .foregroundStyle(Color.app.alert)
-            .padding(.vertical, 8)
-            .buttonStyle(PressableButtonStyle())
-            .accessibilityLabel("Reset filters")
         }
     }
 

@@ -30,34 +30,40 @@ struct BottomSheet<Content: View>: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            header
+        GeometryReader { proxy in
+            ZStack(alignment: .bottom) {
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                    .ignoresSafeArea()
+                    .onTapGesture(perform: onDismiss)
 
-            ScrollView {
                 VStack(spacing: 0) {
-                    content
-                }
-                .padding(.horizontal, 16)
-            }
-            .scrollIndicators(.hidden)
+                    header
 
-            PrimaryButtonContainer(title: applyTitle, action: onApply)
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            content
+                        }
+                        .padding(.horizontal, 16)
+                    }
+                    .scrollIndicators(.hidden)
+
+                    PrimaryButtonContainer(title: applyTitle, action: onApply)
+                }
+                .padding(0)
+                .frame(width: proxy.size.width, height: proxy.size.height / 2, alignment: .top)
+                .background(.ultraThinMaterial)
+                .clipShape(
+                    UnevenRoundedRectangle(
+                        topLeadingRadius: 16,
+                        topTrailingRadius: 16,
+                        style: .continuous
+                    )
+                )
+            }
+            .ignoresSafeArea()
         }
-        .padding(0)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(.ultraThinMaterial)
-        .clipShape(
-            UnevenRoundedRectangle(
-                topLeadingRadius: 16,
-                topTrailingRadius: 16,
-                style: .continuous
-            )
-        )
-        .ignoresSafeArea(edges: .bottom)
-        .presentationDetents([.fraction(0.5)])
-        .presentationDragIndicator(.hidden)
-        .presentationCornerRadius(16)
-        .presentationBackground(Color.clear)
+        .ignoresSafeArea()
     }
 
     private var header: some View {
