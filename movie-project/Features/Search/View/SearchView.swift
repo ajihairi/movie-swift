@@ -12,7 +12,7 @@ struct SearchView: View {
     @StateObject private var presenter: SearchPresenter
 
     private let columns = Array(
-        repeating: GridItem(.flexible(), spacing: AppMetrics.sm),
+        repeating: GridItem(.flexible(), spacing: 0),
         count: 4
     )
 
@@ -22,13 +22,14 @@ struct SearchView: View {
 
     var body: some View {
         RefreshableScreen(
+            contentHorizontalPadding: 0,
             onRefresh: {
                 await presenter.refresh()
             },
             header: {
                 ScreenHeader(
                     title: "Search",
-                    subtitle: "Find movies and explore the grid.",
+                    subtitle: "Find your movies",
                     searchField: SearchField(
                         text: queryBinding,
                         placeholder: "Search movies",
@@ -47,10 +48,12 @@ struct SearchView: View {
                         InfoBanner(message: banner, accent: .app.secondary) {
                             presenter.dismissBanner()
                         }
+                        .padding(.horizontal, AppMetrics.xl)
                     }
 
                     content
                     footer
+                        .padding(.horizontal, AppMetrics.xl)
                 }
             }
         )
@@ -88,6 +91,7 @@ struct SearchView: View {
             ) {
                 Task { await presenter.retry() }
             }
+            .padding(.horizontal, AppMetrics.xl)
         case .empty:
             StateCard(
                 kind: .empty,
@@ -96,6 +100,7 @@ struct SearchView: View {
             ) {
                 Task { await presenter.retry() }
             }
+            .padding(.horizontal, AppMetrics.xl)
         case .loaded:
             LazyVGrid(columns: columns, spacing: 0) {
                 ForEach(Array(presenter.movies.enumerated()), id: \.element.id) { index, movie in

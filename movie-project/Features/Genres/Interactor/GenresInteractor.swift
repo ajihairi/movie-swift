@@ -19,4 +19,10 @@ final class GenresInteractor {
     func loadGenres(sort: GenreSortOption) async throws -> [Genre] {
         try await service.genres(sort: sort)
     }
+
+    /// Featured movie per genre: ambil backdrop/poster movie populer pertama untuk background cell/row Genres.
+    func loadFeaturedImage(genreID: Int) async throws -> URL? {
+        let featured = try await service.featuredMovie(genreID: genreID)
+        return featured?.backdropURL ?? featured?.posterURL
+    }
 }

@@ -159,13 +159,25 @@ struct GenresView: View {
         case .grid:
             LazyVGrid(columns: columns, spacing: AppMetrics.gridSpacing) {
                 ForEach(Array(cells.enumerated()), id: \.element.id) { index, cell in
-                    GenreTile(cell: cell, accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary)
+                    GenreTile(
+                        cell: cell,
+                        accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary,
+                        onAppear: {
+                            Task { await presenter.onAppear(of: cell) }
+                        }
+                    )
                 }
             }
         case .list:
             LazyVStack(spacing: AppMetrics.sm) {
                 ForEach(Array(cells.enumerated()), id: \.element.id) { index, cell in
-                    GenreRowView(cell: cell, accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary)
+                    GenreRowView(
+                        cell: cell,
+                        accent: index.isMultiple(of: 2) ? .app.primary : .app.secondary,
+                        onAppear: {
+                            Task { await presenter.onAppear(of: cell) }
+                        }
+                    )
                 }
             }
         }

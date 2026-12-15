@@ -17,14 +17,7 @@ struct SearchPosterTile: View {
                 .frame(width: proxy.size.width, height: proxy.size.height)
                 .clipped()
         }
-        .frame(height: 250)
-        .clipShape(
-            RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
-                .strokeBorder(Color.app.border, lineWidth: AppMetrics.border)
-        )
+        .frame(height: 200)
         .accessibilityLabel(movie.title)
     }
 }

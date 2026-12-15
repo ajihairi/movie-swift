@@ -18,6 +18,7 @@ final class GenresPresenter: ObservableObject {
 
     private let interactor: GenresInteractor
     private var didLoad = false
+    private var featuredRequested = Set<Int>()
 
     init(interactor: GenresInteractor) {
         self.interactor = interactor
@@ -40,6 +41,27 @@ final class GenresPresenter: ObservableObject {
 
     func refresh() async {
         await load(showLoading: false)
+    }
+
+    /// Lazy fetch featured movie image per genre untuk background cell/row.
+    func onAppear(of cell: GenreCell) async {
+        guard case .loaded(let cells) = state,
+              let index = cells.firstIndex(where: { $0.id == cell.id }),
+              cells[index].featuredImageURL == nil,
+              !featuredRequested.contains(cell.id) else { return }
+
+        featuredRequested.insert(cell.id)
+
+        do {
+            let url = try await interactor.loadFeaturedImage(genreID: cell.id)
+            guard let url,
+                  case .loaded(var updated) = state,
+                  let currentIndex = updated.firstIndex(where: { $0.id == cell.id }) else { return }
+            updated[currentIndex].featuredImageURL = url
+            state = .loaded(updated)
+        } catch {
+            // Background featured image supplementary; kalau gagal tetap pakai fallback color.
+        }
     }
 
     func dismissBanner() {
@@ -90,6 +112,7 @@ final class GenresPresenter: ObservableObject {
         do {
             let fetched = try await interactor.loadGenres(sort: sortOption)
             let cells = fetched.map { GenreCell(id: $0.id, name: $0.name) }
+            featuredRequested.removeAll()
             state = cells.isEmpty ? .empty : .loaded(sorted(cells))
             banner = nil
         } catch {

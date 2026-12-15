@@ -11,12 +11,13 @@ import SwiftUI
 struct GenreTile: View {
     let cell: GenreCell
     let accent: Color
+    var onAppear: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppMetrics.md) {
             HStack(alignment: .top, spacing: AppMetrics.sm) {
                 RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
-                    .fill(Color.app.inactiveSurface)
+                    .fill(Color.app.primary.opacity(0.10))
                     .frame(width: 40, height: 40)
                     .overlay(
                         Image(systemName: cell.symbol)
@@ -37,7 +38,7 @@ struct GenreTile: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(cell.name)
                     .font(.app.section)
-                    .foregroundStyle(Color.app.textPrimary)
+                    .foregroundStyle(Color.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -45,9 +46,30 @@ struct GenreTile: View {
         }
         .padding(AppMetrics.md + 2)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .appSurface(Color.app.surface)
+        .background {
+            ZStack {
+                Color.app.textPrimary
+
+                if let url = cell.featuredImageURL {
+                    GeometryReader { proxy in
+                        CachedAsyncImage(url: url)
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                            .clipped()
+                    }
+                }
+
+                Color.black.opacity(0.10)
+            }
+        }
+        .clipShape(
+            RoundedRectangle(cornerRadius: AppMetrics.radiusCard, style: .continuous)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: AppMetrics.radiusCard, style: .continuous)
+                .strokeBorder(Color.app.border, lineWidth: AppMetrics.border)
+        )
+        .onAppear { onAppear?() }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(cell.name) genre")
     }
 }
-

@@ -10,6 +10,7 @@ import Foundation
 nonisolated struct GenreCell: Identifiable, Hashable, Sendable {
     let id: Int
     let name: String
+    var featuredImageURL: URL? = nil
 
     var technicalLabel: String { "tmdb_id: \(id)" }
 

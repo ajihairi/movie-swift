@@ -43,14 +43,17 @@ struct RefreshableScreen<Header: View, Content: View>: View {
     let onRefresh: () async -> Void
     let header: Header
     let content: Content
+    let contentHorizontalPadding: CGFloat
 
     @State private var isHeaderElevated = false
 
     init(
+        contentHorizontalPadding: CGFloat = AppMetrics.xl,
         onRefresh: @escaping () async -> Void,
         @ViewBuilder header: () -> Header,
         @ViewBuilder content: () -> Content
     ) {
+        self.contentHorizontalPadding = contentHorizontalPadding
         self.onRefresh = onRefresh
         self.header = header()
         self.content = content()
@@ -88,7 +91,7 @@ struct RefreshableScreen<Header: View, Content: View>: View {
                     content
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, AppMetrics.xl)
+                .padding(.horizontal, contentHorizontalPadding)
                 .padding(.top, AppMetrics.md)
                 .padding(.bottom, 40)
             }
