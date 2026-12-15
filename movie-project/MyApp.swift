@@ -21,7 +21,7 @@ struct MyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView(router: router, container: container)
                 .preferredColorScheme(.light)
         }
     }
