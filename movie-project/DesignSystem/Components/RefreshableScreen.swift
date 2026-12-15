@@ -16,6 +16,29 @@ private nonisolated struct ScrollOffsetPreferenceKey: PreferenceKey {
     }
 }
 
+private struct ScrollOffsetObserver: ViewModifier {
+    @Binding var isScrolled: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentOffset.y > 1
+            } action: { _, newValue in
+                if isScrolled != newValue {
+                    isScrolled = newValue
+                }
+            }
+        } else {
+            content.onPreferenceChange(ScrollOffsetPreferenceKey.self) { offset in
+                let newValue = offset < -1
+                if isScrolled != newValue {
+                    isScrolled = newValue
+                }
+            }
+        }
+    }
+}
+
 struct RefreshableScreen<Header: View, Content: View>: View {
     let onRefresh: () async -> Void
     let header: Header
@@ -38,24 +61,17 @@ struct RefreshableScreen<Header: View, Content: View>: View {
             header
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color.app.background)
+                .overlay(alignment: .bottom) {
+                    Rectangle()
+                        .fill(Color.app.border.opacity(isHeaderElevated ? 1 : 0))
+                        .frame(height: 1)
+                }
                 .shadow(
-                    color: Color.black.opacity(isHeaderElevated ? 0.14 : 0),
+                    color: Color.black.opacity(isHeaderElevated ? 0.10 : 0),
                     radius: 4,
                     x: 0,
                     y: 2
                 )
-                .overlay(alignment: .bottom) {
-                    Rectangle()
-                        .fill(Color.black.opacity(isHeaderElevated ? 0.06 : 0))
-                        .frame(height: 1)
-                        .shadow(
-                            color: Color.black.opacity(isHeaderElevated ? 0.12 : 0),
-                            radius: 4,
-                            x: 0,
-                            y: 2
-                        )
-                        .offset(y: 1)
-                }
                 .animation(.easeOut(duration: 0.18), value: isHeaderElevated)
                 .zIndex(1)
 
@@ -78,12 +94,7 @@ struct RefreshableScreen<Header: View, Content: View>: View {
             }
             .scrollIndicators(.hidden)
             .coordinateSpace(name: "refreshableScreenScroll")
-            .onPreferenceChange(ScrollOffsetPreferenceKey.self) { offset in
-                let isScrolled = offset < -1
-                if isScrolled != isHeaderElevated {
-                    isHeaderElevated = isScrolled
-                }
-            }
+            .modifier(ScrollOffsetObserver(isScrolled: $isHeaderElevated))
             .refreshable { await onRefresh() }
         }
         .appBackground()

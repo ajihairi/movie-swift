@@ -27,12 +27,12 @@ struct FilterChip: View {
                     .textCase(.uppercase)
                     .tracking(1.2)
             }
-            .foregroundStyle(isSelected ? Color.app.textPrimary : Color.app.textSecondary)
+            .foregroundStyle(Color.app.textPrimary)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .appPill(
-                isSelected ? Color.app.primary : Color.app.inactiveSurface,
-                border: Color.app.border
+                isSelected ? Color.app.primary : Color.app.surface,
+                border: Color.app.primary
             )
         }
         .buttonStyle(PressableButtonStyle())

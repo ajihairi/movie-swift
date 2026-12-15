@@ -40,7 +40,7 @@ struct GenresView: View {
                                 FilterChip(
                                     title: presenter.viewMode.title,
                                     systemImage: presenter.viewMode.symbol,
-                                    isSelected: true
+                                    isSelected: presenter.viewMode != .grid
                                 ) {
                                     draftViewMode = presenter.viewMode
                                     showViewModeSheet = true
@@ -48,7 +48,7 @@ struct GenresView: View {
                                 FilterChip(
                                     title: presenter.sortOption.title,
                                     systemImage: "arrow.up.arrow.down",
-                                    isSelected: true
+                                    isSelected: presenter.sortOption != .ascending
                                 ) {
                                     draftSortOption = presenter.sortOption
                                     showSortSheet = true

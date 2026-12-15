@@ -8,6 +8,37 @@
 
 import SwiftUI
 
+private struct BottomSheetBackdropMask: Shape {
+    let sheetHeight: CGFloat
+    let cornerRadius: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        let sheetTop = rect.maxY - sheetHeight
+        let radius = cornerRadius
+
+        path.addRect(rect)
+
+        var cutout = Path()
+        cutout.move(to: CGPoint(x: rect.minX, y: rect.maxY))
+        cutout.addLine(to: CGPoint(x: rect.minX, y: sheetTop + radius))
+        cutout.addQuadCurve(
+            to: CGPoint(x: rect.minX + radius, y: sheetTop),
+            control: CGPoint(x: rect.minX, y: sheetTop)
+        )
+        cutout.addLine(to: CGPoint(x: rect.maxX - radius, y: sheetTop))
+        cutout.addQuadCurve(
+            to: CGPoint(x: rect.maxX, y: sheetTop + radius),
+            control: CGPoint(x: rect.maxX, y: sheetTop)
+        )
+        cutout.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY))
+        cutout.closeSubpath()
+
+        path.addPath(cutout)
+        return path
+    }
+}
+
 struct BottomSheet<Content: View>: View {
     let title: String
     let applyTitle: String
@@ -31,8 +62,19 @@ struct BottomSheet<Content: View>: View {
 
     var body: some View {
         GeometryReader { proxy in
+            let sheetHeight = proxy.size.height / 2
+
             ZStack(alignment: .bottom) {
+                // masking buat blurr bg bottomsheet
                 Color.black.opacity(0.18)
+                    .mask(
+                        BottomSheetBackdropMask(
+                            sheetHeight: sheetHeight,
+                            cornerRadius: 16
+                        )
+                        .fill(Color.white, style: FillStyle(eoFill: true))
+                        .ignoresSafeArea()
+                    )
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
 
@@ -50,11 +92,13 @@ struct BottomSheet<Content: View>: View {
                     PrimaryButtonContainer(title: applyTitle, action: onApply)
                 }
                 .padding(0)
-                .frame(width: proxy.size.width, height: proxy.size.height / 2, alignment: .top)
+                .frame(width: proxy.size.width, height: sheetHeight, alignment: .top)
                 .background(.ultraThinMaterial)
                 .clipShape(
                     UnevenRoundedRectangle(
                         topLeadingRadius: 16,
+                        bottomLeadingRadius: 0,
+                        bottomTrailingRadius: 0,
                         topTrailingRadius: 16,
                         style: .continuous
                     )
