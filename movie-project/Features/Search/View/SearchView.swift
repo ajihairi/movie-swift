@@ -28,8 +28,8 @@ struct SearchView: View {
             },
             header: {
                 ScreenHeader(
-                    title: "Search",
-                    subtitle: "Find your movies",
+                    title: "",
+                    subtitle: "",
                     searchField: SearchField(
                         text: queryBinding,
                         placeholder: "Search movies",

@@ -9,14 +9,14 @@
 import SwiftUI
 
 struct ScreenHeader: View {
-    let title: String
+    let title: String?
     var badge: String?
     var subtitle: String?
     var searchField: SearchField?
     var chipSection: ChipSection?
 
     init(
-        title: String,
+        title: String? = nil,
         badge: String? = nil,
         subtitle: String? = nil,
         searchField: SearchField? = nil,
@@ -33,10 +33,12 @@ struct ScreenHeader: View {
         VStack(alignment: .leading, spacing: AppMetrics.lg) {
             VStack(alignment: .leading, spacing: AppMetrics.sm) {
                 HStack(alignment: .firstTextBaseline, spacing: AppMetrics.sm) {
-                    Text(title)
-                        .font(.app.display)
-                        .foregroundStyle(Color.app.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if let title {
+                        Text(title)
+                            .font(.app.display)
+                            .foregroundStyle(Color.app.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
                     if let badge {
                         Text(badge)
