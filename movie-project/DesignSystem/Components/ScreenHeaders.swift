@@ -29,35 +29,51 @@ struct ScreenHeader: View {
         self.chipSection = chipSection
     }
 
+    private var displayTitle: String? {
+        guard let title, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return nil
+        }
+        return title
+    }
+
+    private var displaySubtitle: String? {
+        guard let subtitle, !subtitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return nil
+        }
+        return subtitle
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: AppMetrics.lg) {
-            VStack(alignment: .leading, spacing: AppMetrics.sm) {
-                HStack(alignment: .firstTextBaseline, spacing: AppMetrics.sm) {
-                    if let title {
-                        Text(title)
-                            .font(.app.display)
-                            .foregroundStyle(Color.app.textPrimary)
+            if displayTitle != nil || displaySubtitle != nil {
+                VStack(alignment: .leading, spacing: AppMetrics.sm) {
+                    if let title = displayTitle {
+                        HStack(alignment: .firstTextBaseline, spacing: AppMetrics.sm) {
+                            Text(title)
+                                .font(.app.display)
+                                .foregroundStyle(Color.app.textPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+
+                            if let badge {
+                                Text(badge)
+                                    .font(.app.label)
+                                    .foregroundStyle(Color.app.textPrimary)
+                                    .padding(.horizontal, 8)
+                                    .padding(.vertical, 2)
+                                    .appPill(
+                                        Color.app.inactiveSurface,
+                                        border: Color.app.border
+                                    )
+                            }
+                        }
+                    }
+
+                    if let subtitle = displaySubtitle {
+                        Text(subtitle)
+                            .font(.app.body)
+                            .foregroundStyle(Color.app.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-
-                    if let badge {
-                        Text(badge)
-                            .font(.app.label)
-                            .foregroundStyle(Color.app.textPrimary)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 2)
-                            .appPill(
-                                Color.app.inactiveSurface,
-                                border: Color.app.border
-                            )
-                    }
-                }
-
-                if let subtitle {
-                    Text(subtitle)
-                        .font(.app.body)
-                        .foregroundStyle(Color.app.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 

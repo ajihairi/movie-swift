@@ -13,7 +13,7 @@ struct SearchView: View {
 
     private let columns = Array(
         repeating: GridItem(.flexible(), spacing: 0),
-        count: 4
+        count: 3
     )
 
     init(presenter: SearchPresenter) {
