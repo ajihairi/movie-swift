@@ -14,19 +14,22 @@ struct ScreenHeader: View {
     var subtitle: String?
     var searchField: SearchField?
     var chipSection: ChipSection?
+    var isTranslucent = false
 
     init(
         title: String? = nil,
         badge: String? = nil,
         subtitle: String? = nil,
         searchField: SearchField? = nil,
-        chipSection: ChipSection? = nil
+        chipSection: ChipSection? = nil,
+        isTranslucent: Bool = false
     ) {
         self.title = title
         self.badge = badge
         self.subtitle = subtitle
         self.searchField = searchField
         self.chipSection = chipSection
+        self.isTranslucent = isTranslucent
     }
 
     private var displayTitle: String? {
@@ -86,6 +89,7 @@ struct ScreenHeader: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.app.background.opacity(isTranslucent ? 0.10 : 0))
     }
 }
 
@@ -104,5 +108,34 @@ struct BackButton: View {
         }
         .buttonStyle(PressableButtonStyle())
         .accessibilityLabel("Back")
+    }
+}
+
+struct SectionHeader: View {
+    let title: String
+    var trailing: String?
+    var accent: Color = .app.primary
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: AppMetrics.sm) {
+            HStack(spacing: 8) {
+                Rectangle()
+                    .fill(accent)
+                    .frame(width: 3, height: 14)
+                Text(title)
+                    .font(.app.section)
+                    .foregroundStyle(Color.app.textPrimary)
+            }
+
+            Spacer(minLength: AppMetrics.sm)
+
+            if let trailing {
+                Text(trailing)
+                    .font(.app.label)
+                    .textCase(.uppercase)
+                    .tracking(1.2)
+                    .foregroundStyle(Color.app.textSecondary)
+            }
+        }
     }
 }

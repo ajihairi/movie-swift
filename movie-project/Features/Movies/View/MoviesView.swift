@@ -168,10 +168,15 @@ struct MoviesView: View {
         case .loaded:
             LazyVGrid(columns: columns, spacing: AppMetrics.xl) {
                 ForEach(presenter.movies) { movie in
-                    PosterCard(movie: movie)
-                        .onAppear {
-                            Task { await presenter.onAppear(of: movie) }
-                        }
+                    Button {
+                        presenter.open(movie)
+                    } label: {
+                        PosterCard(movie: movie)
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .onAppear {
+                        Task { await presenter.onAppear(of: movie) }
+                    }
                 }
             }
         }

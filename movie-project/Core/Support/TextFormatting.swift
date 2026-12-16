@@ -29,4 +29,43 @@ nonisolated enum TextFormatting {
         guard page > 0, total > 0 else { return nil }
         return "PAGE \(page) OF \(total)"
     }
+
+    static func runtime(_ minutes: Int?) -> String? {
+        guard let minutes, minutes > 0 else { return nil }
+        let hours = minutes / 60
+        let remainder = minutes % 60
+        if hours == 0 { return "\(remainder)m" }
+        return String(format: "%dh %02dm", hours, remainder)
+    }
+
+    static func voteCount(_ count: Int) -> String {
+        "\(compactCount(count)) votes"
+    }
+
+    static func reviewRating(_ value: Double?) -> String? {
+        guard let value else { return nil }
+        return "\(Int(value.rounded()))/10"
+    }
+
+    static func date(_ iso: String?) -> String? {
+        guard let iso, !iso.isEmpty else { return nil }
+        let withFraction = ISO8601DateFormatter()
+        withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        let plain = ISO8601DateFormatter()
+        plain.formatOptions = [.withInternetDateTime]
+
+        guard let date = withFraction.date(from: iso) ?? plain.date(from: iso) else {
+            return nil
+        }
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.dateFormat = "MMM d, yyyy"
+        return formatter.string(from: date)
+    }
+
+    static func initials(_ name: String) -> String {
+        let parts = name.split(separator: " ").prefix(2)
+        let letters = parts.compactMap(\.first)
+        return letters.isEmpty ? "?" : String(letters).uppercased()
+    }
 }

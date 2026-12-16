@@ -47,3 +47,17 @@ struct DotSeparator: View {
             .frame(width: 3, height: 3)
     }
 }
+
+struct InfoChip: View {
+    let text: String
+    var accent: Color = .app.textSecondary
+
+    var body: some View {
+        Text(text)
+            .font(.app.label)
+            .foregroundStyle(accent)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .appPill(Color.app.surface, border: Color.app.border)
+    }
+}

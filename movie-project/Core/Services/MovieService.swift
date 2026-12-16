@@ -13,6 +13,9 @@ protocol MovieServiceProtocol: Sendable {
     func exploreMovies(page: Int) async throws -> Page<MovieSummary>
     func searchMovies(query: String, page: Int) async throws -> Page<MovieSummary>
     func movies(genreID: Int, sort: MovieSort, page: Int) async throws -> Page<MovieSummary>
+    func detail(id: Int) async throws -> MovieDetail
+    func videos(id: Int) async throws -> [Trailer]
+    func reviews(id: Int, page: Int) async throws -> Page<Review>
     func featuredMovie(genreID: Int) async throws -> MovieSummary?
 }
 
@@ -38,6 +41,19 @@ struct MovieService: MovieServiceProtocol {
 
     func movies(genreID: Int, sort: MovieSort, page: Int) async throws -> Page<MovieSummary> {
         try await client.get(.movies(genreID: genreID, sort: sort, page: page))
+    }
+
+    func detail(id: Int) async throws -> MovieDetail {
+        try await client.get(.detail(id: id))
+    }
+
+    func videos(id: Int) async throws -> [Trailer] {
+        let response: VideosResponse = try await client.get(.videos(id: id))
+        return response.results
+    }
+
+    func reviews(id: Int, page: Int) async throws -> Page<Review> {
+        try await client.get(.reviews(id: id, page: page))
     }
 
     /// Featured movie per genre untuk background cell/row Genres (movie populer pertama di genre tsb).

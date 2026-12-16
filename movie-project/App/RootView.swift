@@ -16,8 +16,19 @@ struct RootView: View {
     var body: some View {
         tabContent
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                BottomTabBar(selection: $selectedTab)
+                if showsTabBar {
+                    BottomTabBar(selection: $selectedTab)
+                }
             }
+    }
+
+    private var showsTabBar: Bool {
+        switch selectedTab {
+        case .genres:
+            router.path.isEmpty
+        case .search:
+            true
+        }
     }
 
     @ViewBuilder
@@ -34,6 +45,8 @@ struct RootView: View {
                                 genre: genre,
                                 allGenres: allGenres
                             )
+                        case .detail(let movie):
+                            MovieDetailBuilder.build(container: container, movie: movie)
                         }
                     }
             }

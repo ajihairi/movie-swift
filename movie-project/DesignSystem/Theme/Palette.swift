@@ -34,6 +34,7 @@ extension Color {
         static let border = Color(hex: "DCDCDC") // ⬜️ Light Gray
         static let disabledBackground = Color(hex: "646464") // ⬛️ Charcoal Gray
         static let alert = Color(hex: "D32F2F") // 🟥 Alert Red
+        static let reviewBackground = Color(hex: "FBFEFF") // 🧊 Ice White
     }
 }
 

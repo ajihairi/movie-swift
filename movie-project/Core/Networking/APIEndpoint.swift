@@ -13,6 +13,9 @@ enum APIEndpoint {
     case exploreMovies(page: Int)
     case searchMovies(query: String, page: Int)
     case movies(genreID: Int, sort: MovieSort, page: Int)
+    case detail(id: Int)
+    case videos(id: Int)
+    case reviews(id: Int, page: Int)
     /// Featured movie per genre: ambil movie populer pertama dari genre untuk background image cell/row Genres.
     case featuredMovie(genreID: Int)
 
@@ -24,6 +27,12 @@ enum APIEndpoint {
             "/discover/movie"
         case .searchMovies:
             "/search/movie"
+        case .detail(let id):
+            "/movie/\(id)"
+        case .videos(let id):
+            "/movie/\(id)/videos"
+        case .reviews(let id, _):
+            "/movie/\(id)/reviews"
         }
     }
 
@@ -54,6 +63,15 @@ enum APIEndpoint {
                 URLQueryItem(name: "with_genres", value: "\(genreID)"),
                 URLQueryItem(name: "sort_by", value: sort.queryValue),
                 URLQueryItem(name: "include_adult", value: "false"),
+                URLQueryItem(name: "page", value: "\(page)")
+            ]
+        case .detail, .videos:
+            [
+                URLQueryItem(name: "language", value: "en-US")
+            ]
+        case .reviews(_, let page):
+            [
+                URLQueryItem(name: "language", value: "en-US"),
                 URLQueryItem(name: "page", value: "\(page)")
             ]
         case .featuredMovie(let genreID):

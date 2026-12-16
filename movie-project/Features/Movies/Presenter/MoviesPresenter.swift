@@ -83,6 +83,10 @@ final class MoviesPresenter: ObservableObject {
         banner = nil
     }
 
+    func open(_ movie: MovieSummary) {
+        router.showDetail(movie)
+    }
+
     private func loadFirstPage(showLoading: Bool) async {
         loadToken += 1
         let token = loadToken

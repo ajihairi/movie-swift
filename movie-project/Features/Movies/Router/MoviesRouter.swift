@@ -9,6 +9,12 @@
 import Foundation
 
 @MainActor
-protocol MoviesRouting: AnyObject {}
+protocol MoviesRouting: AnyObject {
+    func showDetail(_ movie: MovieSummary)
+}
 
-extension AppRouter: MoviesRouting {}
+extension AppRouter: MoviesRouting {
+    func showDetail(_ movie: MovieSummary) {
+        push(.detail(movie: movie))
+    }
+}

@@ -10,6 +10,7 @@ import Combine
 
 enum AppRoute: Hashable {
     case movies(genre: Genre, allGenres: [Genre])
+    case detail(movie: MovieSummary)
 }
 
 @MainActor
