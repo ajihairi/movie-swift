@@ -65,7 +65,7 @@ struct MovieDetailView: View {
         .toolbar(.hidden, for: .navigationBar)
         .fullScreenCover(item: $trailerToPlay) { trailer in
             TrailerSheet(trailer: trailer)
-                .presentationBackground(Color.app.background)
+                .presentationBackground(Color.black)
         }
     }
 
@@ -225,7 +225,7 @@ struct MovieDetailView: View {
 
                 if let url = trailer.thumbnailURL {
                     GeometryReader { proxy in
-                        CachedAsyncImage(url: url)
+                        CachedAsyncImage(url: url, contentMode: .fill)
                             .frame(width: proxy.size.width, height: proxy.size.height)
                             .clipped()
                     }

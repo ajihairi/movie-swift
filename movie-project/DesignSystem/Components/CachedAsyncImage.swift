@@ -30,6 +30,7 @@ final class ImageCacheStore {
 
 struct CachedAsyncImage: View {
     let url: URL?
+    var contentMode: ContentMode = .fill
 
     @State private var image: UIImage?
     @State private var failed = false
@@ -41,7 +42,7 @@ struct CachedAsyncImage: View {
             if let image {
                 Image(uiImage: image)
                     .resizable()
-                    .scaledToFill()
+                    .aspectRatio(contentMode: contentMode)
             } else if failed {
                 Image(systemName: "film")
                     .font(.system(size: 22, weight: .regular))

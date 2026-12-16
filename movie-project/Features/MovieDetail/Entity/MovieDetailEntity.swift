@@ -65,7 +65,7 @@ nonisolated struct Trailer: Decodable, Identifiable, Hashable, Sendable {
 
     var embedURL: URL? {
         guard isYouTube, !key.isEmpty else { return nil }
-        return URL(string: "https://www.youtube-nocookie.com/embed/\(key)?playsinline=1&rel=0")
+        return URL(string: "https://www.youtube.com/embed/\(key)?playsinline=1&rel=0")
     }
 
     var watchURL: URL? {
