@@ -137,9 +137,15 @@ struct MovieDetailView: View {
     }
 
     private func backdrop(width: CGFloat) -> some View {
-        CachedAsyncImage(url: presenter.backdropURL)
-            .frame(width: width, height: 320)
-            .clipped()
+        GeometryReader { proxy in
+            let pull = max(proxy.frame(in: .named("movieDetailScroll")).minY, 0)
+
+            CachedAsyncImage(url: presenter.backdropURL)
+                .frame(width: width, height: 320 + pull)
+                .clipped()
+                .offset(y: -pull)
+        }
+        .frame(width: width, height: 320)
     }
 
     private var titleBlock: some View {
