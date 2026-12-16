@@ -18,12 +18,14 @@ final class SearchPresenter: ObservableObject {
     @Published private(set) var query = ""
 
     private let interactor: SearchInteractor
+    private let router: SearchRouting
     private var appliedMode: SearchMode = .explore
     private var didLoad = false
     private var isLoading = false
 
-    init(interactor: SearchInteractor) {
+    init(interactor: SearchInteractor, router: SearchRouting) {
         self.interactor = interactor
+        self.router = router
     }
 
     func onAppear() async {
@@ -76,6 +78,10 @@ final class SearchPresenter: ObservableObject {
 
     func dismissBanner() {
         banner = nil
+    }
+
+    func open(_ movie: MovieSummary) {
+        router.showDetail(movie)
     }
 
     private func loadFirstPage(mode: SearchMode, showLoading: Bool) async {
@@ -135,7 +141,7 @@ enum SearchBuilder {
     @MainActor
     static func build(container: AppContainer) -> some View {
         let interactor = SearchInteractor(service: container.service)
-        let presenter = SearchPresenter(interactor: interactor)
+        let presenter = SearchPresenter(interactor: interactor, router: container.router)
         return SearchView(presenter: presenter)
     }
 }

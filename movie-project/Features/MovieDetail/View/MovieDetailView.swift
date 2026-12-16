@@ -7,60 +7,105 @@
 //
 
 import SwiftUI
+import UIKit
+
+private nonisolated struct MovieDetailScrollOffsetKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
+
+private struct MovieDetailScrollOffsetObserver: ViewModifier {
+    @Binding var isScrolled: Bool
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentOffset.y > 1
+            } action: { _, newValue in
+                if isScrolled != newValue {
+                    isScrolled = newValue
+                }
+            }
+        } else {
+            content.onPreferenceChange(MovieDetailScrollOffsetKey.self) { offset in
+                let newValue = offset < -1
+                if isScrolled != newValue {
+                    isScrolled = newValue
+                }
+            }
+        }
+    }
+}
 
 struct MovieDetailView: View {
     @StateObject private var presenter: MovieDetailPresenter
     @State private var trailerToPlay: Trailer?
+    @State private var isHeaderElevated = false
 
     init(presenter: MovieDetailPresenter) {
         _presenter = StateObject(wrappedValue: presenter)
     }
 
     var body: some View {
-        RefreshableScreen(
-            isTranslucent: true,
-            contentHorizontalPadding: 0,
-            onRefresh: {
-                await presenter.refresh()
-            },
-            header: {
-                HStack {
-                    BackButton()
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, AppMetrics.xl)
-                .padding(.top, AppMetrics.md)
-                .padding(.bottom, AppMetrics.sm)
-            },
-            content: {
-                VStack(alignment: .leading, spacing: 0) {
-                    backdrop
+        GeometryReader { proxy in
+            let width = proxy.size.width
 
-                    VStack(alignment: .leading, spacing: AppMetrics.xl) {
-                        if let banner = presenter.banner {
-                            InfoBanner(message: banner, accent: .app.secondary) {
-                                presenter.dismissBanner()
-                            }
+            ZStack(alignment: .top) {
+                Color.app.background.ignoresSafeArea()
+
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        GeometryReader { scrollProxy in
+                            Color.clear.preference(
+                                key: MovieDetailScrollOffsetKey.self,
+                                value: scrollProxy.frame(in: .named("movieDetailScroll")).minY
+                            )
                         }
+                        .frame(width: width, height: 0)
 
-                        titleBlock
+                        backdrop(width: width)
 
-                        if case .failed(let message) = presenter.detailState {
-                            InlineRetryFooter(message: message, accent: .app.secondary) {
-                                Task { await presenter.retryDetail() }
+                        VStack(alignment: .leading, spacing: AppMetrics.xl) {
+                            if let banner = presenter.banner {
+                                InfoBanner(message: banner, accent: .app.secondary) {
+                                    presenter.dismissBanner()
+                                }
                             }
-                        }
 
-                        statsRow
-                        synopsisSection
-                        trailerSection
-                        reviewsSection
+                            titleBlock
+
+                            if case .failed(let message) = presenter.detailState {
+                                InlineRetryFooter(message: message, accent: .app.secondary) {
+                                    Task { await presenter.retryDetail() }
+                                }
+                            }
+
+                            statsRow
+                            synopsisSection
+                            trailerSection
+                            reviewsSection
+                        }
+                        .padding(.horizontal, AppMetrics.xl)
+                        .padding(.top, AppMetrics.lg)
+                        .padding(.bottom, 40)
+                        .frame(width: width, alignment: .leading)
                     }
-                    .padding(.horizontal, AppMetrics.xl)
-                    .padding(.top, AppMetrics.lg)
+                    .frame(width: width, alignment: .leading)
                 }
+                .scrollIndicators(.hidden)
+                .coordinateSpace(name: "movieDetailScroll")
+                .modifier(MovieDetailScrollOffsetObserver(isScrolled: $isHeaderElevated))
+                .refreshable { await presenter.refresh() }
+
+                headerView
+                    .padding(.top, topSafeAreaInset)
             }
-        )
+            .frame(width: width, height: proxy.size.height, alignment: .top)
+        }
+        .ignoresSafeArea(edges: .top)
         .task { await presenter.onAppear() }
         .toolbar(.hidden, for: .navigationBar)
         .fullScreenCover(item: $trailerToPlay) { trailer in
@@ -69,10 +114,31 @@ struct MovieDetailView: View {
         }
     }
 
-    private var backdrop: some View {
+    private var headerView: some View {
+        HStack {
+            BackButton()
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, AppMetrics.xl)
+        .padding(.top, AppMetrics.md)
+        .padding(.bottom, AppMetrics.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            Color.app.background.opacity(isHeaderElevated ? 0.80 : 0.10)
+        )
+    }
+
+    private var topSafeAreaInset: CGFloat {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .first(where: \.isKeyWindow)?
+            .safeAreaInsets.top ?? 0
+    }
+
+    private func backdrop(width: CGFloat) -> some View {
         CachedAsyncImage(url: presenter.backdropURL)
-            .frame(maxWidth: .infinity)
-            .frame(height: 220)
+            .frame(width: width, height: 320)
             .clipped()
     }
 
@@ -312,10 +378,11 @@ struct MovieDetailView: View {
                     }
                 }
 
-                Button("All reviews") {}
-                    .buttonStyle(AppButtonStyle(accent: .app.disabledBackground))
-                    .disabled(true)
-                    .padding(.top, AppMetrics.xs)
+                Button("All reviews") {
+                    presenter.openReviews()
+                }
+                .buttonStyle(AppButtonStyle(accent: .app.secondary))
+                .padding(.top, AppMetrics.xs)
             }
         }
     }

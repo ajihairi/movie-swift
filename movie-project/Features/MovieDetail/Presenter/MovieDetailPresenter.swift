@@ -179,6 +179,10 @@ final class MovieDetailPresenter: ObservableObject {
         banner = nil
     }
 
+    func openReviews() {
+        router.showReviews(movie)
+    }
+
     private func fetchDetail() async -> LoadOutcome<MovieDetail> {
         do {
             return .success(try await interactor.loadDetail(id: movie.id))

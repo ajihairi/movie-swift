@@ -30,7 +30,7 @@ struct PosterCard: View {
             Text(movie.title)
                 .font(.app.cardTitle)
                 .foregroundStyle(Color.app.textPrimary)
-                .lineLimit(2)
+                .lineLimit(2, reservesSpace: true)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
 

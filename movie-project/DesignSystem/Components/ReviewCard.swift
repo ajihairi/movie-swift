@@ -67,3 +67,49 @@ struct ReviewCard: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+struct ReviewsSummaryCard: View {
+    let movie: MovieSummary
+    let reviewCount: Int
+
+    var body: some View {
+        HStack(alignment: .center, spacing: AppMetrics.md) {
+            CachedAsyncImage(url: movie.posterURL)
+                .frame(width: 64, height: 96)
+                .clipShape(
+                    RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: AppMetrics.radiusSmall, style: .continuous)
+                        .strokeBorder(Color.app.border, lineWidth: AppMetrics.border)
+                )
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(movie.title)
+                    .font(.app.cardTitle)
+                    .foregroundStyle(Color.app.textPrimary)
+                    .lineLimit(2)
+
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(TextFormatting.rating(movie.voteAverage))
+                        .font(.app.title)
+                        .foregroundStyle(Color.app.primary)
+                    Text("/ 10")
+                        .font(.app.meta)
+                        .foregroundStyle(Color.app.textSecondary)
+                }
+
+                Text("\(TextFormatting.compactCount(reviewCount)) reviews on TMDB")
+                    .font(.app.meta)
+                    .foregroundStyle(Color.app.textSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(AppMetrics.md + 2)
+        .appSurface(Color.app.surface)
+        .accessibilityElement(children: .combine)
+    }
+}

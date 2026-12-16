@@ -27,7 +27,7 @@ struct RootView: View {
         case .genres:
             router.path.isEmpty
         case .search:
-            true
+            router.path.isEmpty
         }
     }
 
@@ -38,20 +38,32 @@ struct RootView: View {
             NavigationStack(path: $router.path) {
                 GenresBuilder.build(container: container)
                     .navigationDestination(for: AppRoute.self) { route in
-                        switch route {
-                        case .movies(let genre, let allGenres):
-                            MoviesBuilder.build(
-                                container: container,
-                                genre: genre,
-                                allGenres: allGenres
-                            )
-                        case .detail(let movie):
-                            MovieDetailBuilder.build(container: container, movie: movie)
-                        }
+                        destination(for: route)
                     }
             }
         case .search:
-            SearchBuilder.build(container: container)
+            NavigationStack(path: $router.path) {
+                SearchBuilder.build(container: container)
+                    .navigationDestination(for: AppRoute.self) { route in
+                        destination(for: route)
+                    }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func destination(for route: AppRoute) -> some View {
+        switch route {
+        case .movies(let genre, let allGenres):
+            MoviesBuilder.build(
+                container: container,
+                genre: genre,
+                allGenres: allGenres
+            )
+        case .detail(let movie):
+            MovieDetailBuilder.build(container: container, movie: movie)
+        case .reviews(let movie):
+            ReviewsBuilder.build(container: container, movie: movie)
         }
     }
 }

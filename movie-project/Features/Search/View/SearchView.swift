@@ -104,12 +104,17 @@ struct SearchView: View {
         case .loaded:
             LazyVGrid(columns: columns, spacing: 0) {
                 ForEach(Array(presenter.movies.enumerated()), id: \.element.id) { index, movie in
-                    SearchPosterTile(movie: movie)
-                        .onAppear {
-                            if index >= presenter.movies.count - 4 {
-                                Task { await presenter.onAppear(of: movie) }
-                            }
+                    Button {
+                        presenter.open(movie)
+                    } label: {
+                        SearchPosterTile(movie: movie)
+                    }
+                    .buttonStyle(PressableButtonStyle())
+                    .onAppear {
+                        if index >= presenter.movies.count - 4 {
+                            Task { await presenter.onAppear(of: movie) }
                         }
+                    }
                 }
             }
         }

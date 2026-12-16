@@ -123,6 +123,7 @@ struct RefreshableScreen<Header: View, Content: View>: View {
             .padding(.bottom, 40)
         }
         .scrollIndicators(.hidden)
+        .scrollClipDisabled(isTranslucent)
         .coordinateSpace(name: "refreshableScreenScroll")
         .modifier(ScrollOffsetObserver(isScrolled: $isHeaderElevated))
         .refreshable { await onRefresh() }

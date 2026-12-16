@@ -9,6 +9,8 @@
 import Foundation
 
 @MainActor
-protocol SearchRouting: AnyObject {}
+protocol SearchRouting: AnyObject {
+    func showDetail(_ movie: MovieSummary)
+}
 
 extension AppRouter: SearchRouting {}
