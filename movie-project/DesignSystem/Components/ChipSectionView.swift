@@ -77,5 +77,12 @@ final class ChipSectionView: UIView {
             $0.removeFromSuperview()
         }
         chips.forEach { chipStackView.addArrangedSubview($0) }
+        setNeedsLayout()
+    }
+
+    func configure(chips: [FilterChipView], onReset: (() -> Void)?) {
+        self.onReset = onReset
+        resetButton.isHidden = onReset == nil
+        setChips(chips)
     }
 }

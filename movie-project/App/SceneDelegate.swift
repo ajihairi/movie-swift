@@ -66,9 +66,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             }
         }
 
-        let genresController = UIHostingController(
-            rootView: GenresBuilder.build(container: container)
-        )
+        let genresController = GenresBuilder.build(container: container)
         let searchController = UIHostingController(
             rootView: SearchBuilder.build(container: container)
         )

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="GenresVC" customModule="movie_project" customModuleProvider="target">
+            <connections>
+                <outlet property="badgeContainerView" destination="GV-Bdg-001" id="GV-Out-001"/>
+                <outlet property="badgeLabel" destination="GV-BdgLb-001" id="GV-Out-002"/>
+                <outlet property="chipSectionView" destination="GV-Chips-001" id="GV-Out-003"/>
+                <outlet property="collectionView" destination="GV-Col-001" id="GV-Out-004"/>
+                <outlet property="headerContainerView" destination="GV-Header-001" id="GV-Out-005"/>
+                <outlet property="stateStackView" destination="GV-State-001" id="GV-Out-006"/>
+                <outlet property="subtitleLabel" destination="GV-Sub-001" id="GV-Out-007"/>
+                <outlet property="tableView" destination="GV-Tab-001" id="GV-Out-008"/>
+                <outlet property="titleLabel" destination="GV-Title-001" id="GV-Out-009"/>
+                <outlet property="view" destination="GV-Vw-001" id="GV-Out-010"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="GV-Vw-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Header-001">
+                    <rect key="frame" x="0.0" y="59" width="393" height="166"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Explore Genres" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Title-001">
+                            <rect key="frame" x="20" y="12" width="260" height="38"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Bdg-001">
+                            <rect key="frame" x="288" y="20" width="85" height="22"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="19 Kategori" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GV-BdgLb-001">
+                                    <rect key="frame" x="8" y="2" width="69" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="GV-BdgLb-001" firstAttribute="top" secondItem="GV-Bdg-001" secondAttribute="top" constant="2" id="GV-C-010"/>
+                                <constraint firstItem="GV-BdgLb-001" firstAttribute="leading" secondItem="GV-Bdg-001" secondAttribute="leading" constant="8" id="GV-C-011"/>
+                                <constraint firstItem="GV-Bdg-001" firstAttribute="trailing" secondItem="GV-BdgLb-001" secondAttribute="trailing" constant="8" id="GV-C-012"/>
+                                <constraint firstItem="GV-Bdg-001" firstAttribute="bottom" secondItem="GV-BdgLb-001" secondAttribute="bottom" constant="2" id="GV-C-013"/>
+                            </constraints>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Every official movie genre. Pick one to start browsing." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Sub-001">
+                            <rect key="frame" x="20" y="58" width="353" height="36"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Chips-001" customClass="ChipSectionView" customModule="movie_project" customModuleProvider="target">
+                            <rect key="frame" x="20" y="110" width="353" height="34"/>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="GV-Title-001" firstAttribute="top" secondItem="GV-Header-001" secondAttribute="top" constant="12" id="GV-C-001"/>
+                        <constraint firstItem="GV-Title-001" firstAttribute="leading" secondItem="GV-Header-001" secondAttribute="leading" constant="20" id="GV-C-002"/>
+                        <constraint firstItem="GV-Bdg-001" firstAttribute="leading" secondItem="GV-Title-001" secondAttribute="trailing" constant="8" id="GV-C-003"/>
+                        <constraint firstItem="GV-Bdg-001" firstAttribute="centerY" secondItem="GV-Title-001" secondAttribute="centerY" id="GV-C-004"/>
+                        <constraint firstItem="GV-Bdg-001" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="GV-Header-001" secondAttribute="trailing" constant="-20" id="GV-C-005"/>
+                        <constraint firstItem="GV-Sub-001" firstAttribute="top" secondItem="GV-Title-001" secondAttribute="bottom" constant="8" id="GV-C-006"/>
+                        <constraint firstItem="GV-Sub-001" firstAttribute="leading" secondItem="GV-Header-001" secondAttribute="leading" constant="20" id="GV-C-007"/>
+                        <constraint firstItem="GV-Header-001" firstAttribute="trailing" secondItem="GV-Sub-001" secondAttribute="trailing" constant="20" id="GV-C-008"/>
+                        <constraint firstItem="GV-Chips-001" firstAttribute="top" secondItem="GV-Sub-001" secondAttribute="bottom" constant="16" id="GV-C-014"/>
+                        <constraint firstItem="GV-Chips-001" firstAttribute="leading" secondItem="GV-Header-001" secondAttribute="leading" constant="20" id="GV-C-015"/>
+                        <constraint firstItem="GV-Header-001" firstAttribute="trailing" secondItem="GV-Chips-001" secondAttribute="trailing" constant="20" id="GV-C-016"/>
+                        <constraint firstItem="GV-Chips-001" firstAttribute="height" constant="34" id="GV-C-017"/>
+                        <constraint firstItem="GV-Header-001" firstAttribute="bottom" secondItem="GV-Chips-001" secondAttribute="bottom" constant="12" id="GV-C-018"/>
+                    </constraints>
+                </view>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Col-001">
+                    <rect key="frame" x="0.0" y="225" width="393" height="627"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="12" minimumInteritemSpacing="12" id="GV-Flow-001">
+                        <size key="itemSize" width="170" height="104"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </collectionView>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="GV-Tab-001">
+                    <rect key="frame" x="0.0" y="225" width="393" height="627"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="GV-State-001">
+                    <rect key="frame" x="20" y="237" width="353" height="0.0"/>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="GV-Safe-001"/>
+            <constraints>
+                <constraint firstItem="GV-Header-001" firstAttribute="top" secondItem="GV-Safe-001" secondAttribute="top" id="GV-C-020"/>
+                <constraint firstItem="GV-Header-001" firstAttribute="leading" secondItem="GV-Vw-001" secondAttribute="leading" id="GV-C-021"/>
+                <constraint firstItem="GV-Vw-001" firstAttribute="trailing" secondItem="GV-Header-001" secondAttribute="trailing" id="GV-C-022"/>
+                <constraint firstItem="GV-Col-001" firstAttribute="top" secondItem="GV-Header-001" secondAttribute="bottom" id="GV-C-023"/>
+                <constraint firstItem="GV-Col-001" firstAttribute="leading" secondItem="GV-Vw-001" secondAttribute="leading" id="GV-C-024"/>
+                <constraint firstItem="GV-Vw-001" firstAttribute="trailing" secondItem="GV-Col-001" secondAttribute="trailing" id="GV-C-025"/>
+                <constraint firstItem="GV-Vw-001" firstAttribute="bottom" secondItem="GV-Col-001" secondAttribute="bottom" id="GV-C-026"/>
+                <constraint firstItem="GV-Tab-001" firstAttribute="top" secondItem="GV-Header-001" secondAttribute="bottom" id="GV-C-027"/>
+                <constraint firstItem="GV-Tab-001" firstAttribute="leading" secondItem="GV-Vw-001" secondAttribute="leading" id="GV-C-028"/>
+                <constraint firstItem="GV-Vw-001" firstAttribute="trailing" secondItem="GV-Tab-001" secondAttribute="trailing" id="GV-C-029"/>
+                <constraint firstItem="GV-Vw-001" firstAttribute="bottom" secondItem="GV-Tab-001" secondAttribute="bottom" id="GV-C-030"/>
+                <constraint firstItem="GV-State-001" firstAttribute="top" secondItem="GV-Header-001" secondAttribute="bottom" constant="12" id="GV-C-031"/>
+                <constraint firstItem="GV-State-001" firstAttribute="leading" secondItem="GV-Vw-001" secondAttribute="leading" constant="20" id="GV-C-032"/>
+                <constraint firstItem="GV-Vw-001" firstAttribute="trailing" secondItem="GV-State-001" secondAttribute="trailing" constant="20" id="GV-C-033"/>
+            </constraints>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </view>
+    </objects>
+</document>
