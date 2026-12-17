@@ -6,7 +6,7 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import Combine
+import UIKit
 
 enum AppRoute: Hashable {
     case movies(genre: Genre, allGenres: [Genre])
@@ -15,19 +15,34 @@ enum AppRoute: Hashable {
 }
 
 @MainActor
-final class AppRouter: ObservableObject {
-    @Published var path: [AppRoute] = []
+final class AppRouter {
+    private(set) var path: [AppRoute] = []
+    private weak var navigationController: UINavigationController?
+    var makeViewController: ((AppRoute) -> UIViewController)?
+    var onPathChange: (([AppRoute]) -> Void)?
+
+    func attach(navigationController: UINavigationController?) {
+        self.navigationController = navigationController
+    }
 
     func push(_ route: AppRoute) {
         path.append(route)
+        if let viewController = makeViewController?(route) {
+            navigationController?.pushViewController(viewController, animated: true)
+        }
+        onPathChange?(path)
     }
 
     func pop() {
         guard !path.isEmpty else { return }
         path.removeLast()
+        navigationController?.popViewController(animated: true)
+        onPathChange?(path)
     }
 
     func popToRoot() {
         path.removeAll()
+        navigationController?.popToRootViewController(animated: true)
+        onPathChange?(path)
     }
 }
