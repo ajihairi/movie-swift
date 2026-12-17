@@ -100,8 +100,7 @@ final class GenresVC: UIViewController {
         tableView.dataSource = self
         tableView.delegate = self
         tableView.separatorStyle = .none
-        tableView.rowHeight = UITableView.automaticDimension
-        tableView.estimatedRowHeight = 76
+        tableView.rowHeight = 84
         tableView.contentInset = UIEdgeInsets(top: AppMetrics.sm, left: 0, bottom: 24, right: 0)
         tableView.contentInsetAdjustmentBehavior = .never
         tableView.register(
