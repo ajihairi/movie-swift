@@ -82,6 +82,15 @@ extension UIFont {
             )
         }
 
+        static var metaSemibold: UIFont {
+            custom(
+                "Inter-SemiBold",
+                size: 12,
+                textStyle: .caption1,
+                fallbackWeight: .semibold
+            )
+        }
+
         static var label: UIFont {
             custom(
                 "Inter-Medium",

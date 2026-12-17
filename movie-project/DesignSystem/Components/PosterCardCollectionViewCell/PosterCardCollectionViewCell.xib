@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="PosterCardCollectionViewCell" id="PC1-Cell-001" customClass="PosterCardCollectionViewCell" customModule="movie_project" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="232" height="306"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="PC1-CV-001">
+                <rect key="frame" x="0.0" y="0.0" width="232" height="306"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Bg-001" customClass="CachedImageView" customModule="movie_project" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="0.0" width="232" height="306"/>
+                    </imageView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Overlay-001">
+                        <rect key="frame" x="0.0" y="206" width="232" height="100"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Stack-001">
+                                <rect key="frame" x="12" y="12" width="208" height="70"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title movie: fontsize existing, semibold white" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Title-001">
+                                        <rect key="frame" x="0.0" y="0.0" width="208" height="36"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Year: existing, semibold white" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Year-001">
+                                        <rect key="frame" x="0.0" y="38" width="208" height="15"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="votes: existing, regular white" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Votes-001">
+                                        <rect key="frame" x="0.0" y="55" width="208" height="15"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="100" id="PC1-C-010"/>
+                            <constraint firstItem="PC1-Stack-001" firstAttribute="top" secondItem="PC1-Overlay-001" secondAttribute="top" constant="12" id="PC1-C-011"/>
+                            <constraint firstItem="PC1-Stack-001" firstAttribute="leading" secondItem="PC1-Overlay-001" secondAttribute="leading" constant="12" id="PC1-C-012"/>
+                            <constraint firstItem="PC1-Overlay-001" firstAttribute="trailing" secondItem="PC1-Stack-001" secondAttribute="trailing" constant="12" id="PC1-C-013"/>
+                        </constraints>
+                    </view>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="PC1-Badge-001" customClass="RatingBadgeView" customModule="movie_project" customModuleProvider="target">
+                        <rect key="frame" x="12" y="12" width="88" height="28"/>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="PC1-Bg-001" firstAttribute="top" secondItem="PC1-CV-001" secondAttribute="top" id="PC1-C-001"/>
+                    <constraint firstItem="PC1-Bg-001" firstAttribute="leading" secondItem="PC1-CV-001" secondAttribute="leading" id="PC1-C-002"/>
+                    <constraint firstItem="PC1-CV-001" firstAttribute="trailing" secondItem="PC1-Bg-001" secondAttribute="trailing" id="PC1-C-003"/>
+                    <constraint firstItem="PC1-CV-001" firstAttribute="bottom" secondItem="PC1-Bg-001" secondAttribute="bottom" id="PC1-C-004"/>
+                    <constraint firstItem="PC1-Overlay-001" firstAttribute="leading" secondItem="PC1-CV-001" secondAttribute="leading" id="PC1-C-005"/>
+                    <constraint firstItem="PC1-CV-001" firstAttribute="trailing" secondItem="PC1-Overlay-001" secondAttribute="trailing" id="PC1-C-006"/>
+                    <constraint firstItem="PC1-CV-001" firstAttribute="bottom" secondItem="PC1-Overlay-001" secondAttribute="bottom" id="PC1-C-007"/>
+                    <constraint firstItem="PC1-Badge-001" firstAttribute="top" secondItem="PC1-CV-001" secondAttribute="top" constant="12" id="PC1-C-020"/>
+                    <constraint firstItem="PC1-Badge-001" firstAttribute="leading" secondItem="PC1-CV-001" secondAttribute="leading" constant="12" id="PC1-C-021"/>
+                </constraints>
+            </collectionViewCellContentView>
+            <connections>
+                <outlet property="overlayView" destination="PC1-Overlay-001" id="PC1-Out-001"/>
+                <outlet property="posterImageView" destination="PC1-Bg-001" id="PC1-Out-002"/>
+                <outlet property="ratingBadge" destination="PC1-Badge-001" id="PC1-Out-003"/>
+                <outlet property="titleLabel" destination="PC1-Title-001" id="PC1-Out-004"/>
+                <outlet property="votesLabel" destination="PC1-Votes-001" id="PC1-Out-005"/>
+                <outlet property="yearLabel" destination="PC1-Year-001" id="PC1-Out-006"/>
+            </connections>
+        </collectionViewCell>
+    </objects>
+</document>

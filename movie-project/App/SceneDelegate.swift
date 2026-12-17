@@ -45,19 +45,13 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
             switch route {
             case .movies(let genre, let allGenres):
-                let view = MoviesBuilder.build(
+                return MoviesBuilder.build(
                     container: container,
                     genre: genre,
                     allGenres: allGenres
                 )
-                return LegacyHostingController(rootView: view) {
-                    container.router.pop()
-                }
             case .detail(let movie):
-                let view = MovieDetailBuilder.build(container: container, movie: movie)
-                return LegacyHostingController(rootView: view) {
-                    container.router.pop()
-                }
+                return MovieDetailBuilder.build(container: container, movie: movie)
             case .reviews(let movie):
                 let view = ReviewsBuilder.build(container: container, movie: movie)
                 return LegacyHostingController(rootView: view) {
