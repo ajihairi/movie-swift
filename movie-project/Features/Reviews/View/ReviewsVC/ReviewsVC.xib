@@ -12,19 +12,13 @@
                 <outlet property="backButton" destination="RV-Back-001" id="RV-Out-001"/>
                 <outlet property="badgeContainerView" destination="RV-BadgeBox-001" id="RV-Out-002"/>
                 <outlet property="badgeLabel" destination="RV-Badge-001" id="RV-Out-003"/>
-                <outlet property="bannerContainerView" destination="RV-Banner-001" id="RV-Out-004"/>
-                <outlet property="contentStackView" destination="RV-ContentStack-001" id="RV-Out-005"/>
-                <outlet property="footerContainerView" destination="RV-Footer-001" id="RV-Out-006"/>
-                <outlet property="headerContainerView" destination="RV-Header-001" id="RV-Out-007"/>
-                <outlet property="headerStackView" destination="RV-HeaderStack-001" id="RV-Out-008"/>
-                <outlet property="reviewsTableView" destination="RV-Table-001" id="RV-Out-009"/>
-                <outlet property="scrollView" destination="RV-Scroll-001" id="RV-Out-010"/>
-                <outlet property="stateStackView" destination="RV-State-001" id="RV-Out-011"/>
-                <outlet property="subtitleLabel" destination="RV-Sub-001" id="RV-Out-012"/>
-                <outlet property="summaryContainerView" destination="RV-Summary-001" id="RV-Out-013"/>
-                <outlet property="titleLabel" destination="RV-Title-001" id="RV-Out-014"/>
-                <outlet property="titleRowStackView" destination="RV-TitleRow-001" id="RV-Out-015"/>
-                <outlet property="view" destination="RV-Vw-001" id="RV-Out-016"/>
+                <outlet property="headerContainerView" destination="RV-Header-001" id="RV-Out-004"/>
+                <outlet property="headerStackView" destination="RV-HeaderStack-001" id="RV-Out-005"/>
+                <outlet property="subtitleLabel" destination="RV-Sub-001" id="RV-Out-006"/>
+                <outlet property="tableView" destination="RV-Table-001" id="RV-Out-007"/>
+                <outlet property="titleLabel" destination="RV-Title-001" id="RV-Out-008"/>
+                <outlet property="titleRowStackView" destination="RV-TitleRow-001" id="RV-Out-009"/>
+                <outlet property="view" destination="RV-Vw-001" id="RV-Out-010"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -95,53 +89,20 @@
                         <constraint firstItem="RV-Header-001" firstAttribute="bottom" secondItem="RV-HeaderStack-001" secondAttribute="bottom" constant="12" id="RV-C-023"/>
                     </constraints>
                 </view>
-                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RV-Scroll-001">
-                    <rect key="frame" x="0.0" y="195" width="393" height="657"/>
-                    <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="RV-ContentStack-001">
-                            <rect key="frame" x="20" y="207" width="353" height="300"/>
-                            <subviews>
-                                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RV-Banner-001">
-                                    <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
-                                </view>
-                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RV-Summary-001">
-                                    <rect key="frame" x="0.0" y="0.0" width="353" height="124"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="124" id="RV-C-024"/>
-                                    </constraints>
-                                </view>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="RV-State-001">
-                                    <rect key="frame" x="0.0" y="140" width="353" height="0.0"/>
-                                </stackView>
-                                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="NO" scrollEnabled="NO" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="RV-Table-001" customClass="IntrinsicTableView" customModule="movie_project" customModuleProvider="target">
-                                    <rect key="frame" x="0.0" y="156" width="353" height="0.0"/>
-                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                </tableView>
-                                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RV-Footer-001">
-                                    <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
-                                </view>
-                            </subviews>
-                        </stackView>
-                    </subviews>
-                    <viewLayoutGuide key="contentLayoutGuide" id="RV-Scroll-Content"/>
-                    <viewLayoutGuide key="frameLayoutGuide" id="RV-Scroll-Frame"/>
-                    <constraints>
-                        <constraint firstItem="RV-ContentStack-001" firstAttribute="top" secondItem="RV-Scroll-Content" secondAttribute="top" constant="12" id="RV-C-030"/>
-                        <constraint firstItem="RV-ContentStack-001" firstAttribute="leading" secondItem="RV-Scroll-Frame" secondAttribute="leading" constant="20" id="RV-C-031"/>
-                        <constraint firstItem="RV-Scroll-Frame" firstAttribute="trailing" secondItem="RV-ContentStack-001" secondAttribute="trailing" constant="20" id="RV-C-032"/>
-                        <constraint firstItem="RV-Scroll-Content" firstAttribute="bottom" secondItem="RV-ContentStack-001" secondAttribute="bottom" constant="40" id="RV-C-033"/>
-                    </constraints>
-                </scrollView>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="singleLine" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="RV-Table-001">
+                    <rect key="frame" x="20" y="195" width="353" height="657"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="RV-Safe-001"/>
             <constraints>
                 <constraint firstItem="RV-Header-001" firstAttribute="top" secondItem="RV-Safe-001" secondAttribute="top" id="RV-C-040"/>
                 <constraint firstItem="RV-Header-001" firstAttribute="leading" secondItem="RV-Vw-001" secondAttribute="leading" id="RV-C-041"/>
                 <constraint firstItem="RV-Vw-001" firstAttribute="trailing" secondItem="RV-Header-001" secondAttribute="trailing" id="RV-C-042"/>
-                <constraint firstItem="RV-Scroll-001" firstAttribute="top" secondItem="RV-Header-001" secondAttribute="bottom" id="RV-C-043"/>
-                <constraint firstItem="RV-Scroll-001" firstAttribute="leading" secondItem="RV-Vw-001" secondAttribute="leading" id="RV-C-044"/>
-                <constraint firstItem="RV-Vw-001" firstAttribute="trailing" secondItem="RV-Scroll-001" secondAttribute="trailing" id="RV-C-045"/>
-                <constraint firstItem="RV-Vw-001" firstAttribute="bottom" secondItem="RV-Scroll-001" secondAttribute="bottom" id="RV-C-046"/>
+                <constraint firstItem="RV-Table-001" firstAttribute="top" secondItem="RV-Header-001" secondAttribute="bottom" id="RV-C-043"/>
+                <constraint firstItem="RV-Table-001" firstAttribute="leading" secondItem="RV-Vw-001" secondAttribute="leading" constant="20" id="RV-C-044"/>
+                <constraint firstItem="RV-Vw-001" firstAttribute="trailing" secondItem="RV-Table-001" secondAttribute="trailing" constant="20" id="RV-C-045"/>
+                <constraint firstItem="RV-Vw-001" firstAttribute="bottom" secondItem="RV-Table-001" secondAttribute="bottom" id="RV-C-046"/>
             </constraints>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </view>

@@ -17,20 +17,15 @@ final class ReviewsVC: UIViewController {
     @IBOutlet private weak var badgeContainerView: UIView!
     @IBOutlet private weak var badgeLabel: UILabel!
     @IBOutlet private weak var subtitleLabel: UILabel!
-    @IBOutlet private weak var scrollView: UIScrollView!
-    @IBOutlet private weak var contentStackView: UIStackView!
-    @IBOutlet private weak var bannerContainerView: UIView!
-    @IBOutlet private weak var summaryContainerView: UIView!
-    @IBOutlet private weak var stateStackView: UIStackView!
-    @IBOutlet private weak var reviewsTableView: IntrinsicTableView!
-    @IBOutlet private weak var footerContainerView: UIView!
+    @IBOutlet private weak var tableView: UITableView!
 
     private let presenter: ReviewsPresenter
     private let onBack: () -> Void
     private let refreshControl = UIRefreshControl()
     private var summaryCard: ReviewsSummaryCardView?
-    private var bannerView: InfoBannerView?
-    private var currentBannerMessage: String?
+    private var headerWidth: CGFloat = 0
+    private var headerBannerMessage: String?
+    private var lastFooterWidth: CGFloat = 0
 
     init(presenter: ReviewsPresenter, onBack: @escaping () -> Void) {
         self.presenter = presenter
@@ -46,18 +41,25 @@ final class ReviewsVC: UIViewController {
         super.viewDidLoad()
         styleView()
         setupHeader()
-        setupScrollView()
-        setupSummary()
         setupTableView()
         presenter.onChange = { [weak self] in self?.render() }
         render()
         Task { await presenter.onAppear() }
     }
 
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        let width = tableView.bounds.width
+        guard width > 0, width != lastFooterWidth else { return }
+        lastFooterWidth = width
+        updateTableHeaderIfNeeded()
+        updateTableFooter()
+    }
+
     private func styleView() {
         view.backgroundColor = .app.background
         headerContainerView.backgroundColor = .app.background
-        scrollView.backgroundColor = .app.background
+        tableView.backgroundColor = .app.background
 
         titleLabel.font = .app.display
         titleLabel.textColor = .app.textPrimary
@@ -76,11 +78,6 @@ final class ReviewsVC: UIViewController {
         badgeLabel.font = .app.label
         badgeLabel.textColor = .app.textPrimary
         badgeLabel.numberOfLines = 1
-
-        bannerContainerView.isHidden = true
-        summaryContainerView.backgroundColor = .clear
-        reviewsTableView.isHidden = true
-        footerContainerView.isHidden = true
     }
 
     private func setupHeader() {
@@ -93,58 +90,31 @@ final class ReviewsVC: UIViewController {
         titleRowStackView.addArrangedSubview(spacer)
     }
 
-    private func setupScrollView() {
-        scrollView.alwaysBounceVertical = true
-        scrollView.showsVerticalScrollIndicator = false
-        scrollView.contentInsetAdjustmentBehavior = .never
-        refreshControl.addTarget(self, action: #selector(didPullRefresh(_:)), for: .valueChanged)
-        scrollView.refreshControl = refreshControl
-    }
-
-    private func setupSummary() {
-        let card = ReviewsSummaryCardView(
-            movie: presenter.movie,
-            reviewCount: max(presenter.totalResults, 0)
-        )
-        card.translatesAutoresizingMaskIntoConstraints = false
-        summaryContainerView.addSubview(card)
-        NSLayoutConstraint.activate([
-            card.topAnchor.constraint(equalTo: summaryContainerView.topAnchor),
-            card.leadingAnchor.constraint(equalTo: summaryContainerView.leadingAnchor),
-            card.trailingAnchor.constraint(equalTo: summaryContainerView.trailingAnchor),
-            card.bottomAnchor.constraint(equalTo: summaryContainerView.bottomAnchor)
-        ])
-        summaryCard = card
-    }
-
     private func setupTableView() {
-        reviewsTableView.dataSource = self
-        reviewsTableView.delegate = self
-        reviewsTableView.prefetchDataSource = self
-        reviewsTableView.backgroundColor = .app.background
-        reviewsTableView.separatorStyle = .singleLine
-        reviewsTableView.separatorColor = .app.border
-        reviewsTableView.separatorInset = .zero
-        reviewsTableView.rowHeight = UITableView.automaticDimension
-        reviewsTableView.estimatedRowHeight = 160
-        reviewsTableView.allowsSelection = false
-        reviewsTableView.isScrollEnabled = false
-        reviewsTableView.tableFooterView = UIView()
-        reviewsTableView.register(
+        tableView.dataSource = self
+        tableView.delegate = self
+        tableView.prefetchDataSource = self
+        tableView.backgroundColor = .app.background
+        tableView.separatorStyle = .singleLine
+        tableView.separatorColor = .app.border
+        tableView.separatorInset = .zero
+        tableView.rowHeight = UITableView.automaticDimension
+        tableView.estimatedRowHeight = 160
+        tableView.allowsSelection = false
+        tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 40, right: 0)
+        tableView.register(
             UINib(nibName: "ReviewCardTableViewCell", bundle: nil),
             forCellReuseIdentifier: ReviewCardTableViewCell.reuseIdentifier
         )
+        refreshControl.addTarget(self, action: #selector(didPullRefresh(_:)), for: .valueChanged)
+        tableView.refreshControl = refreshControl
     }
 
     private func render() {
         updateHeader()
-        updateBanner()
-        summaryCard?.configure(
-            movie: presenter.movie,
-            reviewCount: max(presenter.totalResults, 0)
-        )
-        renderState()
-        renderFooter()
+        updateTableHeaderIfNeeded()
+        updateTableFooter()
+        tableView.reloadData()
     }
 
     private func updateHeader() {
@@ -158,183 +128,170 @@ final class ReviewsVC: UIViewController {
         }
     }
 
-    private func updateBanner() {
-        guard let message = presenter.banner else {
-            bannerView?.removeFromSuperview()
-            bannerView = nil
-            currentBannerMessage = nil
-            bannerContainerView.subviews.forEach { $0.removeFromSuperview() }
-            bannerContainerView.isHidden = true
+    private func updateTableHeaderIfNeeded() {
+        let width = tableView.bounds.width
+        guard width > 0 else { return }
+
+        let bannerMessage = presenter.banner
+        if width == headerWidth, bannerMessage == headerBannerMessage, let summaryCard {
+            summaryCard.configure(
+                movie: presenter.movie,
+                reviewCount: max(presenter.totalResults, 0)
+            )
             return
         }
 
-        bannerContainerView.isHidden = false
-        if let bannerView {
-            if currentBannerMessage != message {
-                bannerView.configure(message: message, accent: .app.secondary)
-                currentBannerMessage = message
+        headerWidth = width
+        headerBannerMessage = bannerMessage
+
+        let wrapper = UIView()
+        let stack = UIStackView()
+        stack.axis = .vertical
+        stack.alignment = .fill
+        stack.spacing = AppMetrics.lg
+        stack.isLayoutMarginsRelativeArrangement = true
+        stack.layoutMargins = UIEdgeInsets(
+            top: AppMetrics.md,
+            left: 0,
+            bottom: AppMetrics.md,
+            right: 0
+        )
+
+        if let bannerMessage {
+            let banner = InfoBannerView(message: bannerMessage, accent: .app.secondary) { [weak self] in
+                self?.presenter.dismissBanner()
             }
-            return
+            stack.addArrangedSubview(banner)
         }
 
-        let banner = InfoBannerView(message: message, accent: .app.secondary) { [weak self] in
-            self?.presenter.dismissBanner()
-        }
-        banner.translatesAutoresizingMaskIntoConstraints = false
-        bannerContainerView.addSubview(banner)
-        NSLayoutConstraint.activate([
-            banner.topAnchor.constraint(equalTo: bannerContainerView.topAnchor),
-            banner.leadingAnchor.constraint(equalTo: bannerContainerView.leadingAnchor),
-            banner.trailingAnchor.constraint(equalTo: bannerContainerView.trailingAnchor),
-            banner.bottomAnchor.constraint(equalTo: bannerContainerView.bottomAnchor)
-        ])
-        bannerView = banner
-        currentBannerMessage = message
+        let card = ReviewsSummaryCardView(
+            movie: presenter.movie,
+            reviewCount: max(presenter.totalResults, 0)
+        )
+        card.heightAnchor.constraint(equalToConstant: 124).isActive = true
+        stack.addArrangedSubview(card)
+        summaryCard = card
+
+        let size = stack.systemLayoutSizeFitting(
+            CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
+            withHorizontalFittingPriority: .required,
+            verticalFittingPriority: .fittingSizeLevel
+        )
+        stack.frame = CGRect(x: 0, y: 0, width: width, height: size.height)
+        wrapper.addSubview(stack)
+        wrapper.frame = CGRect(x: 0, y: 0, width: width, height: size.height)
+        tableView.tableHeaderView = wrapper
     }
 
-    private func renderState() {
+    private func updateTableFooter() {
+        let width = tableView.bounds.width
+        guard width > 0 else { return }
+
         switch presenter.state {
         case .loading:
-            reviewsTableView.isHidden = true
-            stateStackView.isHidden = false
-            showLoadingSkeletons()
+            let stack = UIStackView()
+            stack.axis = .vertical
+            stack.alignment = .fill
+            stack.spacing = AppMetrics.md
+            for _ in 0..<3 {
+                stack.addArrangedSubview(SkeletonBlockView(height: 150))
+            }
+            setTableFooter(stack: stack, width: width, topPadding: 0)
 
         case .error(let message):
-            reviewsTableView.isHidden = true
-            stateStackView.isHidden = false
-            showStateCard(
+            let card = StateCardView(
                 kind: .error,
                 title: "Couldn't load reviews",
                 message: message
             ) { [weak self] in
                 Task { await self?.presenter.retry() }
             }
+            setTableFooter(contentView: card, width: width, topPadding: 0)
 
         case .empty:
-            reviewsTableView.isHidden = true
-            stateStackView.isHidden = false
-            showStateCard(
+            let card = StateCardView(
                 kind: .empty,
                 title: "No reviews yet",
                 message: "Nobody has reviewed \(presenter.movie.title) on TMDB. Check back later."
             ) { [weak self] in
                 Task { await self?.presenter.retry() }
             }
+            setTableFooter(contentView: card, width: width, topPadding: 0)
 
         case .loaded:
-            stateStackView.isHidden = true
-            clearStateStack()
-            reviewsTableView.isHidden = false
-            reviewsTableView.reloadData()
-            reviewsTableView.invalidateIntrinsicContentSize()
-        }
-    }
+            switch presenter.footer {
+            case .none:
+                tableView.tableFooterView = nil
+            case .loading:
+                setTableFooter(
+                    contentView: FooterLoadingView(label: "Loading more reviews"),
+                    width: width,
+                    topPadding: AppMetrics.lg
+                )
+            case .error(let message):
+                let footer = InlineRetryFooterView(
+                    message: message,
+                    accent: .app.secondary
+                ) { [weak self] in
+                    Task { await self?.presenter.retryFooter() }
+                }
+                setTableFooter(contentView: footer, width: width, topPadding: AppMetrics.lg)
+            case .end:
+                let endView = UIStackView()
+                endView.axis = .vertical
+                endView.alignment = .fill
+                endView.spacing = 6
 
-    private func clearStateStack() {
-        stateStackView.arrangedSubviews.forEach {
-            stateStackView.removeArrangedSubview($0)
-            $0.removeFromSuperview()
-        }
-    }
+                let line = UIView()
+                line.translatesAutoresizingMaskIntoConstraints = false
+                line.backgroundColor = .app.border
+                line.heightAnchor.constraint(equalToConstant: 1).isActive = true
+                endView.addArrangedSubview(line)
 
-    private func showLoadingSkeletons() {
-        clearStateStack()
-        for _ in 0..<3 {
-            stateStackView.addArrangedSubview(SkeletonBlockView(height: 150))
-        }
-    }
-
-    private func showStateCard(
-        kind: StateCardView.Kind,
-        title: String,
-        message: String,
-        onRetry: @escaping () -> Void
-    ) {
-        clearStateStack()
-        let card = StateCardView(
-            kind: kind,
-            title: title,
-            message: message,
-            onRetry: onRetry
-        )
-        stateStackView.addArrangedSubview(card)
-    }
-
-    private func renderFooter() {
-        footerContainerView.subviews.forEach { $0.removeFromSuperview() }
-
-        switch presenter.footer {
-        case .none:
-            footerContainerView.isHidden = true
-        case .loading:
-            footerContainerView.isHidden = false
-            embedFooter(FooterLoadingView(label: "Loading more reviews"))
-        case .error(let message):
-            footerContainerView.isHidden = false
-            let footer = InlineRetryFooterView(
-                message: message,
-                accent: .app.secondary
-            ) { [weak self] in
-                Task { await self?.presenter.retryFooter() }
+                let label = UILabel()
+                let suffix = presenter.pageInfo.map { " · \($0.lowercased())" } ?? ""
+                label.attributedText = NSAttributedString(
+                    string: "END OF REVIEWS\(suffix)",
+                    attributes: [
+                        .font: UIFont.app.label,
+                        .foregroundColor: UIColor.app.textSecondary,
+                        .kern: 1.4
+                    ]
+                )
+                label.textAlignment = .center
+                label.numberOfLines = 0
+                endView.addArrangedSubview(label)
+                setTableFooter(stack: endView, width: width, topPadding: AppMetrics.lg)
             }
-            embedFooter(footer)
-        case .end:
-            footerContainerView.isHidden = false
-            embedFooter(makeEndView())
         }
     }
 
-    private func embedFooter(_ child: UIView) {
-        child.translatesAutoresizingMaskIntoConstraints = false
-        footerContainerView.addSubview(child)
-        NSLayoutConstraint.activate([
-            child.topAnchor.constraint(equalTo: footerContainerView.topAnchor),
-            child.leadingAnchor.constraint(equalTo: footerContainerView.leadingAnchor),
-            child.trailingAnchor.constraint(equalTo: footerContainerView.trailingAnchor),
-            child.bottomAnchor.constraint(equalTo: footerContainerView.bottomAnchor)
-        ])
-    }
-
-    private func makeEndView() -> UIView {
-        let container = UIView()
-        let line = UIView()
-        let label = UILabel()
-        let stack = UIStackView(arrangedSubviews: [line, label])
-
-        line.translatesAutoresizingMaskIntoConstraints = false
-        line.backgroundColor = .app.border
-
-        let suffix = presenter.pageInfo.map { " · \($0.lowercased())" } ?? ""
-        label.attributedText = NSAttributedString(
-            string: "END OF REVIEWS\(suffix)",
-            attributes: [
-                .font: UIFont.app.label,
-                .foregroundColor: UIColor.app.textSecondary,
-                .kern: 1.4
-            ]
-        )
-        label.textAlignment = .center
-        label.numberOfLines = 0
-
-        stack.translatesAutoresizingMaskIntoConstraints = false
+    private func setTableFooter(contentView: UIView, width: CGFloat, topPadding: CGFloat) {
+        let stack = UIStackView(arrangedSubviews: [contentView])
         stack.axis = .vertical
         stack.alignment = .fill
-        stack.spacing = 6
-        container.addSubview(stack)
+        setTableFooter(stack: stack, width: width, topPadding: topPadding)
+    }
 
-        NSLayoutConstraint.activate([
-            line.heightAnchor.constraint(equalToConstant: 1),
-            stack.topAnchor.constraint(equalTo: container.topAnchor, constant: 8),
-            stack.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            stack.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            stack.bottomAnchor.constraint(equalTo: container.bottomAnchor)
-        ])
+    private func setTableFooter(stack: UIStackView, width: CGFloat, topPadding: CGFloat) {
+        stack.isLayoutMarginsRelativeArrangement = true
+        stack.layoutMargins = UIEdgeInsets(top: topPadding, left: 0, bottom: 0, right: 0)
 
-        return container
+        let size = stack.systemLayoutSizeFitting(
+            CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
+            withHorizontalFittingPriority: .required,
+            verticalFittingPriority: .fittingSizeLevel
+        )
+        stack.frame = CGRect(x: 0, y: 0, width: width, height: size.height)
+
+        let wrapper = UIView(frame: CGRect(x: 0, y: 0, width: width, height: size.height))
+        wrapper.addSubview(stack)
+        tableView.tableFooterView = wrapper
     }
 
     private func loadMoreIfNeeded(at indexPath: IndexPath) {
-        guard presenter.reviews.indices.contains(indexPath.row) else { return }
+        guard presenter.state == .loaded,
+              presenter.reviews.indices.contains(indexPath.row) else { return }
         let review = presenter.reviews[indexPath.row]
         Task { [weak self] in
             await self?.presenter.onAppear(of: review)
@@ -351,7 +308,8 @@ final class ReviewsVC: UIViewController {
 
 extension ReviewsVC: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        presenter.reviews.count
+        guard presenter.state == .loaded else { return 0 }
+        return presenter.reviews.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -364,9 +322,8 @@ extension ReviewsVC: UITableViewDataSource {
         cell.configure(review: presenter.reviews[indexPath.row])
         cell.onHeightChange = { [weak self] in
             guard let self else { return }
-            self.reviewsTableView.beginUpdates()
-            self.reviewsTableView.endUpdates()
-            self.reviewsTableView.invalidateIntrinsicContentSize()
+            self.tableView.beginUpdates()
+            self.tableView.endUpdates()
         }
         return cell
     }

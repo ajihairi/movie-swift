@@ -6,16 +6,17 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import Combine
-import SwiftUI
+import Foundation
 
 @MainActor
-final class SearchPresenter: ObservableObject {
-    @Published private(set) var state: SearchViewState = .loading
-    @Published private(set) var movies: [MovieSummary] = []
-    @Published private(set) var footer: SearchFooter = .none
-    @Published private(set) var banner: String?
-    @Published private(set) var query = ""
+final class SearchPresenter {
+    private(set) var state: SearchViewState = .loading
+    private(set) var movies: [MovieSummary] = []
+    private(set) var footer: SearchFooter = .none
+    private(set) var banner: String?
+    private(set) var query = ""
+
+    var onChange: (() -> Void)?
 
     private let interactor: SearchInteractor
     private let router: SearchRouting
@@ -63,6 +64,7 @@ final class SearchPresenter: ObservableObject {
         } catch {
             banner = message(for: error)
         }
+        onChange?()
     }
 
     func onAppear(of movie: MovieSummary) async {
@@ -73,11 +75,13 @@ final class SearchPresenter: ObservableObject {
 
     func retryFooter() async {
         footer = .none
+        onChange?()
         await loadMore()
     }
 
     func dismissBanner() {
         banner = nil
+        onChange?()
     }
 
     func open(_ movie: MovieSummary) {
@@ -94,6 +98,7 @@ final class SearchPresenter: ObservableObject {
         }
         footer = .none
         banner = nil
+        onChange?()
         defer { isLoading = false }
 
         do {
@@ -107,6 +112,7 @@ final class SearchPresenter: ObservableObject {
                 banner = message
             }
         }
+        onChange?()
     }
 
     private func applyFirstPage(_ batch: SearchBatch) {
@@ -119,6 +125,7 @@ final class SearchPresenter: ObservableObject {
         guard !isLoading, interactor.hasMore, state == .loaded else { return }
         isLoading = true
         footer = .loading
+        onChange?()
         defer { isLoading = false }
 
         do {
@@ -128,10 +135,11 @@ final class SearchPresenter: ObservableObject {
         } catch {
             footer = .error(message(for: error))
         }
+        onChange?()
     }
 
     private func message(for error: Error) -> String {
-        (error as? APIError)?.userMessage ?? "error somethign."
+        (error as? APIError)?.userMessage ?? "Something went wrong."
     }
 }
 
@@ -139,9 +147,9 @@ final class SearchPresenter: ObservableObject {
 
 enum SearchBuilder {
     @MainActor
-    static func build(container: AppContainer) -> some View {
+    static func build(container: AppContainer) -> SearchVC {
         let interactor = SearchInteractor(service: container.service)
         let presenter = SearchPresenter(interactor: interactor, router: container.router)
-        return SearchView(presenter: presenter)
+        return SearchVC(presenter: presenter)
     }
 }
