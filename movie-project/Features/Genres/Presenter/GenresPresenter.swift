@@ -6,15 +6,16 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import Combine
-import SwiftUI
+import Foundation
 
 @MainActor
-final class GenresPresenter: ObservableObject {
-    @Published private(set) var state: GenresViewState = .loading
-    @Published private(set) var banner: String?
-    @Published private(set) var viewMode: GenreViewMode = .grid
-    @Published private(set) var sortOption: GenreSortOption = .ascending
+final class GenresPresenter {
+    private(set) var state: GenresViewState = .loading
+    private(set) var banner: String?
+    private(set) var viewMode: GenreViewMode = .grid
+    private(set) var sortOption: GenreSortOption = .ascending
+
+    var onChange: (() -> Void)?
 
     private let interactor: GenresInteractor
     private let router: GenresRouting
@@ -61,6 +62,7 @@ final class GenresPresenter: ObservableObject {
                   let currentIndex = updated.firstIndex(where: { $0.id == cell.id }) else { return }
             updated[currentIndex].featuredImageURL = url
             state = .loaded(updated)
+            onChange?()
         } catch {
             // Background featured image supplementary; kalau gagal tetap pakai fallback color.
         }
@@ -68,6 +70,7 @@ final class GenresPresenter: ObservableObject {
 
     func dismissBanner() {
         banner = nil
+        onChange?()
     }
 
     func open(_ cell: GenreCell) {
@@ -79,6 +82,7 @@ final class GenresPresenter: ObservableObject {
 
     func applyViewMode(_ mode: GenreViewMode) {
         viewMode = mode
+        onChange?()
     }
 
     func applySort(_ option: GenreSortOption) {
@@ -86,6 +90,7 @@ final class GenresPresenter: ObservableObject {
         if case .loaded(let cells) = state {
             state = .loaded(sorted(cells))
         }
+        onChange?()
     }
 
     func resetFilters() {
@@ -94,6 +99,7 @@ final class GenresPresenter: ObservableObject {
         if case .loaded(let cells) = state {
             state = .loaded(sorted(cells))
         }
+        onChange?()
     }
 
     private func sorted(_ cells: [GenreCell]) -> [GenreCell] {
@@ -116,6 +122,7 @@ final class GenresPresenter: ObservableObject {
         if showLoading || !hadContent {
             state = .loading
             banner = nil
+            onChange?()
         }
 
         do {
@@ -124,6 +131,7 @@ final class GenresPresenter: ObservableObject {
             featuredRequested.removeAll()
             state = cells.isEmpty ? .empty : .loaded(sorted(cells))
             banner = nil
+            onChange?()
         } catch {
             let message = (error as? APIError)?.userMessage ?? "gagal loading genre"
             print("gaga fetch genrel :", error)
@@ -132,6 +140,7 @@ final class GenresPresenter: ObservableObject {
             } else {
                 state = .error(message)
             }
+            onChange?()
         }
     }
 }
@@ -140,9 +149,9 @@ final class GenresPresenter: ObservableObject {
 
 enum GenresBuilder {
     @MainActor
-    static func build(container: AppContainer) -> some View {
+    static func build(container: AppContainer) -> GenresVC {
         let interactor = GenresInteractor(service: container.service)
         let presenter = GenresPresenter(interactor: interactor, router: container.router)
-        return GenresView(presenter: presenter)
+        return GenresVC(presenter: presenter)
     }
 }

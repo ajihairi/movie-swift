@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MoviesVC" customModule="movie_project" customModuleProvider="target">
+            <connections>
+                <outlet property="backButton" destination="MV-Back-001" id="MV-Out-001"/>
+                <outlet property="chipSectionView" destination="MV-Chips-001" id="MV-Out-002"/>
+                <outlet property="collectionView" destination="MV-Col-001" id="MV-Out-003"/>
+                <outlet property="headerContainerView" destination="MV-Header-001" id="MV-Out-004"/>
+                <outlet property="headerStackView" destination="MV-St-Head" id="MV-Out-005"/>
+                <outlet property="pageInfoLabel" destination="MV-Page-001" id="MV-Out-006"/>
+                <outlet property="stateStackView" destination="MV-State-001" id="MV-Out-007"/>
+                <outlet property="subtitleLabel" destination="MV-Sub-001" id="MV-Out-008"/>
+                <outlet property="titleLabel" destination="MV-Title-001" id="MV-Out-009"/>
+                <outlet property="view" destination="MV-Vw-001" id="MV-Out-010"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="MV-Vw-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Header-001">
+                    <rect key="frame" x="0.0" y="59" width="393" height="264"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MV-St-Head">
+                            <rect key="frame" x="20" y="12" width="353" height="240"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MV-BackWrap-001">
+                                    <rect key="frame" x="0.0" y="0.0" width="353" height="36"/>
+                                    <subviews>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Back-001" customClass="BackButtonView" customModule="movie_project" customModuleProvider="target">
+                                            <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
+                                        </button>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="36" id="MV-C-001"/>
+                                        <constraint firstItem="MV-Back-001" firstAttribute="top" secondItem="MV-BackWrap-001" secondAttribute="top" id="MV-C-002"/>
+                                        <constraint firstItem="MV-Back-001" firstAttribute="leading" secondItem="MV-BackWrap-001" secondAttribute="leading" id="MV-C-003"/>
+                                    </constraints>
+                                </view>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Action" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Title-001">
+                                    <rect key="frame" x="0.0" y="48" width="353" height="38"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movies · Genre #28" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Sub-001">
+                                    <rect key="frame" x="0.0" y="98" width="353" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Chips-001" customClass="ChipSectionView" customModule="movie_project" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="128" width="353" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="34" id="MV-C-004"/>
+                                    </constraints>
+                                </view>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PAGE 1 OF 500" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Page-001">
+                                    <rect key="frame" x="0.0" y="174" width="353" height="13"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="MV-St-Head" firstAttribute="top" secondItem="MV-Header-001" secondAttribute="top" constant="12" id="MV-C-010"/>
+                        <constraint firstItem="MV-St-Head" firstAttribute="leading" secondItem="MV-Header-001" secondAttribute="leading" constant="20" id="MV-C-011"/>
+                        <constraint firstItem="MV-Header-001" firstAttribute="trailing" secondItem="MV-St-Head" secondAttribute="trailing" constant="20" id="MV-C-012"/>
+                        <constraint firstItem="MV-Header-001" firstAttribute="bottom" secondItem="MV-St-Head" secondAttribute="bottom" constant="12" id="MV-C-013"/>
+                    </constraints>
+                </view>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="MV-Col-001">
+                    <rect key="frame" x="0.0" y="323" width="393" height="529"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="20" minimumInteritemSpacing="12" id="MV-Flow-001">
+                        <size key="itemSize" width="170" height="300"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </collectionView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MV-State-001">
+                    <rect key="frame" x="20" y="335" width="353" height="0.0"/>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="MV-Safe-001"/>
+            <constraints>
+                <constraint firstItem="MV-Header-001" firstAttribute="top" secondItem="MV-Safe-001" secondAttribute="top" id="MV-C-020"/>
+                <constraint firstItem="MV-Header-001" firstAttribute="leading" secondItem="MV-Vw-001" secondAttribute="leading" id="MV-C-021"/>
+                <constraint firstItem="MV-Vw-001" firstAttribute="trailing" secondItem="MV-Header-001" secondAttribute="trailing" id="MV-C-022"/>
+                <constraint firstItem="MV-Col-001" firstAttribute="top" secondItem="MV-Header-001" secondAttribute="bottom" id="MV-C-023"/>
+                <constraint firstItem="MV-Col-001" firstAttribute="leading" secondItem="MV-Vw-001" secondAttribute="leading" id="MV-C-024"/>
+                <constraint firstItem="MV-Vw-001" firstAttribute="trailing" secondItem="MV-Col-001" secondAttribute="trailing" id="MV-C-025"/>
+                <constraint firstItem="MV-Vw-001" firstAttribute="bottom" secondItem="MV-Col-001" secondAttribute="bottom" id="MV-C-026"/>
+                <constraint firstItem="MV-State-001" firstAttribute="top" secondItem="MV-Header-001" secondAttribute="bottom" constant="12" id="MV-C-027"/>
+                <constraint firstItem="MV-State-001" firstAttribute="leading" secondItem="MV-Vw-001" secondAttribute="leading" constant="20" id="MV-C-028"/>
+                <constraint firstItem="MV-Vw-001" firstAttribute="trailing" secondItem="MV-State-001" secondAttribute="trailing" constant="20" id="MV-C-029"/>
+            </constraints>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </view>
+    </objects>
+</document>

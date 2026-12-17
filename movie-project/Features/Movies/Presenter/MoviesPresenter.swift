@@ -6,20 +6,21 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import Combine
-import SwiftUI
+import Foundation
 
 @MainActor
-final class MoviesPresenter: ObservableObject {
-    @Published private(set) var state: MoviesViewState = .loading
-    @Published private(set) var movies: [MovieSummary] = []
-    @Published private(set) var footer: MoviesFooter = .none
-    @Published private(set) var pageInfo: String?
-    @Published private(set) var totalResults = 0
-    @Published private(set) var sort: MovieSort = .popular
-    @Published private(set) var selectedGenre: Genre
-    @Published private(set) var allGenres: [Genre]
-    @Published private(set) var banner: String?
+final class MoviesPresenter {
+    private(set) var state: MoviesViewState = .loading
+    private(set) var movies: [MovieSummary] = []
+    private(set) var footer: MoviesFooter = .none
+    private(set) var pageInfo: String?
+    private(set) var totalResults = 0
+    private(set) var sort: MovieSort = .popular
+    private(set) var selectedGenre: Genre
+    private(set) var allGenres: [Genre]
+    private(set) var banner: String?
+
+    var onChange: (() -> Void)?
 
     private let interactor: MoviesInteractor
     private let router: MoviesRouting
@@ -81,6 +82,7 @@ final class MoviesPresenter: ObservableObject {
 
     func dismissBanner() {
         banner = nil
+        onChange?()
     }
 
     func open(_ movie: MovieSummary) {
@@ -98,6 +100,7 @@ final class MoviesPresenter: ObservableObject {
             pageInfo = nil
             totalResults = 0
             banner = nil
+            onChange?()
         }
 
         do {
@@ -105,6 +108,7 @@ final class MoviesPresenter: ObservableObject {
             guard token == loadToken else { return }
             applyFirstPage(batch)
             banner = nil
+            onChange?()
         } catch is CancellationError {
             return
         } catch {
@@ -115,6 +119,7 @@ final class MoviesPresenter: ObservableObject {
             } else {
                 banner = message
             }
+            onChange?()
         }
     }
 
@@ -130,6 +135,7 @@ final class MoviesPresenter: ObservableObject {
         guard !isLoadingMore, interactor.hasMore, state == .loaded else { return }
         isLoadingMore = true
         footer = .loading
+        onChange?()
         let token = loadToken
         defer { isLoadingMore = false }
 
@@ -140,12 +146,15 @@ final class MoviesPresenter: ObservableObject {
             totalResults = max(totalResults, batch.totalResults)
             pageInfo = TextFormatting.page(batch.page, of: batch.totalPages)
             footer = (batch.movies.isEmpty || !batch.hasMore) ? .end : .none
+            onChange?()
         } catch is CancellationError {
             guard token == loadToken else { return }
             footer = .none
+            onChange?()
         } catch {
             guard token == loadToken else { return }
             footer = .error(message(for: error))
+            onChange?()
         }
     }
 
@@ -158,7 +167,11 @@ final class MoviesPresenter: ObservableObject {
 
 enum MoviesBuilder {
     @MainActor
-    static func build(container: AppContainer, genre: Genre, allGenres: [Genre]) -> some View {
+    static func build(
+        container: AppContainer,
+        genre: Genre,
+        allGenres: [Genre]
+    ) -> MoviesVC {
         let interactor = MoviesInteractor(service: container.service, genreID: genre.id)
         let presenter = MoviesPresenter(
             interactor: interactor,
@@ -166,6 +179,9 @@ enum MoviesBuilder {
             genre: genre,
             allGenres: allGenres
         )
-        return MoviesView(presenter: presenter)
+        return MoviesVC(
+            presenter: presenter,
+            onBack: { [weak container] in container?.router.pop() }
+        )
     }
 }

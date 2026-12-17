@@ -6,8 +6,7 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import Combine
-import SwiftUI
+import Foundation
 
 private enum LoadOutcome<Value> {
     case success(Value)
@@ -15,14 +14,16 @@ private enum LoadOutcome<Value> {
 }
 
 @MainActor
-final class MovieDetailPresenter: ObservableObject {
+final class MovieDetailPresenter {
     let movie: MovieSummary
 
-    @Published private(set) var detailState: MovieDetailState = .loading
-    @Published private(set) var trailerState: TrailerState = .loading
-    @Published private(set) var reviewsState: ReviewsPreviewState = .loading
-    @Published private(set) var banner: String?
-    @Published private(set) var isSynopsisExpanded = false
+    private(set) var detailState: MovieDetailState = .loading
+    private(set) var trailerState: TrailerState = .loading
+    private(set) var reviewsState: ReviewsPreviewState = .loading
+    private(set) var banner: String?
+    private(set) var isSynopsisExpanded = false
+
+    var onChange: (() -> Void)?
 
     private let interactor: MovieDetailInteractor
     private let router: MovieDetailRouting
@@ -169,14 +170,17 @@ final class MovieDetailPresenter: ObservableObject {
         }
 
         banner = failures.first
+        onChange?()
     }
 
     func toggleSynopsis() {
         isSynopsisExpanded.toggle()
+        onChange?()
     }
 
     func dismissBanner() {
         banner = nil
+        onChange?()
     }
 
     func openReviews() {
@@ -209,15 +213,18 @@ final class MovieDetailPresenter: ObservableObject {
 
     private func loadDetail() async {
         detailState = .loading
+        onChange?()
         do {
             detailState = .loaded(try await interactor.loadDetail(id: movie.id))
         } catch {
             detailState = .failed(message(for: error))
         }
+        onChange?()
     }
 
     private func loadTrailer() async {
         trailerState = .loading
+        onChange?()
         do {
             if let trailer = try await interactor.loadTrailer(id: movie.id) {
                 trailerState = .available(trailer)
@@ -227,16 +234,19 @@ final class MovieDetailPresenter: ObservableObject {
         } catch {
             trailerState = .failed(message(for: error))
         }
+        onChange?()
     }
 
     private func loadReviews() async {
         reviewsState = .loading
+        onChange?()
         do {
             let preview = try await interactor.loadReviewsPreview(id: movie.id)
             reviewsState = preview.reviews.isEmpty ? .empty : .loaded(preview)
         } catch {
             reviewsState = .failed(message(for: error))
         }
+        onChange?()
     }
 
     private func message(for error: Error) -> String {
@@ -248,13 +258,16 @@ final class MovieDetailPresenter: ObservableObject {
 
 enum MovieDetailBuilder {
     @MainActor
-    static func build(container: AppContainer, movie: MovieSummary) -> some View {
+    static func build(container: AppContainer, movie: MovieSummary) -> MovieDetailVC {
         let interactor = MovieDetailInteractor(service: container.service)
         let presenter = MovieDetailPresenter(
             movie: movie,
             interactor: interactor,
             router: container.router
         )
-        return MovieDetailView(presenter: presenter)
+        return MovieDetailVC(
+            presenter: presenter,
+            onBack: { [weak container] in container?.router.pop() }
+        )
     }
 }

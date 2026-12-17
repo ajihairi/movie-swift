@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BottomSheetVC" customModule="movie_project" customModuleProvider="target">
+            <connections>
+                <outlet property="applyButton" destination="BS1-Ap-001" id="BS1-Out-001"/>
+                <outlet property="closeButton" destination="BS1-Cl-001" id="BS1-Out-002"/>
+                <outlet property="dimView" destination="BS1-Dim-001" id="BS1-Out-003"/>
+                <outlet property="dragIndicator" destination="BS1-Dr-001" id="BS1-Out-004"/>
+                <outlet property="sheetView" destination="BS1-Sh-001" id="BS1-Out-005"/>
+                <outlet property="tableView" destination="BS1-Tb-001" id="BS1-Out-006"/>
+                <outlet property="titleLabel" destination="BS1-Ti-001" id="BS1-Out-007"/>
+                <outlet property="view" destination="BS1-Vw-001" id="BS1-Out-008"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="BS1-Vw-001">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Dim-001" customClass="BottomSheetDimView" customModule="movie_project" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                </view>
+                <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Sh-001">
+                    <rect key="frame" x="0.0" y="426" width="393" height="426"/>
+                    <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="BS1-Sv-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="426"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Dr-001">
+                                <rect key="frame" x="121.5" y="16" width="150" height="2"/>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Cl-001" customClass="PressableButton" customModule="movie_project" customModuleProvider="target">
+                                <rect key="frame" x="349" y="16" width="24" height="24"/>
+                                <state key="normal" title=""/>
+                                <connections>
+                                    <action selector="closeTapped:" destination="-1" eventType="touchUpInside" id="BS1-Act-001"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Ti-001">
+                                <rect key="frame" x="16" y="42" width="361" height="18"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Tb-001">
+                                <rect key="frame" x="16" y="72" width="361" height="96"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Bc-001">
+                                <rect key="frame" x="0.0" y="168" width="393" height="258"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BS1-Ap-001" customClass="PressableButton" customModule="movie_project" customModuleProvider="target">
+                                        <rect key="frame" x="16" y="12" width="361" height="48"/>
+                                        <state key="normal" title="Apply"/>
+                                        <connections>
+                                            <action selector="applyTapped:" destination="-1" eventType="touchUpInside" id="BS1-Act-002"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="BS1-Ap-001" firstAttribute="top" secondItem="BS1-Bc-001" secondAttribute="top" constant="12" id="BS1-C-010"/>
+                                    <constraint firstItem="BS1-Ap-001" firstAttribute="leading" secondItem="BS1-Bc-001" secondAttribute="leading" constant="16" id="BS1-C-011"/>
+                                    <constraint firstItem="BS1-Bc-001" firstAttribute="trailing" secondItem="BS1-Ap-001" secondAttribute="trailing" constant="16" id="BS1-C-012"/>
+                                    <constraint firstItem="BS1-Bc-001" firstAttribute="bottom" secondItem="BS1-Ap-001" secondAttribute="bottom" constant="42" id="BS1-C-013"/>
+                                    <constraint firstItem="BS1-Ap-001" firstAttribute="height" constant="48" id="BS1-C-014"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="BS1-Dr-001" firstAttribute="top" secondItem="BS1-Sv-001" secondAttribute="top" constant="16" id="BS1-C-001"/>
+                            <constraint firstItem="BS1-Dr-001" firstAttribute="centerX" secondItem="BS1-Sv-001" secondAttribute="centerX" id="BS1-C-002"/>
+                            <constraint firstItem="BS1-Dr-001" firstAttribute="width" constant="150" id="BS1-C-003"/>
+                            <constraint firstItem="BS1-Dr-001" firstAttribute="height" constant="2" id="BS1-C-004"/>
+                            <constraint firstItem="BS1-Cl-001" firstAttribute="top" secondItem="BS1-Sv-001" secondAttribute="top" constant="16" id="BS1-C-005"/>
+                            <constraint firstItem="BS1-Sv-001" firstAttribute="trailing" secondItem="BS1-Cl-001" secondAttribute="trailing" constant="16" id="BS1-C-006"/>
+                            <constraint firstItem="BS1-Cl-001" firstAttribute="width" constant="24" id="BS1-C-007"/>
+                            <constraint firstItem="BS1-Cl-001" firstAttribute="height" constant="24" id="BS1-C-008"/>
+                            <constraint firstItem="BS1-Ti-001" firstAttribute="top" secondItem="BS1-Dr-001" secondAttribute="bottom" constant="12" id="BS1-C-015"/>
+                            <constraint firstItem="BS1-Ti-001" firstAttribute="centerX" secondItem="BS1-Sv-001" secondAttribute="centerX" id="BS1-C-016"/>
+                            <constraint firstItem="BS1-Ti-001" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="BS1-Sv-001" secondAttribute="leading" constant="16" id="BS1-C-017"/>
+                            <constraint firstItem="BS1-Sv-001" firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="BS1-Ti-001" secondAttribute="trailing" constant="16" id="BS1-C-018"/>
+                            <constraint firstItem="BS1-Tb-001" firstAttribute="top" secondItem="BS1-Ti-001" secondAttribute="bottom" constant="12" id="BS1-C-019"/>
+                            <constraint firstItem="BS1-Tb-001" firstAttribute="leading" secondItem="BS1-Sv-001" secondAttribute="leading" constant="16" id="BS1-C-020"/>
+                            <constraint firstItem="BS1-Sv-001" firstAttribute="trailing" secondItem="BS1-Tb-001" secondAttribute="trailing" constant="16" id="BS1-C-021"/>
+                            <constraint firstItem="BS1-Tb-001" firstAttribute="bottom" secondItem="BS1-Bc-001" secondAttribute="top" id="BS1-C-022"/>
+                            <constraint firstItem="BS1-Bc-001" firstAttribute="leading" secondItem="BS1-Sv-001" secondAttribute="leading" id="BS1-C-023"/>
+                            <constraint firstItem="BS1-Sv-001" firstAttribute="trailing" secondItem="BS1-Bc-001" secondAttribute="trailing" id="BS1-C-024"/>
+                            <constraint firstItem="BS1-Sv-001" firstAttribute="bottom" secondItem="BS1-Bc-001" secondAttribute="bottom" id="BS1-C-025"/>
+                        </constraints>
+                    </view>
+                </visualEffectView>
+            </subviews>
+            <constraints>
+                <constraint firstItem="BS1-Dim-001" firstAttribute="top" secondItem="BS1-Vw-001" secondAttribute="top" id="BS1-C-030"/>
+                <constraint firstItem="BS1-Dim-001" firstAttribute="leading" secondItem="BS1-Vw-001" secondAttribute="leading" id="BS1-C-031"/>
+                <constraint firstItem="BS1-Vw-001" firstAttribute="trailing" secondItem="BS1-Dim-001" secondAttribute="trailing" id="BS1-C-032"/>
+                <constraint firstItem="BS1-Vw-001" firstAttribute="bottom" secondItem="BS1-Dim-001" secondAttribute="bottom" id="BS1-C-033"/>
+                <constraint firstItem="BS1-Sh-001" firstAttribute="leading" secondItem="BS1-Vw-001" secondAttribute="leading" id="BS1-C-034"/>
+                <constraint firstItem="BS1-Vw-001" firstAttribute="trailing" secondItem="BS1-Sh-001" secondAttribute="trailing" id="BS1-C-035"/>
+                <constraint firstItem="BS1-Vw-001" firstAttribute="bottom" secondItem="BS1-Sh-001" secondAttribute="bottom" id="BS1-C-036"/>
+                <constraint firstItem="BS1-Sh-001" firstAttribute="height" secondItem="BS1-Vw-001" secondAttribute="height" multiplier="0.5" id="BS1-C-037"/>
+            </constraints>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </view>
+    </objects>
+</document>

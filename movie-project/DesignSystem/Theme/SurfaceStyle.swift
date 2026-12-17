@@ -6,81 +6,77 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import SwiftUI
+import UIKit
 
-extension View {
-    func appBackground() -> some View {
-        background(Color.app.background.ignoresSafeArea())
+extension UIView {
+    func appBackground() {
+        backgroundColor = .app.background
     }
 
     /// Styling surface: solid fill, hairline border
+    @discardableResult
     func appSurface(
-        _ fill: Color = .app.surface,
+        _ fill: UIColor = .app.surface,
         radius: CGFloat = AppMetrics.radiusCard,
-        border: Color? = .app.border
-    ) -> some View {
-        background(
-            RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(fill)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .strokeBorder(
-                    border ?? .clear,
-                    lineWidth: AppMetrics.border
-                )
-        )
-        .clipShape(
-            RoundedRectangle(
-                cornerRadius: radius,
-                style: .continuous
-            )
-        )
+        border: UIColor? = .app.border
+    ) -> Self {
+        backgroundColor = fill
+        layer.cornerRadius = radius
+        layer.cornerCurve = .continuous
+        layer.masksToBounds = true
+
+        if let border {
+            layer.borderWidth = AppMetrics.border
+            layer.borderColor = border.cgColor
+        } else {
+            layer.borderWidth = 0
+            layer.borderColor = UIColor.clear.cgColor
+        }
+
+        return self
     }
 
-    func appPill(_ fill: Color = .app.inactiveSurface, border: Color? = .app.border) -> some View {
-        background(Capsule().fill(fill))
-            .overlay(
-                Capsule().strokeBorder(
-                    border ?? .clear,
-                    lineWidth: AppMetrics.border
-                )
-            )
-            .clipShape(Capsule())
-    }
-}
+    @discardableResult
+    func appPill(
+        _ fill: UIColor = .app.inactiveSurface,
+        border: UIColor? = .app.border,
+        radius: CGFloat = AppMetrics.radiusLarge
+    ) -> Self {
+        backgroundColor = fill
+        layer.cornerRadius = radius
+        layer.cornerCurve = .continuous
+        layer.masksToBounds = true
 
-// setujp primary button / reusable surface style
-struct AppButtonStyle: ButtonStyle {
-    var accent: Color = .app.primary
+        if let border {
+            layer.borderWidth = AppMetrics.border
+            layer.borderColor = border.cgColor
+        } else {
+            layer.borderWidth = 0
+            layer.borderColor = UIColor.clear.cgColor
+        }
 
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.app.label)
-            .textCase(.uppercase)
-            .tracking(1.2)
-            .foregroundStyle(accent)
-            .padding(.horizontal, AppMetrics.lg)
-            .padding(.vertical, AppMetrics.sm + 2)
-            .frame(maxWidth: .infinity)
-            .background(
-                Capsule().fill(
-                    configuration.isPressed ? accent.opacity(15) : Color.clear
-                )
-            )
-            .overlay(
-                Capsule().strokeBorder(
-                    accent,
-                    lineWidth: AppMetrics.border
-                )
-            )
-            .contentShape(Capsule())
+        return self
     }
 }
 
-struct PressableButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .opacity(configuration.isPressed ? 0.5 : 1)
+final class PressableButton: UIButton {
+    override var isHighlighted: Bool {
+        didSet {
+            alpha = isHighlighted ? 0.5 : 1
+        }
+    }
+}
+
+extension UIButton {
+    func applyOutlineStyle(accent: UIColor = .app.primary) {
+        setTitleColor(accent, for: .normal)
+        titleLabel?.font = .app.label
+        titleLabel?.textAlignment = .center
+        backgroundColor = .clear
+        layer.borderWidth = AppMetrics.border
+        layer.borderColor = accent.cgColor
+        layer.cornerRadius = AppMetrics.radiusLarge
+        layer.cornerCurve = .continuous
+        clipsToBounds = true
     }
 }

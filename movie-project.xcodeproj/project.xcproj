@@ -75,14 +75,13 @@
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2,7",
       },
-    },
-    {
+    }, {
       "name": "movie-projectTests",
       "id": "000000000000000200000000",
       "product": "Products/movie-projectTests.xctest",
       "product-type": "bundle.unit-test",
       "dependencies": [
-        { "target": "movie-project" },
+        "movie-project",
       ],
       "build-phases": [
         "compile-sources",
