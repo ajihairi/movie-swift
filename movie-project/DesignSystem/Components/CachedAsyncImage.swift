@@ -9,25 +9,6 @@
 import SwiftUI
 import UIKit
 
-@MainActor
-final class ImageCacheStore {
-    static let shared = ImageCacheStore()
-
-    private let cache = NSCache<NSURL, UIImage>()
-
-    private init() {
-        cache.countLimit = 200
-    }
-
-    func image(for url: URL) -> UIImage? {
-        cache.object(forKey: url as NSURL)
-    }
-
-    func store(_ image: UIImage, for url: URL) {
-        cache.setObject(image, forKey: url as NSURL)
-    }
-}
-
 struct CachedAsyncImage: View {
     let url: URL?
     var contentMode: ContentMode = .fill

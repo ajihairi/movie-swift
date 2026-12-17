@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="ReviewCardTableViewCell" id="RC1-Ce-001" customClass="ReviewCardTableViewCell" customModule="movie_project" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="RC1-CV-001">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="160"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-St-Main">
+                        <rect key="frame" x="16" y="16" width="361" height="128"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-St-Header">
+                                <rect key="frame" x="0.0" y="0.0" width="361" height="36"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="AB" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Lb-Avatar">
+                                        <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-St-Author">
+                                        <rect key="frame" x="44" y="3" width="220" height="30"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Author" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Lb-Author">
+                                                <rect key="frame" x="0.0" y="0.0" width="220" height="16"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Lb-Date">
+                                                <rect key="frame" x="0.0" y="18" width="220" height="12"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Vw-Rating">
+                                        <rect key="frame" x="313" y="7" width="48" height="22"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8/10" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Lb-Rating">
+                                                <rect key="frame" x="10" y="5" width="28" height="12"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="RC1-Lb-Rating" firstAttribute="top" secondItem="RC1-Vw-Rating" secondAttribute="top" constant="5" id="RC1-C-011"/>
+                                            <constraint firstItem="RC1-Lb-Rating" firstAttribute="leading" secondItem="RC1-Vw-Rating" secondAttribute="leading" constant="10" id="RC1-C-012"/>
+                                            <constraint firstItem="RC1-Vw-Rating" firstAttribute="trailing" secondItem="RC1-Lb-Rating" secondAttribute="trailing" constant="10" id="RC1-C-013"/>
+                                            <constraint firstItem="RC1-Vw-Rating" firstAttribute="bottom" secondItem="RC1-Lb-Rating" secondAttribute="bottom" constant="5" id="RC1-C-014"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="RC1-Lb-Avatar" firstAttribute="width" constant="36" id="RC1-C-001"/>
+                                    <constraint firstItem="RC1-Lb-Avatar" firstAttribute="height" constant="36" id="RC1-C-002"/>
+                                </constraints>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Review body" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="6" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Lb-Body">
+                                <rect key="frame" x="0.0" y="48" width="361" height="36"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RC1-Btn-More" customClass="PressableButton" customModule="movie_project" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="96" width="361" height="20"/>
+                                <state key="normal" title="READ MORE"/>
+                                <connections>
+                                    <action selector="readMoreTapped:" destination="RC1-Ce-001" eventType="touchUpInside" id="RC1-Act-001"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="RC1-St-Main" firstAttribute="top" secondItem="RC1-CV-001" secondAttribute="top" constant="16" id="RC1-C-021"/>
+                    <constraint firstItem="RC1-St-Main" firstAttribute="leading" secondItem="RC1-CV-001" secondAttribute="leading" constant="16" id="RC1-C-022"/>
+                    <constraint firstItem="RC1-CV-001" firstAttribute="trailing" secondItem="RC1-St-Main" secondAttribute="trailing" constant="16" id="RC1-C-023"/>
+                    <constraint firstItem="RC1-CV-001" firstAttribute="bottom" secondItem="RC1-St-Main" secondAttribute="bottom" constant="16" id="RC1-C-024"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="authorLabel" destination="RC1-Lb-Author" id="RC1-Out-001"/>
+                <outlet property="avatarLabel" destination="RC1-Lb-Avatar" id="RC1-Out-002"/>
+                <outlet property="bodyLabel" destination="RC1-Lb-Body" id="RC1-Out-003"/>
+                <outlet property="dateLabel" destination="RC1-Lb-Date" id="RC1-Out-004"/>
+                <outlet property="ratingContainerView" destination="RC1-Vw-Rating" id="RC1-Out-005"/>
+                <outlet property="ratingLabel" destination="RC1-Lb-Rating" id="RC1-Out-006"/>
+                <outlet property="readMoreButton" destination="RC1-Btn-More" id="RC1-Out-007"/>
+            </connections>
+        </tableViewCell>
+    </objects>
+</document>
