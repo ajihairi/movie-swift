@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -53,51 +53,49 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Scroll-001">
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Scroll-001">
                     <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                     <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Content-001">
+                        <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Content-001">
                             <rect key="frame" x="0.0" y="0.0" width="393" height="1200"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Backdrop-001" customClass="CachedImageView" customModule="movie_project" customModuleProvider="target">
                                     <rect key="frame" x="0.0" y="0.0" width="393" height="320"/>
                                 </imageView>
-                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ContentStack-001">
-                                    <rect key="frame" x="20" y="340" width="353" height="800"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ContentStack-001">
+                                    <rect key="frame" x="20" y="340" width="353" height="742.66666666666652"/>
                                     <subviews>
                                         <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Banner-001">
                                             <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
                                         </view>
-                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TitleStack-001">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="100"/>
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TitleStack-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="353" height="122.66666666666667"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Movie Title" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Title-001">
-                                                    <rect key="frame" x="0.0" y="0.0" width="170" height="38"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="38.333333333333336"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="32"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="“Tagline”" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Tagline-001">
-                                                    <rect key="frame" x="0.0" y="46" width="80" height="18"/>
+                                                    <rect key="frame" x="0.0" y="46.333333333333314" width="353" height="18"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2026  •  2h 00m" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Meta-001">
-                                                    <rect key="frame" x="0.0" y="72" width="120" height="14"/>
+                                                    <rect key="frame" x="0.0" y="72.333333333333314" width="353" height="14.333333333333329"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresScroll-001">
-                                                    <rect key="frame" x="0.0" y="94" width="353" height="28"/>
+                                                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresScroll-001">
+                                                    <rect key="frame" x="0.0" y="94.666666666666686" width="353" height="28"/>
                                                     <subviews>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresStack-001">
-                                                            <rect key="frame" x="0.0" y="3" width="0.0" height="22"/>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresStack-001">
+                                                            <rect key="frame" x="0.0" y="0.0" width="0.0" height="28"/>
                                                         </stackView>
                                                     </subviews>
-                                                    <viewLayoutGuide key="contentLayoutGuide" id="MD-GenresScroll-Content"/>
-                                                    <viewLayoutGuide key="frameLayoutGuide" id="MD-GenresScroll-Frame"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="28" id="MD-C-001"/>
                                                         <constraint firstItem="MD-GenresStack-001" firstAttribute="top" secondItem="MD-GenresScroll-Content" secondAttribute="top" id="MD-C-002"/>
@@ -106,49 +104,51 @@
                                                         <constraint firstItem="MD-GenresScroll-Content" firstAttribute="trailing" secondItem="MD-GenresStack-001" secondAttribute="trailing" id="MD-C-005"/>
                                                         <constraint firstItem="MD-GenresStack-001" firstAttribute="height" secondItem="MD-GenresScroll-Frame" secondAttribute="height" id="MD-C-006"/>
                                                     </constraints>
+                                                    <viewLayoutGuide key="contentLayoutGuide" id="MD-GenresScroll-Content"/>
+                                                    <viewLayoutGuide key="frameLayoutGuide" id="MD-GenresScroll-Frame"/>
                                                 </scrollView>
                                             </subviews>
                                         </stackView>
                                         <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-DetailRetry-001">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
+                                            <rect key="frame" x="0.0" y="132.66666666666669" width="353" height="0.0"/>
                                         </view>
-                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatsStack-001">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="72"/>
+                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatsStack-001">
+                                            <rect key="frame" x="0.0" y="142.66666666666669" width="353" height="72"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatsCard-001">
-                                                    <rect key="frame" x="0.0" y="0.0" width="170.5" height="72"/>
+                                                    <rect key="frame" x="0.0" y="0.0" width="170.66666666666666" height="72"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StarsStack-001">
-                                                            <rect key="frame" x="12" y="12" width="146.5" height="20"/>
+                                                            <rect key="frame" x="12" y="12" width="146.66666666666666" height="20"/>
                                                             <subviews>
                                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Star1-001">
                                                                     <rect key="frame" x="0.0" y="0.0" width="26" height="20"/>
                                                                 </imageView>
                                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Star2-001">
-                                                                    <rect key="frame" x="30" y="0.0" width="26" height="20"/>
+                                                                    <rect key="frame" x="30" y="0.0" width="26.333333333333329" height="20"/>
                                                                 </imageView>
                                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Star3-001">
-                                                                    <rect key="frame" x="60" y="0.0" width="26" height="20"/>
+                                                                    <rect key="frame" x="60.333333333333329" y="0.0" width="26" height="20"/>
                                                                 </imageView>
                                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Star4-001">
-                                                                    <rect key="frame" x="90" y="0.0" width="26" height="20"/>
+                                                                    <rect key="frame" x="90.333333333333329" y="0.0" width="26" height="20"/>
                                                                 </imageView>
                                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Star5-001">
-                                                                    <rect key="frame" x="120" y="0.0" width="26" height="20"/>
+                                                                    <rect key="frame" x="120.33333333333333" y="0.0" width="26.333333333333329" height="20"/>
                                                                 </imageView>
                                                             </subviews>
                                                         </stackView>
                                                         <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="MD-VotesStack-001">
-                                                            <rect key="frame" x="48" y="38" width="75" height="13"/>
+                                                            <rect key="frame" x="30.666666666666657" y="37.999999999999943" width="109" height="14.333333333333336"/>
                                                             <subviews>
-                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="SCORE" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ScoreTitle-001">
-                                                                    <rect key="frame" x="0.0" y="1" width="36" height="12"/>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="8.4" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ScoreTitle-001">
+                                                                    <rect key="frame" x="0.0" y="0.66666666666674246" width="37.666666666666664" height="13.333333333333334"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="11"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1,234 votes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Votes-001">
-                                                                    <rect key="frame" x="42" y="0.0" width="33" height="13"/>
+                                                                    <rect key="frame" x="43.666666666666664" y="0.0" width="65.333333333333343" height="14.333333333333334"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
@@ -159,23 +159,23 @@
                                                     <constraints>
                                                         <constraint firstItem="MD-StarsStack-001" firstAttribute="top" secondItem="MD-StatsCard-001" secondAttribute="top" constant="12" id="MD-C-010"/>
                                                         <constraint firstItem="MD-StarsStack-001" firstAttribute="leading" secondItem="MD-StatsCard-001" secondAttribute="leading" constant="12" id="MD-C-011"/>
-                                                        <constraint firstItem="MD-StatsCard-001" firstAttribute="trailing" secondItem="MD-StarsStack-001" secondAttribute="trailing" constant="12" id="MD-C-012"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-StarsStack-001" secondAttribute="trailing" constant="12" id="MD-C-012"/>
                                                         <constraint firstItem="MD-StarsStack-001" firstAttribute="height" constant="20" id="MD-C-013"/>
                                                         <constraint firstItem="MD-VotesStack-001" firstAttribute="top" secondItem="MD-StarsStack-001" secondAttribute="bottom" constant="6" id="MD-C-014"/>
                                                         <constraint firstItem="MD-VotesStack-001" firstAttribute="centerX" secondItem="MD-StatsCard-001" secondAttribute="centerX" id="MD-C-015"/>
                                                     </constraints>
                                                 </view>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatusCard-001">
-                                                    <rect key="frame" x="182.5" y="0.0" width="170.5" height="72"/>
+                                                    <rect key="frame" x="182.66666666666663" y="0.0" width="170.33333333333337" height="72"/>
                                                     <subviews>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="STATUS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatusTitle-001">
-                                                            <rect key="frame" x="12" y="12" width="44" height="12"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="STATUS" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatusTitle-001">
+                                                            <rect key="frame" x="12" y="12" width="146.33333333333334" height="13.333333333333336"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="11"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
                                                         </label>
-                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Released" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatusValue-001">
-                                                            <rect key="frame" x="12" y="28" width="146.5" height="18"/>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Released" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-StatusValue-001">
+                                                            <rect key="frame" x="12" y="29.333333333333314" width="146.33333333333334" height="18"/>
                                                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                             <nil key="textColor"/>
                                                             <nil key="highlightedColor"/>
@@ -184,10 +184,10 @@
                                                     <constraints>
                                                         <constraint firstItem="MD-StatusTitle-001" firstAttribute="top" secondItem="MD-StatusCard-001" secondAttribute="top" constant="12" id="MD-C-020"/>
                                                         <constraint firstItem="MD-StatusTitle-001" firstAttribute="leading" secondItem="MD-StatusCard-001" secondAttribute="leading" constant="12" id="MD-C-021"/>
-                                                        <constraint firstItem="MD-StatusCard-001" firstAttribute="trailing" secondItem="MD-StatusTitle-001" secondAttribute="trailing" constant="12" id="MD-C-022"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-StatusTitle-001" secondAttribute="trailing" constant="12" id="MD-C-022"/>
                                                         <constraint firstItem="MD-StatusValue-001" firstAttribute="top" secondItem="MD-StatusTitle-001" secondAttribute="bottom" constant="4" id="MD-C-023"/>
                                                         <constraint firstItem="MD-StatusValue-001" firstAttribute="leading" secondItem="MD-StatusCard-001" secondAttribute="leading" constant="12" id="MD-C-024"/>
-                                                        <constraint firstItem="MD-StatusCard-001" firstAttribute="trailing" secondItem="MD-StatusValue-001" secondAttribute="trailing" constant="12" id="MD-C-025"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-StatusValue-001" secondAttribute="trailing" constant="12" id="MD-C-025"/>
                                                     </constraints>
                                                 </view>
                                             </subviews>
@@ -195,26 +195,26 @@
                                                 <constraint firstAttribute="height" constant="72" id="MD-C-026"/>
                                             </constraints>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisSection-001">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="160"/>
+                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisSection-001">
+                                            <rect key="frame" x="0.0" y="234.66666666666663" width="353" height="182"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="22"/>
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
                                                 </view>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisCard-001">
-                                                    <rect key="frame" x="0.0" y="34" width="353" height="120"/>
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisCard-001">
+                                                    <rect key="frame" x="0.0" y="62" width="353" height="120"/>
                                                     <subviews>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisStack-001">
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisStack-001">
                                                             <rect key="frame" x="16" y="16" width="321" height="88"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Synopsis text" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="5" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisLabel-001">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="321" height="60"/>
+                                                                    <rect key="frame" x="0.0" y="0.0" width="321" height="18"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisToggle-001" customClass="PressableButton" customModule="movie_project" customModuleProvider="target">
-                                                                    <rect key="frame" x="0.0" y="68" width="321" height="20"/>
+                                                                    <rect key="frame" x="0.0" y="26" width="321" height="62"/>
                                                                     <state key="normal" title="READ FULL SYNOPSIS"/>
                                                                     <connections>
                                                                         <action selector="synopsisToggleTapped:" destination="-1" eventType="touchUpInside" id="MD-Act-001"/>
@@ -226,20 +226,20 @@
                                                     <constraints>
                                                         <constraint firstItem="MD-SynopsisStack-001" firstAttribute="top" secondItem="MD-SynopsisCard-001" secondAttribute="top" constant="16" id="MD-C-030"/>
                                                         <constraint firstItem="MD-SynopsisStack-001" firstAttribute="leading" secondItem="MD-SynopsisCard-001" secondAttribute="leading" constant="16" id="MD-C-031"/>
-                                                        <constraint firstItem="MD-SynopsisCard-001" firstAttribute="trailing" secondItem="MD-SynopsisStack-001" secondAttribute="trailing" constant="16" id="MD-C-032"/>
-                                                        <constraint firstItem="MD-SynopsisCard-001" firstAttribute="bottom" secondItem="MD-SynopsisStack-001" secondAttribute="bottom" constant="16" id="MD-C-033"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-SynopsisStack-001" secondAttribute="trailing" constant="16" id="MD-C-032"/>
+                                                        <constraint firstAttribute="bottom" secondItem="MD-SynopsisStack-001" secondAttribute="bottom" constant="16" id="MD-C-033"/>
                                                     </constraints>
                                                 </view>
                                             </subviews>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerSection-001">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="226"/>
+                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerSection-001">
+                                            <rect key="frame" x="0.0" y="436.66666666666663" width="353" height="112"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="22"/>
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
                                                 </view>
                                                 <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerCard-001">
-                                                    <rect key="frame" x="0.0" y="34" width="353" height="160"/>
+                                                    <rect key="frame" x="0.0" y="56" width="353" height="160"/>
                                                     <subviews>
                                                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerImage-001" customClass="CachedImageView" customModule="movie_project" customModuleProvider="target">
                                                             <rect key="frame" x="0.0" y="0.0" width="353" height="160"/>
@@ -247,17 +247,17 @@
                                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerOverlay-001">
                                                             <rect key="frame" x="0.0" y="0.0" width="353" height="160"/>
                                                         </view>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerLeftStack-001">
-                                                            <rect key="frame" x="16" y="58" width="273" height="44"/>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerLeftStack-001">
+                                                            <rect key="frame" x="16" y="62.333333333333371" width="277" height="35.333333333333343"/>
                                                             <subviews>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="WATCH TRAILER" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerWatch-001">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="100" height="12"/>
+                                                                    <rect key="frame" x="0.0" y="0.0" width="88" height="13.333333333333334"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="11"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
                                                                 </label>
                                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Trailer Name" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerName-001">
-                                                                    <rect key="frame" x="0.0" y="16" width="273" height="28"/>
+                                                                    <rect key="frame" x="0.0" y="17.333333333333371" width="86.666666666666671" height="18"/>
                                                                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                                     <nil key="textColor"/>
                                                                     <nil key="highlightedColor"/>
@@ -272,48 +272,48 @@
                                                         <constraint firstAttribute="height" constant="160" id="MD-C-040"/>
                                                         <constraint firstItem="MD-TrailerImage-001" firstAttribute="top" secondItem="MD-TrailerCard-001" secondAttribute="top" id="MD-C-041"/>
                                                         <constraint firstItem="MD-TrailerImage-001" firstAttribute="leading" secondItem="MD-TrailerCard-001" secondAttribute="leading" id="MD-C-042"/>
-                                                        <constraint firstItem="MD-TrailerCard-001" firstAttribute="trailing" secondItem="MD-TrailerImage-001" secondAttribute="trailing" id="MD-C-043"/>
-                                                        <constraint firstItem="MD-TrailerCard-001" firstAttribute="bottom" secondItem="MD-TrailerImage-001" secondAttribute="bottom" id="MD-C-044"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-TrailerImage-001" secondAttribute="trailing" id="MD-C-043"/>
+                                                        <constraint firstAttribute="bottom" secondItem="MD-TrailerImage-001" secondAttribute="bottom" id="MD-C-044"/>
                                                         <constraint firstItem="MD-TrailerOverlay-001" firstAttribute="top" secondItem="MD-TrailerCard-001" secondAttribute="top" id="MD-C-045"/>
                                                         <constraint firstItem="MD-TrailerOverlay-001" firstAttribute="leading" secondItem="MD-TrailerCard-001" secondAttribute="leading" id="MD-C-046"/>
-                                                        <constraint firstItem="MD-TrailerCard-001" firstAttribute="trailing" secondItem="MD-TrailerOverlay-001" secondAttribute="trailing" id="MD-C-047"/>
-                                                        <constraint firstItem="MD-TrailerCard-001" firstAttribute="bottom" secondItem="MD-TrailerOverlay-001" secondAttribute="bottom" id="MD-C-048"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-TrailerOverlay-001" secondAttribute="trailing" id="MD-C-047"/>
+                                                        <constraint firstAttribute="bottom" secondItem="MD-TrailerOverlay-001" secondAttribute="bottom" id="MD-C-048"/>
                                                         <constraint firstItem="MD-TrailerLeftStack-001" firstAttribute="leading" secondItem="MD-TrailerCard-001" secondAttribute="leading" constant="16" id="MD-C-049"/>
                                                         <constraint firstItem="MD-TrailerLeftStack-001" firstAttribute="centerY" secondItem="MD-TrailerCard-001" secondAttribute="centerY" id="MD-C-050"/>
                                                         <constraint firstItem="MD-TrailerPlay-001" firstAttribute="leading" secondItem="MD-TrailerLeftStack-001" secondAttribute="trailing" constant="12" id="MD-C-051"/>
-                                                        <constraint firstItem="MD-TrailerCard-001" firstAttribute="trailing" secondItem="MD-TrailerPlay-001" secondAttribute="trailing" constant="16" id="MD-C-052"/>
+                                                        <constraint firstAttribute="trailing" secondItem="MD-TrailerPlay-001" secondAttribute="trailing" constant="16" id="MD-C-052"/>
                                                         <constraint firstItem="MD-TrailerPlay-001" firstAttribute="centerY" secondItem="MD-TrailerCard-001" secondAttribute="centerY" id="MD-C-053"/>
                                                         <constraint firstItem="MD-TrailerPlay-001" firstAttribute="width" constant="32" id="MD-C-054"/>
                                                         <constraint firstItem="MD-TrailerPlay-001" firstAttribute="height" constant="32" id="MD-C-055"/>
                                                     </constraints>
                                                 </view>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerMessage-001">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerMessage-001">
+                                                    <rect key="frame" x="0.0" y="62" width="353" height="50"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" priority="250" id="MD-C-056"/>
                                                     </constraints>
                                                 </view>
                                             </subviews>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="fill" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsSection-001">
-                                            <rect key="frame" x="0.0" y="0.0" width="353" height="200"/>
+                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsSection-001">
+                                            <rect key="frame" x="0.0" y="568.66666666666663" width="353" height="174"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="22"/>
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
                                                 </view>
-                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsMessage-001">
-                                                    <rect key="frame" x="0.0" y="34" width="353" height="0.0"/>
+                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsMessage-001">
+                                                    <rect key="frame" x="0.0" y="62" width="353" height="50"/>
                                                 </view>
-                                                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="NO" scrollEnabled="NO" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsTable-001" customClass="IntrinsicTableView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="46" width="353" height="0.0"/>
+                                                <tableView clipsSubviews="YES" contentMode="scaleToFill" ambiguous="YES" scrollEnabled="NO" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsTable-001" customClass="IntrinsicTableView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="124.00000000000011" width="353" height="50"/>
                                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 </tableView>
                                                 <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MD-AllReviews-001" customClass="PressableButton" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="58" width="353" height="40"/>
-                                                    <state key="normal" title="ALL REVIEWS"/>
+                                                    <rect key="frame" x="0.0" y="174.00000000000011" width="353" height="40"/>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="40" id="MD-C-060"/>
                                                     </constraints>
+                                                    <state key="normal" title="ALL REVIEWS"/>
                                                     <connections>
                                                         <action selector="allReviewsTapped:" destination="-1" eventType="touchUpInside" id="MD-Act-002"/>
                                                     </connections>
@@ -326,17 +326,15 @@
                             <constraints>
                                 <constraint firstItem="MD-Backdrop-001" firstAttribute="top" secondItem="MD-Content-001" secondAttribute="top" id="MD-C-070"/>
                                 <constraint firstItem="MD-Backdrop-001" firstAttribute="leading" secondItem="MD-Content-001" secondAttribute="leading" id="MD-C-071"/>
-                                <constraint firstItem="MD-Content-001" firstAttribute="trailing" secondItem="MD-Backdrop-001" secondAttribute="trailing" id="MD-C-072"/>
-                                <constraint firstItem="MD-Backdrop-001" firstAttribute="height" constant="320" id="MD-C-BackdropHeight"/>
+                                <constraint firstAttribute="trailing" secondItem="MD-Backdrop-001" secondAttribute="trailing" id="MD-C-072"/>
                                 <constraint firstItem="MD-ContentStack-001" firstAttribute="top" secondItem="MD-Content-001" secondAttribute="top" constant="336" id="MD-C-073"/>
                                 <constraint firstItem="MD-ContentStack-001" firstAttribute="leading" secondItem="MD-Content-001" secondAttribute="leading" constant="20" id="MD-C-074"/>
-                                <constraint firstItem="MD-Content-001" firstAttribute="trailing" secondItem="MD-ContentStack-001" secondAttribute="trailing" constant="20" id="MD-C-075"/>
-                                <constraint firstItem="MD-Content-001" firstAttribute="bottom" secondItem="MD-ContentStack-001" secondAttribute="bottom" constant="40" id="MD-C-076"/>
+                                <constraint firstAttribute="trailing" secondItem="MD-ContentStack-001" secondAttribute="trailing" constant="20" id="MD-C-075"/>
+                                <constraint firstAttribute="bottom" secondItem="MD-ContentStack-001" secondAttribute="bottom" constant="40" id="MD-C-076"/>
+                                <constraint firstItem="MD-Backdrop-001" firstAttribute="height" constant="320" id="MD-C-BackdropHeight"/>
                             </constraints>
                         </view>
                     </subviews>
-                    <viewLayoutGuide key="contentLayoutGuide" id="MD-Scroll-Content"/>
-                    <viewLayoutGuide key="frameLayoutGuide" id="MD-Scroll-Frame"/>
                     <constraints>
                         <constraint firstItem="MD-Content-001" firstAttribute="top" secondItem="MD-Scroll-Content" secondAttribute="top" id="MD-C-080"/>
                         <constraint firstItem="MD-Content-001" firstAttribute="leading" secondItem="MD-Scroll-Content" secondAttribute="leading" id="MD-C-081"/>
@@ -344,12 +342,14 @@
                         <constraint firstItem="MD-Scroll-Content" firstAttribute="trailing" secondItem="MD-Content-001" secondAttribute="trailing" id="MD-C-083"/>
                         <constraint firstItem="MD-Content-001" firstAttribute="width" secondItem="MD-Scroll-Frame" secondAttribute="width" id="MD-C-084"/>
                     </constraints>
+                    <viewLayoutGuide key="contentLayoutGuide" id="MD-Scroll-Content"/>
+                    <viewLayoutGuide key="frameLayoutGuide" id="MD-Scroll-Frame"/>
                 </scrollView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Header-001">
                     <rect key="frame" x="0.0" y="59" width="393" height="56"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Back-001" customClass="BackButtonView" customModule="movie_project" customModuleProvider="target">
-                            <rect key="frame" x="20" y="12" width="36" height="36"/>
+                            <rect key="frame" x="20" y="12" width="30" height="30"/>
                         </button>
                     </subviews>
                     <constraints>
@@ -360,16 +360,17 @@
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="MD-Safe-001"/>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="MD-Scroll-001" firstAttribute="top" secondItem="MD-Vw-001" secondAttribute="top" id="MD-C-100"/>
                 <constraint firstItem="MD-Scroll-001" firstAttribute="leading" secondItem="MD-Vw-001" secondAttribute="leading" id="MD-C-101"/>
-                <constraint firstItem="MD-Vw-001" firstAttribute="trailing" secondItem="MD-Scroll-001" secondAttribute="trailing" id="MD-C-102"/>
-                <constraint firstItem="MD-Vw-001" firstAttribute="bottom" secondItem="MD-Scroll-001" secondAttribute="bottom" id="MD-C-103"/>
+                <constraint firstAttribute="trailing" secondItem="MD-Scroll-001" secondAttribute="trailing" id="MD-C-102"/>
+                <constraint firstAttribute="bottom" secondItem="MD-Scroll-001" secondAttribute="bottom" id="MD-C-103"/>
                 <constraint firstItem="MD-Header-001" firstAttribute="top" secondItem="MD-Safe-001" secondAttribute="top" id="MD-C-104"/>
                 <constraint firstItem="MD-Header-001" firstAttribute="leading" secondItem="MD-Vw-001" secondAttribute="leading" id="MD-C-105"/>
-                <constraint firstItem="MD-Vw-001" firstAttribute="trailing" secondItem="MD-Header-001" secondAttribute="trailing" id="MD-C-106"/>
+                <constraint firstAttribute="trailing" secondItem="MD-Header-001" secondAttribute="trailing" id="MD-C-106"/>
             </constraints>
-            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <point key="canvasLocation" x="-240" y="10"/>
         </view>
     </objects>
 </document>

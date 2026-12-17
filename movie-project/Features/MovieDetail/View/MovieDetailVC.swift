@@ -143,14 +143,8 @@ final class MovieDetailVC: UIViewController {
         statsCardView.appSurface(.app.surface)
         statusCardView.appSurface(.app.primary, border: nil)
 
-        scoreTitleLabel.attributedText = NSAttributedString(
-            string: "SCORE",
-            attributes: [
-                .font: UIFont.app.label,
-                .foregroundColor: UIColor.app.textSecondary,
-                .kern: 1.2
-            ]
-        )
+        scoreTitleLabel.font = .app.meta
+        scoreTitleLabel.textColor = .app.textSecondary
         votesLabel.font = .app.meta
         votesLabel.textColor = .app.textPrimary
         votesLabel.adjustsFontSizeToFitWidth = true
@@ -393,6 +387,7 @@ final class MovieDetailVC: UIViewController {
             starView.contentMode = .center
         }
         starsStackView.accessibilityLabel = "Rating \(TextFormatting.rating(presenter.score))"
+        scoreTitleLabel.text = TextFormatting.rating(presenter.score)
         votesLabel.text = presenter.votesText
         statusValueLabel.text = presenter.statusText
     }

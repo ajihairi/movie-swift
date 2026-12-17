@@ -66,6 +66,8 @@
                     <constraint firstItem="PC1-CV-001" firstAttribute="bottom" secondItem="PC1-Overlay-001" secondAttribute="bottom" id="PC1-C-007"/>
                     <constraint firstItem="PC1-Badge-001" firstAttribute="top" secondItem="PC1-CV-001" secondAttribute="top" constant="12" id="PC1-C-020"/>
                     <constraint firstItem="PC1-Badge-001" firstAttribute="leading" secondItem="PC1-CV-001" secondAttribute="leading" constant="12" id="PC1-C-021"/>
+                    <constraint firstItem="PC1-Badge-001" firstAttribute="width" constant="50" id="PC1-C-022"/>
+                    <constraint firstItem="PC1-Badge-001" firstAttribute="height" constant="20" id="PC1-C-023"/>
                 </constraints>
             </collectionViewCellContentView>
             <connections>
