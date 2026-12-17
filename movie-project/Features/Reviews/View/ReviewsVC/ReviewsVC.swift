@@ -22,7 +22,6 @@ final class ReviewsVC: UIViewController {
     private let presenter: ReviewsPresenter
     private let onBack: () -> Void
     private let refreshControl = UIRefreshControl()
-    private var summaryCard: ReviewsSummaryCardView?
     private var headerWidth: CGFloat = 0
     private var headerBannerMessage: String?
     private var lastFooterWidth: CGFloat = 0
@@ -101,7 +100,7 @@ final class ReviewsVC: UIViewController {
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 160
         tableView.allowsSelection = false
-        tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 40, right: 0)
+        tableView.contentInset = UIEdgeInsets(top: AppMetrics.md, left: 0, bottom: 40, right: 0)
         tableView.register(
             UINib(nibName: "ReviewCardTableViewCell", bundle: nil),
             forCellReuseIdentifier: ReviewCardTableViewCell.reuseIdentifier
@@ -133,44 +132,30 @@ final class ReviewsVC: UIViewController {
         guard width > 0 else { return }
 
         let bannerMessage = presenter.banner
-        if width == headerWidth, bannerMessage == headerBannerMessage, let summaryCard {
-            summaryCard.configure(
-                movie: presenter.movie,
-                reviewCount: max(presenter.totalResults, 0)
-            )
-            return
-        }
-
+        guard width != headerWidth || bannerMessage != headerBannerMessage else { return }
         headerWidth = width
         headerBannerMessage = bannerMessage
 
-        let wrapper = UIView()
+        guard let bannerMessage else {
+            tableView.tableHeaderView = nil
+            return
+        }
+
         let stack = UIStackView()
         stack.axis = .vertical
         stack.alignment = .fill
-        stack.spacing = AppMetrics.lg
         stack.isLayoutMarginsRelativeArrangement = true
         stack.layoutMargins = UIEdgeInsets(
-            top: AppMetrics.md,
+            top: 0,
             left: 0,
-            bottom: AppMetrics.md,
+            bottom: AppMetrics.lg,
             right: 0
         )
 
-        if let bannerMessage {
-            let banner = InfoBannerView(message: bannerMessage, accent: .app.secondary) { [weak self] in
-                self?.presenter.dismissBanner()
-            }
-            stack.addArrangedSubview(banner)
+        let banner = InfoBannerView(message: bannerMessage, accent: .app.secondary) { [weak self] in
+            self?.presenter.dismissBanner()
         }
-
-        let card = ReviewsSummaryCardView(
-            movie: presenter.movie,
-            reviewCount: max(presenter.totalResults, 0)
-        )
-        card.heightAnchor.constraint(equalToConstant: 124).isActive = true
-        stack.addArrangedSubview(card)
-        summaryCard = card
+        stack.addArrangedSubview(banner)
 
         let size = stack.systemLayoutSizeFitting(
             CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),
@@ -178,8 +163,9 @@ final class ReviewsVC: UIViewController {
             verticalFittingPriority: .fittingSizeLevel
         )
         stack.frame = CGRect(x: 0, y: 0, width: width, height: size.height)
+
+        let wrapper = UIView(frame: CGRect(x: 0, y: 0, width: width, height: size.height))
         wrapper.addSubview(stack)
-        wrapper.frame = CGRect(x: 0, y: 0, width: width, height: size.height)
         tableView.tableHeaderView = wrapper
     }
 
