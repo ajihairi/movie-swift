@@ -6,107 +6,105 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import SwiftUI
 import UIKit
 
-extension Font {
+extension UIFont {
     enum app {
         static func custom(
             _ name: String,
             size: CGFloat,
-            relativeTo style: Font.TextStyle,
-            fallbackWeight: Font.Weight = .regular
-        ) -> Font {
-            if UIFont(name: name, size: size) != nil {
-                return .custom(name, size: size, relativeTo: style)
-            }
-            return .system(size: size, weight: fallbackWeight)
+            textStyle: UIFont.TextStyle,
+            fallbackWeight: UIFont.Weight = .regular
+        ) -> UIFont {
+            let baseFont = UIFont(name: name, size: size)
+                ?? UIFont.systemFont(ofSize: size, weight: fallbackWeight)
+            return UIFontMetrics(forTextStyle: textStyle).scaledFont(for: baseFont)
         }
 
-        static var display: Font {
+        static var display: UIFont {
             custom(
                 "Inter-SemiBold",
                 size: 32,
-                relativeTo: .largeTitle,
+                textStyle: .largeTitle,
                 fallbackWeight: .semibold
             )
         }
 
-        static var title: Font {
+        static var title: UIFont {
             custom(
                 "Inter-SemiBold",
                 size: 24,
-                relativeTo: .title2,
+                textStyle: .title2,
                 fallbackWeight: .semibold
             )
         }
 
-        static var section: Font {
+        static var section: UIFont {
             custom(
                 "Inter-SemiBold",
                 size: 18,
-                relativeTo: .headline,
+                textStyle: .headline,
                 fallbackWeight: .semibold
             )
         }
 
-        static var cardTitle: Font {
+        static var cardTitle: UIFont {
             custom(
                 "Inter-SemiBold",
                 size: 15,
-                relativeTo: .subheadline,
+                textStyle: .subheadline,
                 fallbackWeight: .semibold
             )
         }
 
-        static var body: Font {
+        static var body: UIFont {
             custom(
                 "Inter-Regular",
                 size: 15,
-                relativeTo: .body
+                textStyle: .body
             )
         }
 
-        static var bodyMedium: Font {
+        static var bodyMedium: UIFont {
             custom(
                 "Inter-Medium",
                 size: 15,
-                relativeTo: .body,
+                textStyle: .body,
                 fallbackWeight: .medium
             )
         }
 
-        static var meta: Font {
+        static var meta: UIFont {
             custom(
                 "Inter-Regular",
                 size: 12,
-                relativeTo: .caption
+                textStyle: .caption1
             )
         }
 
-        static var label: Font {
+        static var label: UIFont {
             custom(
                 "Inter-Medium",
                 size: 11,
-                relativeTo: .caption2,
+                textStyle: .caption2,
                 fallbackWeight: .medium
             )
         }
 
-        static var button: Font {
+        static var button: UIFont {
             custom(
                 "Inter-SemiBold",
                 size: 15,
-                relativeTo: .body,
+                textStyle: .body,
                 fallbackWeight: .semibold
             )
         }
 
-        static var badge: Font {
+        static var badge: UIFont {
             custom(
                 "Inter-Medium",
                 size: 10,
-                relativeTo: .caption2,
+                textStyle: .caption2,
                 fallbackWeight: .medium
             )
         }

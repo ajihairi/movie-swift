@@ -32,7 +32,7 @@ final class BottomTabBarView: UIView {
 
     private func setupView() {
         translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = .white
+        backgroundColor = .app.surface
 
         stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.axis = .horizontal
@@ -41,7 +41,7 @@ final class BottomTabBarView: UIView {
         stackView.spacing = 0
 
         topBorder.translatesAutoresizingMaskIntoConstraints = false
-        topBorder.backgroundColor = UIColor(red: 220 / 255, green: 220 / 255, blue: 220 / 255, alpha: 1)
+        topBorder.backgroundColor = .app.border
 
         addSubview(stackView)
         addSubview(topBorder)
@@ -113,13 +113,13 @@ private final class TabBarItemControl: UIControl {
 
         iconView.translatesAutoresizingMaskIntoConstraints = false
         iconView.contentMode = .scaleAspectFit
-        iconView.tintColor = UIColor(red: 100 / 255, green: 100 / 255, blue: 100 / 255, alpha: 1)
+        iconView.tintColor = .app.disabledBackground
 
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.font = UIFont(name: "Inter-Medium", size: 11) ?? .systemFont(ofSize: 11, weight: .medium)
+        titleLabel.font = .app.label
         titleLabel.text = tab.title
         titleLabel.textAlignment = .center
-        titleLabel.textColor = UIColor(red: 100 / 255, green: 100 / 255, blue: 100 / 255, alpha: 1)
+        titleLabel.textColor = .app.disabledBackground
 
         addSubview(indicatorView)
         addSubview(iconView)
@@ -144,9 +144,9 @@ private final class TabBarItemControl: UIControl {
     }
 
     func apply(isSelected: Bool) {
-        let color = isSelected
-            ? UIColor(red: 179 / 255, green: 199 / 255, blue: 57 / 255, alpha: 1)
-            : UIColor(red: 100 / 255, green: 100 / 255, blue: 100 / 255, alpha: 1)
+        let color: UIColor = isSelected
+            ? .app.primary
+            : .app.disabledBackground
 
         let configuration = UIImage.SymbolConfiguration(
             pointSize: isSelected ? 20 : 17,
@@ -156,7 +156,7 @@ private final class TabBarItemControl: UIControl {
         iconView.tintColor = color
         titleLabel.textColor = color
         indicatorView.backgroundColor = isSelected
-            ? UIColor(red: 179 / 255, green: 199 / 255, blue: 57 / 255, alpha: 1)
+            ? .app.primary
             : .clear
         accessibilityTraits = isSelected ? [.button, .selected] : .button
     }
