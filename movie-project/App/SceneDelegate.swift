@@ -9,24 +9,6 @@
 import SwiftUI
 import UIKit
 
-private final class LegacyHostingController<Content: View>: UIHostingController<Content> {
-    private let onDismiss: () -> Void
-
-    init(rootView: Content, onDismiss: @escaping () -> Void) {
-        self.onDismiss = onDismiss
-        super.init(rootView: rootView)
-    }
-
-    required init?(coder aDecoder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-
-    override func dismiss(animated flag: Bool, completion: (() -> Void)? = nil) {
-        onDismiss()
-        completion?()
-    }
-}
-
 final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
@@ -53,10 +35,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             case .detail(let movie):
                 return MovieDetailBuilder.build(container: container, movie: movie)
             case .reviews(let movie):
-                let view = ReviewsBuilder.build(container: container, movie: movie)
-                return LegacyHostingController(rootView: view) {
-                    container.router.pop()
-                }
+                return ReviewsBuilder.build(container: container, movie: movie)
             }
         }
 

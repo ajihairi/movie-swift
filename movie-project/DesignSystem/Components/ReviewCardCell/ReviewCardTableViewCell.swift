@@ -19,6 +19,8 @@ final class ReviewCardTableViewCell: UITableViewCell {
     @IBOutlet private weak var bodyLabel: UILabel!
     @IBOutlet private weak var readMoreButton: PressableButton!
 
+    var onHeightChange: (() -> Void)?
+
     private var isExpanded = false
     private var reviewContent = ""
 
@@ -96,6 +98,7 @@ final class ReviewCardTableViewCell: UITableViewCell {
         isExpanded.toggle()
         bodyLabel.numberOfLines = isExpanded ? 0 : 6
         readMoreButton.setTitle(isExpanded ? "SHOW LESS" : "READ MORE", for: .normal)
+        onHeightChange?()
     }
 
     private func attributedBody(_ text: String) -> NSAttributedString {

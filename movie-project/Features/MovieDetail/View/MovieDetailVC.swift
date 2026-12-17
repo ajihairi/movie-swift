@@ -30,8 +30,7 @@ final class MovieDetailVC: UIViewController {
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet private weak var taglineLabel: UILabel!
     @IBOutlet private weak var metaLabel: UILabel!
-    @IBOutlet private weak var genresScrollView: UIScrollView!
-    @IBOutlet private weak var genresStackView: UIStackView!
+    @IBOutlet private weak var genresContainerView: UIView!
     @IBOutlet private weak var detailRetryContainerView: UIView!
     @IBOutlet private weak var statsCardView: UIView!
     @IBOutlet private weak var starsStackView: UIStackView!
@@ -63,6 +62,8 @@ final class MovieDetailVC: UIViewController {
     private let onBack: () -> Void
     private let refreshControl = UIRefreshControl()
     private var previewReviews: [Review] = []
+    private let genresScrollView = UIScrollView()
+    private let genresStackView = UIStackView()
     private var bannerView: InfoBannerView?
     private var currentBannerMessage: String?
     private var currentDetailError: String?
@@ -133,10 +134,33 @@ final class MovieDetailVC: UIViewController {
     }
 
     private func setupGenres() {
+        genresContainerView.clipsToBounds = true
+
+        genresScrollView.translatesAutoresizingMaskIntoConstraints = false
         genresScrollView.showsHorizontalScrollIndicator = false
+        genresScrollView.showsVerticalScrollIndicator = false
+        genresScrollView.alwaysBounceVertical = false
+        genresScrollView.alwaysBounceHorizontal = true
+        genresContainerView.addSubview(genresScrollView)
+
+        genresStackView.translatesAutoresizingMaskIntoConstraints = false
         genresStackView.axis = .horizontal
         genresStackView.alignment = .center
         genresStackView.spacing = AppMetrics.sm
+        genresScrollView.addSubview(genresStackView)
+
+        NSLayoutConstraint.activate([
+            genresScrollView.topAnchor.constraint(equalTo: genresContainerView.topAnchor),
+            genresScrollView.leadingAnchor.constraint(equalTo: genresContainerView.leadingAnchor),
+            genresScrollView.trailingAnchor.constraint(equalTo: genresContainerView.trailingAnchor),
+            genresScrollView.bottomAnchor.constraint(equalTo: genresContainerView.bottomAnchor),
+
+            genresStackView.topAnchor.constraint(equalTo: genresScrollView.contentLayoutGuide.topAnchor),
+            genresStackView.leadingAnchor.constraint(equalTo: genresScrollView.contentLayoutGuide.leadingAnchor),
+            genresStackView.bottomAnchor.constraint(equalTo: genresScrollView.contentLayoutGuide.bottomAnchor),
+            genresStackView.trailingAnchor.constraint(equalTo: genresScrollView.contentLayoutGuide.trailingAnchor),
+            genresStackView.heightAnchor.constraint(equalTo: genresScrollView.frameLayoutGuide.heightAnchor)
+        ])
     }
 
     private func setupStats() {
@@ -332,7 +356,7 @@ final class MovieDetailVC: UIViewController {
             $0.removeFromSuperview()
         }
         let genres = presenter.genres
-        genresScrollView.isHidden = genres.isEmpty
+        genresContainerView.isHidden = genres.isEmpty
         for genre in genres {
             genresStackView.addArrangedSubview(
                 InfoChipView(text: genre.name, accent: .app.textPrimary)
@@ -646,6 +670,12 @@ extension MovieDetailVC: UITableViewDataSource, UITableViewDelegate {
             return UITableViewCell()
         }
         cell.configure(review: previewReviews[indexPath.row])
+        cell.onHeightChange = { [weak self] in
+            guard let self else { return }
+            self.reviewsTableView.beginUpdates()
+            self.reviewsTableView.endUpdates()
+            self.reviewsTableView.invalidateIntrinsicContentSize()
+        }
         return cell
     }
 }

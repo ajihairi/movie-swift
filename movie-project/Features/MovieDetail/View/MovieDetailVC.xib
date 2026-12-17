@@ -16,8 +16,7 @@
                 <outlet property="bannerContainerView" destination="MD-Banner-001" id="MD-Out-005"/>
                 <outlet property="contentStackView" destination="MD-ContentStack-001" id="MD-Out-006"/>
                 <outlet property="detailRetryContainerView" destination="MD-DetailRetry-001" id="MD-Out-007"/>
-                <outlet property="genresScrollView" destination="MD-GenresScroll-001" id="MD-Out-008"/>
-                <outlet property="genresStackView" destination="MD-GenresStack-001" id="MD-Out-009"/>
+                <outlet property="genresContainerView" destination="MD-GenresContainer-001" id="MD-Out-008"/>
                 <outlet property="headerContainerView" destination="MD-Header-001" id="MD-Out-010"/>
                 <outlet property="metaLabel" destination="MD-Meta-001" id="MD-Out-011"/>
                 <outlet property="reviewsHeaderView" destination="MD-ReviewsHeader-001" id="MD-Out-012"/>
@@ -53,16 +52,16 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Scroll-001">
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Scroll-001">
                     <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                     <subviews>
-                        <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Content-001">
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Content-001">
                             <rect key="frame" x="0.0" y="0.0" width="393" height="1200"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Backdrop-001" customClass="CachedImageView" customModule="movie_project" customModuleProvider="target">
                                     <rect key="frame" x="0.0" y="0.0" width="393" height="320"/>
                                 </imageView>
-                                <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ContentStack-001">
+                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ContentStack-001">
                                     <rect key="frame" x="20" y="340" width="353" height="742.66666666666652"/>
                                     <subviews>
                                         <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-Banner-001">
@@ -89,24 +88,12 @@
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresScroll-001">
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresContainer-001">
                                                     <rect key="frame" x="0.0" y="94.666666666666686" width="353" height="28"/>
-                                                    <subviews>
-                                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-GenresStack-001">
-                                                            <rect key="frame" x="0.0" y="0.0" width="0.0" height="28"/>
-                                                        </stackView>
-                                                    </subviews>
                                                     <constraints>
                                                         <constraint firstAttribute="height" constant="28" id="MD-C-001"/>
-                                                        <constraint firstItem="MD-GenresStack-001" firstAttribute="top" secondItem="MD-GenresScroll-Content" secondAttribute="top" id="MD-C-002"/>
-                                                        <constraint firstItem="MD-GenresStack-001" firstAttribute="leading" secondItem="MD-GenresScroll-Content" secondAttribute="leading" id="MD-C-003"/>
-                                                        <constraint firstItem="MD-GenresScroll-Content" firstAttribute="bottom" secondItem="MD-GenresStack-001" secondAttribute="bottom" id="MD-C-004"/>
-                                                        <constraint firstItem="MD-GenresScroll-Content" firstAttribute="trailing" secondItem="MD-GenresStack-001" secondAttribute="trailing" id="MD-C-005"/>
-                                                        <constraint firstItem="MD-GenresStack-001" firstAttribute="height" secondItem="MD-GenresScroll-Frame" secondAttribute="height" id="MD-C-006"/>
                                                     </constraints>
-                                                    <viewLayoutGuide key="contentLayoutGuide" id="MD-GenresScroll-Content"/>
-                                                    <viewLayoutGuide key="frameLayoutGuide" id="MD-GenresScroll-Frame"/>
-                                                </scrollView>
+                                                </view>
                                             </subviews>
                                         </stackView>
                                         <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-DetailRetry-001">
@@ -195,13 +182,16 @@
                                                 <constraint firstAttribute="height" constant="72" id="MD-C-026"/>
                                             </constraints>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisSection-001">
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisSection-001">
                                             <rect key="frame" x="0.0" y="234.66666666666663" width="353" height="182"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="22"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="22" id="MD-C-061"/>
+                                                    </constraints>
                                                 </view>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisCard-001">
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisCard-001">
                                                     <rect key="frame" x="0.0" y="62" width="353" height="120"/>
                                                     <subviews>
                                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="MD-SynopsisStack-001">
@@ -232,11 +222,14 @@
                                                 </view>
                                             </subviews>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerSection-001">
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerSection-001">
                                             <rect key="frame" x="0.0" y="436.66666666666663" width="353" height="112"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="22"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="22" id="MD-C-062"/>
+                                                    </constraints>
                                                 </view>
                                                 <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerCard-001">
                                                     <rect key="frame" x="0.0" y="56" width="353" height="160"/>
@@ -287,24 +280,24 @@
                                                         <constraint firstItem="MD-TrailerPlay-001" firstAttribute="height" constant="32" id="MD-C-055"/>
                                                     </constraints>
                                                 </view>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerMessage-001">
-                                                    <rect key="frame" x="0.0" y="62" width="353" height="50"/>
-                                                    <constraints>
-                                                        <constraint firstAttribute="height" priority="250" id="MD-C-056"/>
-                                                    </constraints>
+                                                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-TrailerMessage-001">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
                                                 </view>
                                             </subviews>
                                         </stackView>
-                                        <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsSection-001">
+                                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsSection-001">
                                             <rect key="frame" x="0.0" y="568.66666666666663" width="353" height="174"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
-                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="50"/>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsHeader-001" customClass="SectionHeaderView" customModule="movie_project" customModuleProvider="target">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="22"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="22" id="MD-C-063"/>
+                                                    </constraints>
                                                 </view>
-                                                <view contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsMessage-001">
-                                                    <rect key="frame" x="0.0" y="62" width="353" height="50"/>
+                                                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsMessage-001">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
                                                 </view>
-                                                <tableView clipsSubviews="YES" contentMode="scaleToFill" ambiguous="YES" scrollEnabled="NO" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="MD-ReviewsTable-001" customClass="IntrinsicTableView" customModule="movie_project" customModuleProvider="target">
+                                                <tableView clipsSubviews="YES" contentMode="scaleToFill" scrollEnabled="NO" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" hidden="YES" id="MD-ReviewsTable-001" customClass="IntrinsicTableView" customModule="movie_project" customModuleProvider="target">
                                                     <rect key="frame" x="0.0" y="124.00000000000011" width="353" height="50"/>
                                                     <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 </tableView>

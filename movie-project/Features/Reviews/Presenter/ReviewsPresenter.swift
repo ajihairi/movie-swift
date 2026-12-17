@@ -6,19 +6,20 @@
 //  Copyright © 2026 Hamzhya. All rights reserved.
 //
 
-import Combine
-import SwiftUI
+import Foundation
 
 @MainActor
-final class ReviewsPresenter: ObservableObject {
+final class ReviewsPresenter {
     let movie: MovieSummary
 
-    @Published private(set) var state: ReviewsViewState = .loading
-    @Published private(set) var reviews: [Review] = []
-    @Published private(set) var footer: ReviewsFooter = .none
-    @Published private(set) var pageInfo: String?
-    @Published private(set) var totalResults = 0
-    @Published private(set) var banner: String?
+    private(set) var state: ReviewsViewState = .loading
+    private(set) var reviews: [Review] = []
+    private(set) var footer: ReviewsFooter = .none
+    private(set) var pageInfo: String?
+    private(set) var totalResults = 0
+    private(set) var banner: String?
+
+    var onChange: (() -> Void)?
 
     private let interactor: ReviewsInteractor
     private var didLoad = false
@@ -53,11 +54,13 @@ final class ReviewsPresenter: ObservableObject {
 
     func retryFooter() async {
         footer = .none
+        onChange?()
         await loadMore()
     }
 
     func dismissBanner() {
         banner = nil
+        onChange?()
     }
 
     private func loadFirstPage(showLoading: Bool) async {
@@ -71,6 +74,7 @@ final class ReviewsPresenter: ObservableObject {
             pageInfo = nil
             totalResults = 0
             banner = nil
+            onChange?()
         }
 
         do {
@@ -78,6 +82,7 @@ final class ReviewsPresenter: ObservableObject {
             guard token == loadToken else { return }
             applyFirstPage(batch)
             banner = nil
+            onChange?()
         } catch is CancellationError {
             return
         } catch {
@@ -88,6 +93,7 @@ final class ReviewsPresenter: ObservableObject {
             } else {
                 banner = message
             }
+            onChange?()
         }
     }
 
@@ -103,6 +109,7 @@ final class ReviewsPresenter: ObservableObject {
         guard !isLoadingMore, interactor.hasMore, state == .loaded else { return }
         isLoadingMore = true
         footer = .loading
+        onChange?()
         let token = loadToken
         defer { isLoadingMore = false }
 
@@ -113,12 +120,15 @@ final class ReviewsPresenter: ObservableObject {
             totalResults = max(totalResults, batch.totalResults)
             pageInfo = TextFormatting.page(batch.page, of: batch.totalPages)
             footer = (batch.reviews.isEmpty || !batch.hasMore) ? .end : .none
+            onChange?()
         } catch is CancellationError {
             guard token == loadToken else { return }
             footer = .none
+            onChange?()
         } catch {
             guard token == loadToken else { return }
             footer = .error(message(for: error))
+            onChange?()
         }
     }
 
@@ -131,9 +141,12 @@ final class ReviewsPresenter: ObservableObject {
 
 enum ReviewsBuilder {
     @MainActor
-    static func build(container: AppContainer, movie: MovieSummary) -> some View {
+    static func build(container: AppContainer, movie: MovieSummary) -> ReviewsVC {
         let interactor = ReviewsInteractor(service: container.service, movieID: movie.id)
         let presenter = ReviewsPresenter(movie: movie, interactor: interactor)
-        return ReviewsView(presenter: presenter)
+        return ReviewsVC(
+            presenter: presenter,
+            onBack: { [weak container] in container?.router.pop() }
+        )
     }
 }
