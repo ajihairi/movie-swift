@@ -26,7 +26,7 @@ struct MovieDetailPresenterTests {
         )
     }
 
-    /// Cek buka MovieDetail load detail, trailer, dan preview review.
+    /// Cek buka MovieDetail load detail, trailer, sama preview review.
     @Test func onAppearLoadsDetailTrailerAndReviews() async {
         let service = MockMovieService()
         let detail = TestFixtures.detail()
@@ -64,7 +64,7 @@ struct MovieDetailPresenterTests {
         #expect(presenter.genres == detail.genres)
     }
 
-    /// Cek detail gagal tetap pakai data summary dan trailer tetap jalan.
+    /// Cek detail gagal tetep pake data summary, trailer + review jalan terus.
     @Test func detailFailureUsesSummaryFallback() async {
         let service = MockMovieService()
         service.detailHandler = { _ in throw APIError.status(500) }
@@ -96,7 +96,7 @@ struct MovieDetailPresenterTests {
         #expect(presenter.trailerState == .available(TestFixtures.trailer()))
     }
 
-    /// Cek tidak ada trailer jadi state unavailable dan review kosong jadi empty.
+    /// Cek trailer kosong jadi unavailable, review kosong jadi empty.
     @Test func noTrailerMarksUnavailable() async {
         let service = MockMovieService()
         service.detailHandler = { _ in TestFixtures.detail() }
@@ -154,7 +154,7 @@ struct MovieDetailPresenterTests {
         #expect(changeCount == 2)
     }
 
-    /// Cek refresh gagal sebagian tetap simpan konten lama dan tampil banner.
+    /// Cek refresh gagal sebagian tetep simpan konten lama + muncul banner.
     @Test func refreshFailureKeepsExistingContentAndShowsBanner() async {
         let service = MockMovieService()
         let detail = TestFixtures.detail()
@@ -172,7 +172,7 @@ struct MovieDetailPresenterTests {
         #expect(presenter.trailerState == .available(TestFixtures.trailer()))
     }
 
-    /// Cek retry detail memulihkan state detail yang gagal.
+    /// Cek retry detail balikin state detail yang tadi gagal jadi loaded.
     @Test func retryDetailRecoversFromFailedState() async {
         let service = MockMovieService()
         service.detailHandler = { _ in throw APIError.status(500) }
@@ -203,7 +203,7 @@ struct MovieDetailPresenterTests {
 }
 
 struct TrailerPickerTests {
-    /// Cek picker pilih official trailer duluan.
+    /// Cek picker pilih official trailer dulu.
     @Test func bestPrefersOfficialTrailer() {
         let teaser = TestFixtures.trailer(id: "t1", key: "teaser", type: "Teaser", official: true)
         let fanTrailer = TestFixtures.trailer(id: "t2", key: "fan", type: "Trailer", official: false)
@@ -224,7 +224,7 @@ struct TrailerPickerTests {
         #expect(best?.key == "trailer")
     }
 
-    /// Cek picker abaikan video non-YouTube.
+    /// Cek picker skip video yang bukan YouTube.
     @Test func bestIgnoresNonYouTubeVideos() {
         let vimeo = TestFixtures.trailer(id: "v1", key: "vimeo", site: "Vimeo")
         let youtube = TestFixtures.trailer(id: "v2", key: "yt", site: "YouTube")
@@ -233,7 +233,7 @@ struct TrailerPickerTests {
         #expect(TrailerPicker.best(from: [vimeo, youtube])?.key == "yt")
     }
 
-    /// Cek picker balikin nil kalau video kosong.
+    /// Cek picker balikin nil kalo list video kosong.
     @Test func bestReturnsNilForEmptyList() {
         #expect(TrailerPicker.best(from: []) == nil)
     }

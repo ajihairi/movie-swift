@@ -66,7 +66,7 @@ struct SearchPresenterTests {
         #expect(presenter.state == .error(APIError.status(500).userMessage))
     }
 
-    /// Cek search keyword pakai endpoint search dan query di-trim.
+    /// Cek search keyword pake endpoint search + query di-trim.
     @Test func searchingWithKeywordUsesSearchEndpointAndTrimsQuery() async {
         let service = MockMovieService()
         service.searchHandler = { _, _ in
@@ -85,7 +85,7 @@ struct SearchPresenterTests {
         #expect(presenter.movies.map(\.id) == [10])
     }
 
-    /// Cek query dikosongkan balik ke mode Explore.
+    /// Cek query dikosongin balik ke mode Explore.
     @Test func clearingQueryReturnsToExploreMode() async {
         let service = MockMovieService()
         service.exploreHandler = { page in
@@ -108,7 +108,7 @@ struct SearchPresenterTests {
         #expect(presenter.movies.map(\.id) == [1])
     }
 
-    /// Cek scroll dekat bawah load halaman berikutnya dan buang duplikat.
+    /// Cek scroll deket bawah load halaman berikutnya + buang duplikat.
     @Test func nearBottomLoadsNextPageAndRemovesDuplicates() async {
         let service = MockMovieService()
         var callCount = 0
@@ -138,7 +138,7 @@ struct SearchPresenterTests {
         #expect(presenter.footer == .end)
     }
 
-    /// Cek gagal load more Search tampil error footer dan retry pulih.
+    /// Cek gagal load more Search keluar error di footer, retry bisa balik normal.
     @Test func nextPageFailureShowsFooterErrorAndRetryRecovers() async {
         let service = MockMovieService()
         var callCount = 0
@@ -168,7 +168,7 @@ struct SearchPresenterTests {
         #expect(presenter.footer == .end)
     }
 
-    /// Cek refresh Search gagal tetap simpan movie lama dan tampil banner.
+    /// Cek refresh Search gagal tetep simpan movie lama + muncul banner.
     @Test func refreshFailureKeepsMoviesAndShowsBanner() async {
         let service = MockMovieService()
         service.exploreHandler = { page in

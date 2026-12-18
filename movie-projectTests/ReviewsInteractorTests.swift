@@ -34,7 +34,7 @@ struct ReviewsInteractorTests {
         #expect(batch.hasMore)
     }
 
-    /// Cek halaman berikutnya skip review yang sudah muncul.
+    /// Cek halaman berikutnya skip review yang udah muncul.
     @Test func loadNextPageRemovesReviewsSeenOnEarlierPages() async throws {
         let service = MockMovieService()
         service.reviewsHandler = { _, page in
@@ -56,7 +56,7 @@ struct ReviewsInteractorTests {
         #expect(batch.hasMore)
     }
 
-    /// Cek halaman berikutnya isi duplikat semua dianggap habis.
+    /// Cek halaman berikutnya isinya duplikat semua, dianggap habis.
     @Test func loadNextPageWithOnlyDuplicatesMarksEnd() async throws {
         let service = MockMovieService()
         service.reviewsHandler = { _, page in
@@ -75,7 +75,7 @@ struct ReviewsInteractorTests {
         #expect(!interactor.hasMore)
     }
 
-    /// Cek halaman berikutnya kosong tandain sudah habis.
+    /// Cek halaman berikutnya kosong tandain udah habis.
     @Test func loadNextPageWithEmptyResultsMarksEnd() async throws {
         let service = MockMovieService()
         service.reviewsHandler = { _, page in

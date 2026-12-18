@@ -17,7 +17,7 @@ struct ReviewsPresenterTests {
         return ReviewsPresenter(movie: TestFixtures.movie(id: 1), interactor: interactor)
     }
 
-    /// Cek buka screen Movies load halaman pertama dan info page.
+    /// Cek buka screen Reviews load halaman pertama + info page.
     @Test func onAppearLoadsFirstPage() async {
         let service = MockMovieService()
         service.reviewsHandler = { _, _ in
@@ -51,7 +51,7 @@ struct ReviewsPresenterTests {
         #expect(presenter.footer == .none)
     }
 
-    /// Cek gagal load pertama Search masuk state error.
+    /// Cek gagal load review pertama masuk state error.
     @Test func firstPageFailureShowsErrorState() async {
         let service = MockMovieService()
         service.reviewsHandler = { _, _ in throw APIError.status(500) }
@@ -62,7 +62,7 @@ struct ReviewsPresenterTests {
         #expect(presenter.state == .error(APIError.status(500).userMessage))
     }
 
-    /// Cek scroll dekat bawah load halaman review berikutnya.
+    /// Cek scroll deket bawah load halaman review berikutnya.
     @Test func nearBottomLoadsNextPage() async {
         let service = MockMovieService()
         service.reviewsHandler = { _, page in
@@ -85,7 +85,7 @@ struct ReviewsPresenterTests {
         #expect(presenter.pageInfo == "PAGE 2 OF 2")
     }
 
-    /// Cek gagal load more Search tampil error footer dan retry pulih.
+    /// Cek gagal load more review keluar error di footer, retry bisa balik normal.
     @Test func nextPageFailureShowsFooterErrorAndRetryRecovers() async {
         let service = MockMovieService()
         var shouldFailNextPage = true
@@ -117,7 +117,7 @@ struct ReviewsPresenterTests {
         #expect(presenter.footer == .end)
     }
 
-    /// Cek refresh gagal tetap simpan review lama dan tampil banner.
+    /// Cek refresh gagal tetep simpan review lama + muncul banner.
     @Test func refreshFailureKeepsReviewsAndShowsBanner() async {
         let service = MockMovieService()
         service.reviewsHandler = { _, _ in
@@ -134,7 +134,7 @@ struct ReviewsPresenterTests {
         #expect(presenter.banner == APIError.transport(.notConnectedToInternet).userMessage)
     }
 
-    /// Cek banner error bisa ditutup dan hilang.
+    /// Cek banner error bisa ditutup dan ilang.
     @Test func dismissBannerClearsIt() async {
         let service = MockMovieService()
         service.reviewsHandler = { _, _ in

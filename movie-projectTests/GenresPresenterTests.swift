@@ -21,7 +21,7 @@ struct GenresPresenterTests {
         return GenresPresenter(interactor: interactor, router: router ?? SpyGenresRouter())
     }
 
-    /// Cek buka screen Genres memuat list genre ke state loaded.
+    /// Cek buka screen Genres load list genre ke state loaded.
     @Test func onAppearLoadsGenresIntoLoadedState() async {
         let service = MockMovieService()
         service.genresHandler = { _ in
@@ -64,7 +64,7 @@ struct GenresPresenterTests {
         #expect(presenter.state == .error(APIError.status(500).userMessage))
     }
 
-    /// Cek refresh gagal tetap simpan genre lama dan tampil banner.
+    /// Cek refresh gagal tetep simpan genre lama + muncul banner.
     @Test func refreshFailureKeepsLoadedGenresAndShowsBanner() async {
         let service = MockMovieService()
         service.genresHandler = { _ in [TestFixtures.genre(id: 28, name: "Action")] }
@@ -82,7 +82,7 @@ struct GenresPresenterTests {
         #expect(presenter.banner == APIError.transport(.notConnectedToInternet).userMessage)
     }
 
-    /// Cek ganti sort Z-A ngurutin ulang genre yang sudah loaded.
+    /// Cek ganti sort Z-A ngurutin ulang genre yang udah loaded.
     @Test func applySortReordersLoadedGenres() async {
         let service = MockMovieService()
         service.genresHandler = { _ in
@@ -105,7 +105,7 @@ struct GenresPresenterTests {
         #expect(cells.map(\.name) == ["Drama", "Comedy", "Action"])
     }
 
-    /// Cek reset balikin view mode grid dan sort A-Z.
+    /// Cek reset balikin view mode grid sama sort A-Z.
     @Test func resetFiltersRestoresGridAndAscendingSort() async {
         let service = MockMovieService()
         service.genresHandler = { _ in
@@ -152,7 +152,7 @@ struct GenresPresenterTests {
         #expect(service.requestedFeaturedGenreIDs == [28])
     }
 
-    /// Cek featured image gagal tidak merusak state loaded.
+    /// Cek featured image gagal nggak ngerusak state loaded.
     @Test func featuredImageFailureKeepsLoadedState() async {
         let service = MockMovieService()
         service.genresHandler = { _ in [TestFixtures.genre(id: 28, name: "Action")] }
@@ -173,7 +173,7 @@ struct GenresPresenterTests {
         #expect(updatedCells[0].featuredImageURL == nil)
     }
 
-    /// Cek buka genre route ke Movies sambil bawa semua genre.
+    /// Cek tap genre route ke Movies sambil bawa semua genre.
     @Test func openCellRoutesToMoviesWithAllGenres() async {
         let service = MockMovieService()
         service.genresHandler = { _ in

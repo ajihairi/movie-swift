@@ -35,7 +35,7 @@ struct MoviesInteractorTests {
         #expect(interactor.currentPage == 1)
     }
 
-    /// Cek halaman pertama kosong dianggap end of pagination.
+    /// Cek halaman pertama kosong dianggap udah habis.
     @Test func loadFirstPageWithNoMoviesIsEndOfPagination() async throws {
         let service = MockMovieService()
         service.moviesHandler = { _, _, _ in
@@ -50,7 +50,7 @@ struct MoviesInteractorTests {
         #expect(!interactor.hasMore)
     }
 
-    /// Cek halaman berikutnya skip movie yang sudah muncul.
+    /// Cek halaman berikutnya skip movie yang udah muncul.
     @Test func loadNextPageSkipsMoviesSeenOnEarlierPages() async throws {
         let service = MockMovieService()
         service.moviesHandler = { _, _, page in
@@ -77,7 +77,7 @@ struct MoviesInteractorTests {
         #expect(batch.hasMore)
     }
 
-    /// Cek halaman berikutnya kosong tandain sudah habis.
+    /// Cek halaman berikutnya kosong tandain udah habis.
     @Test func loadNextPageWithEmptyResultsMarksEnd() async throws {
         let service = MockMovieService()
         service.moviesHandler = { _, _, page in
@@ -96,7 +96,7 @@ struct MoviesInteractorTests {
         #expect(!interactor.hasMore)
     }
 
-    /// Cek halaman berikutnya isi duplikat semua dianggap habis.
+    /// Cek halaman berikutnya isinya duplikat semua, dianggap habis.
     @Test func loadNextPageWithOnlyDuplicatesMarksEnd() async throws {
         let service = MockMovieService()
         service.moviesHandler = { _, _, page in
@@ -114,7 +114,7 @@ struct MoviesInteractorTests {
         #expect(!batch.hasMore)
     }
 
-    /// Cek ganti genre reset page dan mulai lagi dari halaman 1.
+    /// Cek ganti genre reset page, mulai lagi dari halaman 1.
     @Test func configureNewGenreResetsPagination() async throws {
         let service = MockMovieService()
         service.moviesHandler = { _, _, _ in

@@ -30,7 +30,7 @@ struct MoviesPresenterTests {
         )
     }
 
-    /// Cek buka screen Movies load halaman pertama dan info page.
+    /// Cek buka screen Movies load halaman pertama + info page.
     @Test func onAppearLoadsFirstPage() async {
         let service = MockMovieService()
         service.moviesHandler = { _, _, _ in
@@ -64,7 +64,7 @@ struct MoviesPresenterTests {
         #expect(presenter.footer == .none)
     }
 
-    /// Cek gagal load pertama Search masuk state error.
+    /// Cek gagal load pertama Movies masuk state error.
     @Test func firstPageFailureShowsErrorState() async {
         let service = MockMovieService()
         service.moviesHandler = { _, _, _ in throw APIError.status(500) }
@@ -76,7 +76,7 @@ struct MoviesPresenterTests {
         #expect(presenter.movies.isEmpty)
     }
 
-    /// Cek scroll dekat bawah load halaman review berikutnya.
+    /// Cek scroll deket bawah otomatis load halaman berikutnya.
     @Test func nearBottomLoadsNextPage() async {
         let service = MockMovieService()
         service.moviesHandler = { _, _, page in
@@ -105,7 +105,7 @@ struct MoviesPresenterTests {
         #expect(presenter.pageInfo == "PAGE 2 OF 2")
     }
 
-    /// Cek gagal load more Search tampil error footer dan retry pulih.
+    /// Cek gagal load more Movies keluar error di footer, retry bisa balik normal.
     @Test func nextPageFailureShowsFooterErrorAndRetryRecovers() async {
         let service = MockMovieService()
         var shouldFailNextPage = true
@@ -137,7 +137,7 @@ struct MoviesPresenterTests {
         #expect(presenter.footer == .end)
     }
 
-    /// Cek halaman berikutnya kosong tampil footer end.
+    /// Cek halaman berikutnya kosong nampilin footer end.
     @Test func nextPageWithNoMoviesShowsEndFooter() async {
         let service = MockMovieService()
         service.moviesHandler = { _, _, page in
@@ -159,7 +159,7 @@ struct MoviesPresenterTests {
         #expect(presenter.footer == .end)
     }
 
-    /// Cek refresh Search gagal tetap simpan movie lama dan tampil banner.
+    /// Cek refresh Movies gagal tetep simpan movie lama + muncul banner.
     @Test func refreshFailureKeepsMoviesAndShowsBanner() async {
         let service = MockMovieService()
         service.moviesHandler = { _, _, _ in
@@ -210,7 +210,7 @@ struct MoviesPresenterTests {
         #expect(service.requestedMoviePages.last?.page == 1)
     }
 
-    /// Cek tap movie hasil Search route ke MovieDetail.
+    /// Cek tap movie route ke MovieDetail.
     @Test func openMovieRoutesToDetail() async {
         let service = MockMovieService()
         service.moviesHandler = { _, _, _ in

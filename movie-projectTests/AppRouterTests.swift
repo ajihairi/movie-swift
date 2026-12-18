@@ -13,7 +13,7 @@ import UIKit
 
 @Suite(.serialized)
 struct AppRouterTests {
-    /// Cek push nambah route dan bikin view controller.
+    /// Cek push nambah route + bikin view controller.
     @Test func pushAppendsRouteAndBuildsViewController() {
         let router = AppRouter()
         let movie = TestFixtures.movie(id: 3)
@@ -53,7 +53,7 @@ struct AppRouterTests {
         #expect(lastPathCount == 1)
     }
 
-    /// Cek pop waktu path kosong tidak melakukan apa-apa.
+    /// Cek pop pas path kosong nggak ngapa-ngapain.
     @Test func popOnEmptyPathDoesNothing() {
         let router = AppRouter()
         var changeCount = 0
@@ -65,7 +65,7 @@ struct AppRouterTests {
         #expect(changeCount == 0)
     }
 
-    /// Cek popToRoot mengosongkan semua route.
+    /// Cek popToRoot kosongin semua route.
     @Test func popToRootClearsPath() {
         let router = AppRouter()
         let movie = TestFixtures.movie(id: 3)
