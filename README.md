@@ -45,7 +45,7 @@ Techstack: **UIKit + XIB** dan **Swift**
 | Data Source | TMDB API v3 |
 | Trailer | `WKWebView` + iframe YouTube |
 | Font | Inter (regular, medium, semibold) |
-| Testing | Swift Testing + `StubURLProtocol` |
+| Testing | Swift Testing + `StubURLProtocol` / `MockMovieService` |
 | Xcode / iOS | Xcode 27.2, iOS 17 keatas |
 
 Di Xcode 27, default actor isolation app ini `MainActor`, jadi UI code jalan di main thread secara default. Beberapa model ditandai `nonisolated` biar aman buat decoding dan dipake di luar UI. Beberapa class UI juga tetap pake `@MainActor` eksplisit biar jelas aja.
@@ -94,7 +94,7 @@ full flow:
 2. Response balik ke UI: **TMDB -> URLSession -> APIClient (decode / map error) -> MovieService -> Interactor -> Presenter (update state + panggil `onChange`) -> View (render ulang / reload data)**.
 3. Navigasi: **Presenter -> Router -> pindah screen**. Router yang urus push / pop, Presenter cuma minta pindah.
 
-Entity dipakai buat model datanya, misal `MovieSummary`, `Genre`, `Review`, dan `MovieDetail`.
+Entity dipake buat model datanya, misal `MovieSummary`, `Genre`, `Review`, dan `MovieDetail`.
 
 ---
 
@@ -192,7 +192,7 @@ Kode UIKit paling baru ada di `SwiftUI-to-uikit-migration`.
    - Jadi fitur SwiftUI yang udah jadi backup dulu ke branch `archived-swiftui-version`.
    - Terus branch out dari `main` ke branch `SwiftUI-to-uikit-migration` buat migrasi ke UIKit + XIB pelan2.
    - Semua screen dipindah ke UIKit + XIB: Genres, Movies, MovieDetail, Reviews, Search. Setelah itu semua file dan import SwiftUI dihapus.
-5. **Kondisi sekarang**: app UIKit + XIB, total 12 file XIB, `grep -R "import SwiftUI" movie-project` hasilnya kosong, build lolos, test API lolos.
+5. **Kondisi sekarang**: app UIKit + XIB, total 12 file XIB, `grep -R "import SwiftUI" movie-project` hasilnya kosong, build lolos, 82 unit test lolos.
 
 ---
 
@@ -231,26 +231,20 @@ xcodebuild test \
 
 ### Yang udah ada
 
-Sekarang ada 9 unit test di `APIClientTests`. Test-nya pake Swift Testing dan network palsu lewat `StubURLProtocol`, jadi gak manggil internet beneran.
+Sekarang ada **82 unit test** di 11 suite. Semua pake Swift Testing dan gak manggil network beneran (`StubURLProtocol` buat API client, `MockMovieService` buat fitur).
 
-Yang dicek:
+Yang dites:
 
-- response genre normal bisa di-decode
-- status code 401, 404, 429, dan 500 jadi `APIError` yang bener
-- JSON rusak ngasih decoding error
-- network offline ke-map ke error transport
-- API key kosong langsung gagal tanpa request ke network
-- pesan error-nya kebaca buat user
+- `APIClientTests` (9): decode response genre, status code 401/404/429/500, JSON rusak, network offline, API key kosong, pesan error.
+- `GenresPresenterTests` (9): load genre sukses, empty, error, refresh gagal tetap simpan data + banner, sort, reset filter, featured image lazy dan fallback, route ke Movies.
+- `MoviesInteractorTests` (6) dan `MoviesPresenterTests` (10): halaman pertama, paging, dedupe, next page kosong/duplikat jadi end, error footer + retry, refresh gagal tetap simpan movie + banner, pilih genre/sort reload dari halaman 1, route ke detail.
+- `MovieDetailPresenterTests` (8) dan `TrailerPickerTests` (4): load detail/trailer/review independen, fallback summary kalau detail gagal, trailer kosong, bintang 0 sampai 5, toggle synopsis, refresh gagal sebagian + banner, retry detail, ranking trailer.
+- `ReviewsInteractorTests` (4) dan `ReviewsPresenterTests` (7): halaman pertama, paging, dedupe, next page kosong/duplikat jadi end, error footer + retry, refresh gagal tetap simpan review + banner, tutup banner.
+- `SearchPresenterTests` (9): Explore vs keyword, query di-trim, clear query balik ke Explore, paging + dedupe, error footer + retry, refresh gagal + banner, route ke detail.
+- `AppRouterTests` (5): push, pop, pop aman kalau path kosong, popToRoot, route tiap fitur.
+- `FormattingTests` (11): format rating, tahun, jumlah vote, halaman, runtime, rating review, tanggal, inisial, HTML review jadi teks biasa.
 
-Jalankan pake `xcodebuild test -scheme movie-projectTests`. 9 test-nya lolos semua.
+Tiap test function dikasih komentar singkat yang jelasin apa yang lagi dites. Jalankan pake `xcodebuild test -scheme movie-projectTests`. 82 test-nya lolos semua.
 
 ### Yang belum
 
-Unit test fitur belum dibikin (M11). Itu ngecover test Presenter dan Interactor buat:
-
-- Genres
-- Movies
-- MovieDetail
-- Reviews
-- Search
-- helper kecil kaya trailer picker dan formatting
